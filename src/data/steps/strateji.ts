@@ -7,7 +7,7 @@
  */
 import type { StepDef } from '../schema'
 import { formatDate } from '@/engine/format'
-import { CAPABILITY_OPTIONS, goalIssues, moveIssues, optionIssues, OPTION_SOURCE_OPTIONS, resourceCalc, resourceIssues, taskIssues, TEST_RESULT_OPTIONS, testIssues, testsCalc } from '@/engine/strategy'
+import { CAPABILITY_OPTIONS, goalIssues, MOVE_FOCUS_OPTIONS, moveFocusCalc, moveIssues, optionIssues, OPTION_SOURCE_OPTIONS, resourceCalc, resourceIssues, taskIssues, TEST_RESULT_OPTIONS, testIssues, testsCalc } from '@/engine/strategy'
 
 type Row = Record<string, unknown>
 
@@ -163,6 +163,7 @@ export const STRATEJI_SECIM_SONRASI: StepDef[] = [
       'Her hamlenin seçime nasıl hizmet ettiğini yazın. Hizmet etmeyen hamleyi silin.',
       'Her hamle için gereken yetkinliği yazın. Yetkinlik, işi yapmak için gereken beceri ve düzendir.',
       'Yetkinlik bugün var mı? Yoksa onu siz mi kuracaksınız? Yoksa dışarıdan mı alacaksınız?',
+      'Her hamle için bir etiket seçin. Hamle mevcut işi güçlendirir ya da yeni alan dener. Yazılım iki etiketin sayısını gösterir.',
     ],
     sections: [
       {
@@ -173,7 +174,9 @@ export const STRATEJI_SECIM_SONRASI: StepDef[] = [
             { key: 'serves', type: 'text', label: 'Seçime nasıl hizmet eder?' },
             { key: 'capability', type: 'text', label: 'Gereken yetkinlik' },
             { key: 'have', type: 'select', label: 'Yetkinlik bugün var mı?', options: CAPABILITY_OPTIONS },
+            { key: 'focus', type: 'select', label: 'Bu hamle ne yapar?', help: 'Bu soruyu boş bırakabilirsiniz.', options: MOVE_FOCUS_OPTIONS },
           ] },
+          { key: 'focusSummary', type: 'calc', label: 'Hamlelerin etiketi', emptyText: 'Bir hamle yazınca sayı burada görünür.', compute: (v) => moveFocusCalc(v) },
         ],
       },
     ],

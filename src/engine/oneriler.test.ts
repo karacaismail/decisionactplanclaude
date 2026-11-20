@@ -11,6 +11,7 @@ import { migratePlan } from '@/store/planStore'
 import { evaluateGate } from './gate'
 import { CONFIDENCE_OPTIONS, dueRevisits } from './revisit'
 import { DRIFT_COLUMNS, DRIFT_TITLE, driftRows, setDriftRows } from './drift'
+import { moveFocusCalc, moveFocusCount, movesOf } from './strategy'
 
 const columnsOf = (step: string, key: string): Field[] => {
   for (const sec of STEPS[step].sections) {
@@ -116,5 +117,39 @@ describe('Öneri 6. Plan ile gerçekleşenin ayrımı', () => {
     ;(p as unknown as { planDrift: unknown }).planDrift = { unplanned: 'bozuk', dropped: [null, { _id: 'x', what: 'Tezgâh' }] }
     expect(driftRows(p, 'unplanned')).toEqual([])
     expect(driftRows(p, 'dropped')).toEqual([{ _id: 'x', what: 'Tezgâh' }])
+  })
+})
+
+describe('Öneri 7. Keşif ve mevcut işi güçlendirme etiketi', () => {
+  const moves = [
+    { _id: 'a', move: 'Durakta satış', capability: 'Satış', focus: 'guclendirir' },
+    { _id: 'b', move: 'Kurumsal kart', capability: 'Sözleşme', focus: 'dener' },
+    { _id: 'c', move: 'Tezgâh', capability: 'Kurulum', focus: 'guclendirir' },
+    { _id: 'd', move: 'Etiketsiz', capability: 'Bilgi' },
+  ]
+  it('hamle satırında iki değerli etiket vardır ve zorunlu değildir', () => {
+    const col = columnsOf('S25', 'moves').find((c) => c.key === 'focus')
+    expect(col?.required).toBeFalsy()
+    expect(col && 'options' in col ? col.options.map((o) => o.label) : []).toEqual(['Mevcut işi güçlendirir', 'Yeni alan dener'])
+  })
+  it('yazılım iki etiketin sayısını gösterir, oran önermez', () => {
+    expect(moveFocusCount({ moves })).toEqual({ guclendirir: 2, dener: 1, none: 1 })
+    const calc = moveFocusCalc({ moves })
+    expect(calc?.lines.join(' ')).toContain('2 hamle mevcut işi güçlendirir.')
+    expect(calc?.lines.join(' ')).toContain('1 hamle yeni alan dener.')
+    expect(calc?.lines.join(' ')).toContain('Oranı karar sahibi değerlendirir.')
+    expect(JSON.stringify(calc)).not.toMatch(/olmalı|önerilir|yüzde/i)
+  })
+  it('etiket adımın tamamlanmasını ve denetimini değiştirmez', () => {
+    const tagged = STEPS.S25.validate!({ moves }, emptyPlan('p', 'Plan'))
+    const bare = STEPS.S25.validate!({ moves: moves.map(({ focus: _f, ...r }) => r) }, emptyPlan('p', 'Plan'))
+    expect(tagged).toEqual(bare)
+  })
+  it('etiketi olmayan eski plan açılır ve hamleler kaybolmaz', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.steps.S25 = { values: { moves: [{ _id: 'a', move: 'Durakta satış', capability: 'Satış', have: 'var' }] }, status: 'tamam', updatedAt: '' }
+    const m = migratePlan(p)
+    expect(movesOf(m)).toEqual([{ id: 'a', move: 'Durakta satış', serves: null, capability: 'Satış', have: 'var', focus: null }])
+    expect(moveFocusCount(m.steps.S25.values)).toEqual({ guclendirir: 0, dener: 0, none: 1 })
   })
 })

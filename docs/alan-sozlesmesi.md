@@ -70,7 +70,7 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | S23 (2.3) | fit | scoreMatrix, isteğe bağlı, dört ölçüt | Yalnız kayıt |
 | 19 (2.4) | chosenPath, choiceReason, givenUp | text ve textarea | Strateji oluşturmanın bitişi, yönetici raporu, aksiyon planı |
 | 19 (2.4) | winningAim, playField | text ve textarea | Adımın tamamlanması, yönetici raporu |
-| S25 (2.5) | moves | repeater, satır alanları `move, serves, capability, have (select: var, kurulacak, disaridan)` | Strateji oluşturmanın bitişi, yönetici raporu |
+| S25 (2.5) | moves | repeater, satır alanları `move, serves, capability, have (select: var, kurulacak, disaridan)`. Yeni satır alanı `focus (select: guclendirir, dener)` isteğe bağlıdır. | Strateji oluşturmanın bitişi, yönetici raporu. `focus` alanını yalnız 2.5 adımındaki sayaç okur. |
 | 20 (çıkış kontrolü) | qualityCheck | checklist, 5 madde | Strateji oluşturmanın bitişi |
 | 20 (çıkış kontrolü) | approvedBy, approvedAt | text ve date | Strateji oluşturmanın bitişi |
 | U31 (3.1) | objective | text | Yalnız kayıt. Aksiyon planı bu alanı okumaz. |

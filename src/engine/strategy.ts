@@ -166,6 +166,15 @@ export type CapabilityState = 'var' | 'kurulacak' | 'disaridan'
 export const CAPABILITY_LABEL: Record<CapabilityState, string> = { var: 'Bugün var', kurulacak: 'Kurulacak', disaridan: 'Dışarıdan alınacak' }
 export const CAPABILITY_OPTIONS = (Object.keys(CAPABILITY_LABEL) as CapabilityState[]).map((value) => ({ value, label: CAPABILITY_LABEL[value] }))
 
+/**
+ * Hamlenin etiketi. Hamle mevcut işi güçlendirir ya da yeni alan dener.
+ * Etiket isteğe bağlıdır. Yazılım doğru oranı söylemez. Oranı karar sahibi değerlendirir.
+ */
+export type MoveFocus = 'guclendirir' | 'dener'
+export const MOVE_FOCUS_LABEL: Record<MoveFocus, string> = { guclendirir: 'Mevcut işi güçlendirir', dener: 'Yeni alan dener' }
+export const MOVE_FOCUS_OPTIONS = (Object.keys(MOVE_FOCUS_LABEL) as MoveFocus[]).map((value) => ({ value, label: MOVE_FOCUS_LABEL[value] }))
+const focusOf = (x: unknown): MoveFocus | null => (x === 'guclendirir' || x === 'dener' ? x : null)
+
 export interface Move {
   /** Kalıcı satır kimliği. Modüller hamleye bu kimlikle bağlanır. */
   id: string
@@ -173,13 +182,14 @@ export interface Move {
   serves: string | null
   capability: string | null
   have: CapabilityState | null
+  focus: MoveFocus | null
 }
 
 export function movesOf(plan: PlanDoc, v: Row = values(plan, MOVES_STEP)): Move[] {
   return list(v.moves)
     .map((r, i) => ({ r, id: rowIdOf(r, MOVES_STEP, 'moves', i) }))
     .filter(({ r }) => text(r.move))
-    .map(({ r, id }) => ({ id, move: text(r.move)!, serves: text(r.serves), capability: text(r.capability), have: r.have === 'var' || r.have === 'kurulacak' || r.have === 'disaridan' ? r.have : null }))
+    .map(({ r, id }) => ({ id, move: text(r.move)!, serves: text(r.serves), capability: text(r.capability), have: r.have === 'var' || r.have === 'kurulacak' || r.have === 'disaridan' ? r.have : null, focus: focusOf(r.focus) }))
 }
 
 export function moveIssues(v: Row): string[] {
@@ -187,6 +197,23 @@ export function moveIssues(v: Row): string[] {
   if (!moves.length) return ['En az bir ana hamle yazın.']
   const bare = moves.find((r) => !text(r.capability))
   return bare ? [`"${text(bare.move)}" hamlesi için gereken yetkinliği yazın.`] : []
+}
+
+/** Yazılı hamlelerin etiket sayısı. "none" etiketi seçilmemiş hamledir. */
+export function moveFocusCount(v: Row): Record<MoveFocus | 'none', number> {
+  const out = { guclendirir: 0, dener: 0, none: 0 }
+  for (const r of list(v.moves).filter((x) => text(x.move))) out[focusOf(r.focus) ?? 'none'] += 1
+  return out
+}
+
+/** Etiket sayısını gösterir. Yazılım doğru oranı söylemez. */
+export function moveFocusCalc(v: Row): CalcResult | null {
+  const n = moveFocusCount(v)
+  if (n.guclendirir + n.dener + n.none === 0) return null
+  const lines = [`${n.guclendirir} hamle mevcut işi güçlendirir.`, `${n.dener} hamle yeni alan dener.`]
+  if (n.none) lines.push(`${n.none} hamlenin etiketi seçilmedi.`)
+  lines.push('Oranı karar sahibi değerlendirir.')
+  return { value: `${n.guclendirir} güçlendirir, ${n.dener} dener`, lines }
 }
 
 /* ---- 3.1 Hedef ve gösterge ---- */

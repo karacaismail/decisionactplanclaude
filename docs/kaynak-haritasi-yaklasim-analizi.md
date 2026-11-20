@@ -150,6 +150,8 @@ Her satırda "Neden?" sorusu vardır.
 
 ### Öneri 7. Keşif ve mevcut işi güçlendirme etiketi
 
+**Durum.** Uygulandı.
+
 **Ne yapılır?** 2.5 adımındaki her ana hamleye bir etiket eklenir. Etiketin iki değeri vardır: "Mevcut işi güçlendirir" ve "Yeni alan dener". Yazılım iki etiketin sayısını gösterir.
 
 **Yazılım neyi yapmaz?** Yazılım doğru oranı söylemez. Oranı karar sahibi değerlendirir.

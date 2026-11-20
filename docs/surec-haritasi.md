@@ -308,6 +308,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 | Gözden geçiren kurul | Adım 03 | Sütunu gösterir. | Kararı gözden geçiren kurulu yazar. |
 | Güven düzeyi ve yeniden bakış tarihi | Kontrol kararı kaydı | Tarihi gelen kararı plan özetinde listeler. Kararı değiştirmez. | Güven düzeyini seçer. Bakış tarihini kendisi yazar. |
 | Plan ile gerçekleşen | 3.5, "Strateji uygulama" ekranı | İki listeyi gösterir. Listeleri yorumlamaz. | Planda olmayan ama ortaya çıkan işi yazar. Planda olup bırakılan işi yazar. Her satıra nedenini yazar. |
+| Hamle etiketi | 2.5 | İki etiketin sayısını gösterir. Doğru oranı söylemez. | Her hamleye "Mevcut işi güçlendirir" ya da "Yeni alan dener" etiketini seçer. |
 
 ## 7. Yazılım neyi yapmaz?
 
@@ -323,6 +324,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 - Yazılım yedeği kendisi almaz. Yalnız yedeğin eskidiğini hatırlatır.
 - Gözden geçiren kişi karar vermez. Kararı yine karar sahibi verir ve kaydeder.
 - Yazılım yeniden bakış için sabit bir aralık koymaz. Tarihi karar sahibi yazar. Tarih gelince karar değişmez.
+- Yazılım hamle etiketleri için doğru oranı söylemez. Oranı karar sahibi değerlendirir.
 
 ## 8. Kaynak plandan farklar
 
