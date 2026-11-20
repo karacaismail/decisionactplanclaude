@@ -304,6 +304,8 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 
 Ürün sahibi bu ekleri 20 Kasım 2026 Cuma günü onayladı. Eklerin gerekçesi [kaynak haritası analizindedir](kaynak-haritasi-yaklasim-analizi.md). Bütün ekler isteğe bağlıdır. Hiçbir ek bir kontrolü açıp kapatmaz. Hiçbir ek bir kararı eskitmez.
 
+Risk tablosu Adım 17'dedir. Hedef ise sonra 3.1 adımında yazılır. Bu yüzden risk bağı iki yerde kurulur. Adım 17'de risk yalnız bir varsayıma ya da bir yol adayına bağlanır. Hedef ile risk bağı 3.1 adımında kurulur. Bu bağlar 3.1 adımının kuralını değiştirmez. 3.1 adımını yine hiçbir kontrol okumaz.
+
 | Ek | Nerede? | Yazılım ne yapar? | Kullanıcı ne yapar? |
 |---|---|---|---|
 | Sahip beklentisi | Adım 02, isteğe bağlı bölüm | Risk sorusunu yeniden sormaz. Adım 01'deki kırmızı çizgileri ve bu adımdaki durdurma kurallarını gösterir. Beklentiyi teslim raporuna yazar. | Kâr payı beklentisini, borç sınırını, satılmayacak işi ve çevre ve toplum beklentisini yazar. |
@@ -311,6 +313,9 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 | Güven düzeyi ve yeniden bakış tarihi | Kontrol kararı kaydı | Tarihi gelen kararı plan özetinde listeler. Kararı değiştirmez. | Güven düzeyini seçer. Bakış tarihini kendisi yazar. |
 | Plan ile gerçekleşen | 3.5, "Strateji uygulama" ekranı | İki listeyi gösterir. Listeleri yorumlamaz. | Planda olmayan ama ortaya çıkan işi yazar. Planda olup bırakılan işi yazar. Her satıra nedenini yazar. |
 | Hamle etiketi | 2.5 | İki etiketin sayısını gösterir. Doğru oranı söylemez. | Her hamleye "Mevcut işi güçlendirir" ya da "Yeni alan dener" etiketini seçer. |
+| Riskin etkilediği varsayım ya da yol | Adım 17 | Adım 10'daki varsayımları ve Adım 18'deki yol adaylarını seçenek olarak gösterir. | Risk satırında "Bu risk neyi etkiler?" sorusunu cevaplar. |
+| Hedefi etkileyen riskler | 3.1 | Adım 17'deki riskleri seçenek olarak gösterir. | "Bu hedefi hangi riskler etkiler?" sorusunu cevaplar. |
+| Bağlı riskler | 3.5, "Strateji uygulama" ekranı | Bağlı riskleri hedef, varsayım ve yol başlıklarıyla listeler. | Listeyi okur. |
 
 ## 7. Yazılım neyi yapmaz?
 
@@ -364,6 +369,7 @@ Her kuralın tek bir kaynağı vardır. Ekranlar kuralı yeniden yazmaz, kaynakt
 | Bakılmayan alanlar ve varsayım oranı | `src/engine/blindspots.ts` |
 | Yedek durumu | `src/engine/backup.ts` |
 | Sahip beklentisi kartının risk sorusu | `src/engine/owner.ts` |
+| Risk bağı ve bağlı riskler | `src/engine/riskLinks.ts` |
 | Güven düzeyi ve yeniden bakış tarihi | `src/engine/revisit.ts` |
 | Plan ile gerçekleşen | `src/engine/drift.ts` |
 | Bölümün görünmesi, zorunlu alanlar ve sekmeler | `src/components/FormRenderer.tsx` |

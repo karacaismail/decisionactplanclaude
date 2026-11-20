@@ -15,6 +15,7 @@ import { evaluateGate } from './gate'
 import { CONFIDENCE_OPTIONS, dueRevisits } from './revisit'
 import { DRIFT_COLUMNS, DRIFT_TITLE, driftRows, setDriftRows } from './drift'
 import { moveFocusCalc, moveFocusCount, movesOf } from './strategy'
+import { linkedRisks, riskOptions, riskTargetOptions } from './riskLinks'
 
 const columnsOf = (step: string, key: string): Field[] => {
   for (const sec of STEPS[step].sections) {
@@ -203,5 +204,61 @@ describe('Öneri 2. Sahip beklentisi kartı', () => {
     expect(m.steps['02'].values).toEqual(values)
     expect(m.steps['02'].status).toBe(status)
     expect(JSON.stringify(buildHandoffReport(m))).not.toContain('Sahiplerin')
+  })
+})
+
+describe('Öneri 4. Riski hedefe ve varsayıma bağlama', () => {
+  it('Adım 17 risk satırı "Bu risk neyi etkiler?" diye sorar, seçenekler varsayım ve yol adayıdır', () => {
+    const col = columnsOf('17', 'risks').find((c) => c.key === 'affects')
+    expect(col?.label).toBe('Bu risk neyi etkiler?')
+    expect(col?.required).toBeFalsy()
+    const p = buildDemoPlan()
+    const labels = riskTargetOptions(p).map((o) => o.label)
+    expect(labels).toContain('Varsayım: Ruhsat 1 ayda çıkar.')
+    expect(labels).toContain('Yol: Durakta kahve arabası')
+    /* Adım 17'de hedef yoktur. Hedef 3.1 adımında yazılır. */
+    expect(labels.some((l) => l.startsWith('Hedef'))).toBe(false)
+  })
+  it('3.1 hedefi "Bu hedefi hangi riskler etkiler?" diye sorar, seçim risk tablosundan gelir', () => {
+    const f = STEPS.U31.sections.flatMap((s) => s.fields).find((x) => x.key === 'objectiveRisks')
+    expect(f?.label).toBe('Bu hedefi hangi riskler etkiler?')
+    expect(f?.required).toBeFalsy()
+    expect(STEPS.U31.completeWhen).not.toContain('objectiveRisks')
+    const p = buildDemoPlan()
+    expect(riskOptions(p).map((o) => o.value)).toEqual(['risk-1', 'risk-2', 'risk-3', 'risk-4', 'risk-5', 'risk-6'])
+    expect(riskOptions(p)[0].label).toBe('Sipariş az gelir.')
+  })
+  it('3.5 bağlı riskleri gösterir', () => {
+    const p = buildDemoPlan()
+    const risks = p.steps['17'].values.risks as Record<string, unknown>[]
+    risks[2].affects = 'varsayim:varsayim-3'
+    risks[1].affects = 'yol:yol-1'
+    p.steps.U31 = { values: { objective: 'İlk 10 ödeyen müşteri', objectiveRisks: ['risk-1', 'risk-silindi'] }, status: 'taslak', updatedAt: '' }
+    expect(linkedRisks(p)).toEqual([
+      { kind: 'hedef', target: 'İlk 10 ödeyen müşteri', risks: ['Sipariş az gelir.'] },
+      { kind: 'varsayim', target: 'Ruhsat 1 ayda çıkar.', risks: ['Ruhsat gecikir.'] },
+      { kind: 'yol', target: 'Durakta kahve arabası', risks: ['Kahve çekirdeği fiyatı artar.'] },
+    ])
+  })
+  it('bağ Kontrol 5 ölçütünü ve hazırlık önerisini değiştirmez', () => {
+    const full = buildDemoPlan()
+    const bare = buildDemoPlan()
+    ;(full.steps['17'].values.risks as Record<string, unknown>[])[0].affects = 'yol:yol-1'
+    full.steps.U31 = { values: { objectiveRisks: ['risk-1'] }, status: 'taslak', updatedAt: '' }
+    bare.steps.U31 = { values: {}, status: 'taslak', updatedAt: '' }
+    const gate = DECISIONS[4].gate
+    expect(gate.criteria.map((c) => c.check(full))).toEqual(gate.criteria.map((c) => c.check(bare)))
+    expect(evaluateReadiness(full, { secondReader: 'Ayşe' }).suggested).toBe(evaluateReadiness(bare, { secondReader: 'Ayşe' }).suggested)
+  })
+  it('bağı olmayan eski plan açılır, satırlar kalıcı kimlik alır', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.steps['10'] = { values: { assumptions: [{ assumption: 'Ruhsat 1 ayda çıkar.' }] }, status: 'tamam', updatedAt: '' }
+    p.steps['17'] = { values: { risks: [{ risk: 'Ruhsat gecikir.', likelihood: 2, impact: 2 }] }, status: 'tamam', updatedAt: '' }
+    const m = migratePlan(p)
+    expect(m.steps['17'].status).toBe('tamam')
+    expect((m.steps['17'].values.risks as Record<string, unknown>[])[0]).toMatchObject({ risk: 'Ruhsat gecikir.', likelihood: 2, impact: 2 })
+    expect(riskOptions(m)[0].value).toBe((m.steps['17'].values.risks as Record<string, unknown>[])[0]._id)
+    expect(riskTargetOptions(m)[0].value).toBe(`varsayim:${(m.steps['10'].values.assumptions as Record<string, unknown>[])[0]._id}`)
+    expect(linkedRisks(m)).toEqual([])
   })
 })

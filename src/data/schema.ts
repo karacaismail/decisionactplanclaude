@@ -13,6 +13,7 @@ export type Condition =
   | { all: Condition[] }
   | { any: Condition[] }
 
+/** Seçenek. "optionsFrom" verilen alanda seçenekler plandaki satırlardan gelir. Örneğin risk tablosundaki riskler. */
 export interface Option {
   value: string
   label: string
@@ -46,9 +47,9 @@ export type Field =
   | (FieldBase & { type: 'number'; unit?: string; min?: number; max?: number; step?: number })
   | (FieldBase & { type: 'money' })
   | (FieldBase & { type: 'date' })
-  | (FieldBase & { type: 'select'; options: Option[] })
+  | (FieldBase & { type: 'select'; options: Option[]; optionsFrom?: (plan: PlanDoc) => Option[]; noOptionsText?: string })
   | (FieldBase & { type: 'segmented'; options: Option[] })
-  | (FieldBase & { type: 'chips'; options: Option[]; max?: number })
+  | (FieldBase & { type: 'chips'; options: Option[]; max?: number; optionsFrom?: (plan: PlanDoc) => Option[]; noOptionsText?: string })
   | (FieldBase & { type: 'toggle'; onLabel?: string; offLabel?: string })
   | (FieldBase & { type: 'rate'; max?: number; labels?: string[] })
   | (FieldBase & { type: 'evidenceLadder' })

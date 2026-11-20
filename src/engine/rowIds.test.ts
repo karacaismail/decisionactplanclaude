@@ -9,6 +9,10 @@ import { goalOf, movesOf, resourcesOf, tasksOf } from './strategy'
 function legacyPlan(): PlanDoc {
   const p = emptyPlan('p', 'Plan')
   p.revision = 7
+  /* Risk bağı için varsayım, risk ve yol adayı satırları da kimlik alır. */
+  p.steps['10'] = { values: { assumptions: [{ assumption: 'Ruhsat 1 ayda çıkar.' }] }, status: 'tamam', updatedAt: '2026-10-28T00:00:00.000Z' }
+  p.steps['17'] = { values: { risks: [{ risk: 'Ruhsat gecikir.' }] }, status: 'tamam', updatedAt: '2026-10-29T00:00:00.000Z' }
+  p.steps['18'] = { values: { paths: [{ name: 'Durakta satış' }] }, status: 'tamam', updatedAt: '2026-10-30T00:00:00.000Z' }
   p.steps['S25'] = { values: { moves: [{ move: 'Tezgâh kur', capability: 'Satış' }, { _id: 'satir-x', move: 'Ortak bul', capability: 'Ağ' }] }, status: 'tamam', updatedAt: '2026-11-01T00:00:00.000Z' }
   p.steps['U31'] = { values: { objective: 'İlk 10 müşteri', keyResults: [{ kr: 'Müşteri', target: '10' }] }, status: 'tamam', updatedAt: '2026-11-02T00:00:00.000Z' }
   p.steps['U32'] = { values: { now: [{ action: 'A' }, { action: 'B' }], next: [{ action: 'C' }], later: [] }, status: 'taslak', updatedAt: '2026-11-03T00:00:00.000Z' }
@@ -25,7 +29,7 @@ describe('satır kimliği taşıması', () => {
   it('kimliği olmayan her satıra kimlik verir, var olan kimliği korur', () => {
     const p = stampRowIds(legacyPlan())
     const rows = allRows(p)
-    expect(rows.length).toBe(7)
+    expect(rows.length).toBe(10)
     expect(rows.every((r) => typeof r._id === 'string' && (r._id as string).length > 0)).toBe(true)
     expect((p.steps['S25'].values.moves as { _id: string }[])[1]._id).toBe('satir-x')
     expect(new Set(rows.map((r) => r._id)).size).toBe(rows.length)

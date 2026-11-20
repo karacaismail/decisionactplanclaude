@@ -3,6 +3,7 @@ import { ADVANTAGE_LEVELS, STRENGTH_LABEL, strengthsOf } from '@/engine/strength
 import { CROSS_QUESTIONS, ORIGIN_OPTIONS } from '@/engine/situation'
 import { conditionsCalc, DEPENDENCY_OPTIONS, STAKEHOLDER_OPTIONS, DISSENT_OPTIONS, freeBudget, RELATION_OPTIONS, VEHICLE_OPTIONS } from '@/engine/crux'
 import { pathsCalc } from '@/engine/integrity'
+import { riskTargetOptions } from '@/engine/riskLinks'
 import { DOSSIER_KEYS } from '@/engine/strategy'
 import type { StepDef } from '../schema'
 import { formatDate, formatMoney } from '@/engine/format'
@@ -287,6 +288,7 @@ export const KARAR5: StepDef[] = [
             { key: 'trigger', type: 'text', label: 'Tetikleyici olay' },
             { key: 'response', type: 'text', label: 'Karşılık' },
             { key: 'owner', type: 'text', label: 'Sorumlu' },
+            { key: 'affects', type: 'select', label: 'Bu risk neyi etkiler?', help: 'Bir varsayım ya da bir yol adayı seçin. Riski hedefe 3.1 adımında bağlarsınız. Boş bırakabilirsiniz.', options: [], optionsFrom: riskTargetOptions, noOptionsText: 'Önce Adım 10\'da varsayım ya da Adım 18\'de yol adayı yazın.' },
           ] },
         ],
       },

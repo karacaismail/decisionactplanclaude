@@ -27,6 +27,7 @@ import { SubStageList } from '@/components/SubStageList'
 import { DraftReview } from '@/components/DraftReview'
 import { ProjectsSummaryCard } from '@/components/ProjectsSummaryCard'
 import { RepeaterTable } from '@/components/RepeaterTable'
+import { RISK_TARGET_LABEL, linkedRisks } from '@/engine/riskLinks'
 import { DRIFT_COLUMNS, DRIFT_EXAMPLE, DRIFT_KINDS, DRIFT_TITLE, driftRows, setDriftRows } from '@/engine/drift'
 const HOLDS: ChoiceHolds[] = ['evet', 'kismen', 'hayir']
 const DECISION_HELP: Record<RenewalDecision, string> = {
@@ -79,6 +80,7 @@ export function ExecutionScreen() {
   const finiteDone = finite.filter((s) => s.state(plan) === 'tamam').length
   const showErrors = errors.length > 0
   const okrOn = okrEnabled(plan)
+  const riskLinks = linkedRisks(plan)
   /* Puan özeti yalnız karar sahibi düğmeye basınca dayanak alanına yazılır. Yazılım kararı vermez. */
   const applySummary = (text: string) => {
     setDraft((d) => ({ ...d, evidence: text }))
@@ -181,6 +183,23 @@ export function ExecutionScreen() {
             </div>
           </dl>
           {choice ? <p className="strateji-scope">Bugünkü seçim: {choice.path}</p> : null}
+          <section className="linked-risks" aria-labelledby="bagli-riskler">
+            <h3 className="substage-title" id="bagli-riskler">Bağlı riskler</h3>
+            {riskLinks.length ? (
+              <ul className="linked-risk-list">
+                {riskLinks.map((l) => (
+                  <li key={`${l.kind}-${l.target}`} className="linked-risk-item">
+                    <span className="linked-risk-target">{RISK_TARGET_LABEL[l.kind]}: {l.target}</span>
+                    <ul className="linked-risk-names">
+                      {l.risks.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="helper">Henüz hiçbir risk bağlanmadı. Riski Adım 17'de bir varsayıma ya da yola bağlayın. Hedefe bağlamak için 3.1 adımını açın.</p>
+            )}
+          </section>
           <DraftReview planId={plan.id} kind="kanit" onEmpty={() => renewalHead.current?.focus()} />
 
           {locked ? (

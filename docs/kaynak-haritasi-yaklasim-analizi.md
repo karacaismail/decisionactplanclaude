@@ -110,6 +110,8 @@ Vazgeçiş bu listede yoktur. 2.4 adımı vazgeçişi zaten zorunlu tutar.
 
 ### Öneri 4. Riski hedefe ve varsayıma bağlama
 
+**Durum.** Uygulandı. Risk tablosu Adım 17'dedir. Hedef sonra 3.1 adımında yazılır. Bu yüzden Adım 17'de risk yalnız bir varsayıma ya da bir yol adayına bağlanır. Hedef ile risk bağı 3.1 adımında kurulur. Hedef "Bu hedefi hangi riskler etkiler?" diye sorar. Seçim risk tablosundan gelir.
+
 **Ne yapılır?** Risk tablosunun her satırına bir soru eklenir: "Bu risk neyi etkiler?" Kullanıcı bir hedef, bir varsayım ya da bir yol seçer. 3.5 adımında bağlı riskler görünür.
 
 **Neden?** OECD rehberi risk yönetimini hedeflere ulaşmanın parçası sayar (p58-s011). Önemli riskler raporlanmazsa yanlış stratejik kararlar verilebilir (p56-s017, p56-s018). ISO 31000:2018 ve COSO ERM 2017 riski strateji belirlemeyle birlikte ele alır.

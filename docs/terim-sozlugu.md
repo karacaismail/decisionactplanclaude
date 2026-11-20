@@ -74,6 +74,7 @@ Adres değişmedi. Görev ekranının adresi yine `/projeler/<proje>/is/<görev>
 | Yeniden bakış tarihi | Karar sahibinin karara yeniden bakacağı gün | "Yeniden bakış tarihi: 1 Şubat 2027 Pazartesi günü" |
 | Plan ile gerçekleşen | Planlanan ile gerçekte olanın farkı. İki listede yazılır. | "Planda vardı ama bıraktık." |
 | Hamle etiketi | Ana hamlenin ne yaptığını gösteren etiket. İki değeri vardır: "Mevcut işi güçlendirir" ve "Yeni alan dener". | "2 hamle mevcut işi güçlendirir." |
+| Bağlı risk | Bir hedefi, varsayımı ya da yolu etkileyen risk | "Bu hedefi hangi riskler etkiler?" |
 
 ## Değişmeyen terimler
 

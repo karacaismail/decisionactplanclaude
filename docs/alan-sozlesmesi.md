@@ -39,7 +39,7 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 15 | offers | repeater, satır alanları `person, result (select: kabul, ret), ladder (evidenceLadder), reason` | Kontrol 4 |
 | 16 | contributionMid | money | Kontrol 5 |
 | 16 | paymentDays | repeater, satır alanları `date, balanceAfterKurus (money)` | Kontrol 5, kasa grafiği |
-| 17 | risks | repeater, satır alanları `risk, likelihood (rate 1 ile 3), impact (rate 1 ile 3), trigger, response, owner` | Kontrol 5 |
+| 17 | risks | repeater, satır alanları `risk, likelihood (rate 1 ile 3), impact (rate 1 ile 3), trigger, response, owner`. Yeni satır alanı `affects` isteğe bağlıdır. Değeri `varsayim:<satır kimliği>` ya da `yol:<satır kimliği>` olur. | Kontrol 5. `affects` alanını hiçbir kontrol okumaz. 3.5 adımındaki bağlı riskler okur. |
 | 04 | factorNotes | repeater, satır alanları `factor, change, effect (select: firsat, tehdit), action` | Adım 18 durum özeti |
 | 02 | horizon | textarea, isteğe bağlı | Teslim raporu, sınırlar |
 | 02 | ownerDividend, ownerDebtLimit, ownerNeverSell | text, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
@@ -77,6 +77,7 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 20 (çıkış kontrolü) | approvedBy, approvedAt | text ve date | Strateji oluşturmanın bitişi |
 | U31 (3.1) | objective | text | Yalnız kayıt. Aksiyon planı bu alanı okumaz. |
 | U31 (3.1) | keyResults | repeater, satır alanları `kr, baseline, target` | Adımın denetimi |
+| U31 (3.1) | objectiveRisks | chips, isteğe bağlı. Değerler Adım 17'deki risklerin satır kimliğidir. | Yalnız 3.5 adımındaki bağlı riskler okur. |
 | U32 (3.2) | now, next, later | repeater, satır alanları `action, owner, dueDate` | Aksiyon planı, 3.3 adımının önerisi |
 | U33 (3.3) | resources | repeater, satır alanları `item, budgetKurus (money), people` | Kaynak hesabı |
 | U33 (3.3) | resourceOwner, resourceShift | text ve textarea | Adımın tamamlanması |
@@ -153,6 +154,10 @@ Kayıt `plan.planDrift` alanında durur. Kayıt 20 Kasım 2026 Cuma günü eklen
 | dropped | liste, satır alanları `_id, what, why` | "Planda vardı ama bıraktık." listesi |
 
 `what` alanı "Ne oldu?" sorusunun cevabıdır. `why` alanı "Neden?" sorusunun cevabıdır. Kaydı olmayan eski plan boş listeyle açılır. Bozuk liste boş sayılır.
+
+## Kalıcı satır kimliği
+
+Risk bağı satır kimliğine dayanır. Bu yüzden şu satırlar açılışta kalıcı kimlik alır: Adım 10 `assumptions`, Adım 17 `risks` ve Adım 18 `paths`. Taşıma yalnız kimliği eksik satıra kimlik yazar. Adım durumu, sürüm ve eskime işareti değişmez. Silinen bir kayda giden bağ sayılmaz. Ekran bu bağda "Bu kayıt silindi. Yeniden seçin." yazar.
 
 ## Sürüm 3 taşıması
 

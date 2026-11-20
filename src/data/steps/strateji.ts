@@ -7,6 +7,7 @@
  */
 import type { StepDef } from '../schema'
 import { formatDate } from '@/engine/format'
+import { riskOptions } from '@/engine/riskLinks'
 import { CAPABILITY_OPTIONS, goalIssues, MOVE_FOCUS_OPTIONS, moveFocusCalc, moveIssues, optionIssues, OPTION_SOURCE_OPTIONS, resourceCalc, resourceIssues, taskIssues, TEST_RESULT_OPTIONS, testIssues, testsCalc } from '@/engine/strategy'
 
 type Row = Record<string, unknown>
@@ -211,6 +212,7 @@ export const UYGULAMA_PLANI: StepDef[] = [
         title: 'Hedef ve göstergeler',
         fields: [
           { key: 'objective', type: 'text', label: 'Hedef', required: true, maxLength: 160, placeholder: 'İlk 10 ödeyen müşteriyi kazanmak.' },
+          { key: 'objectiveRisks', type: 'chips', label: 'Bu hedefi hangi riskler etkiler?', help: 'Riskler Adım 17\'deki risk tablosundan gelir. Boş bırakabilirsiniz.', options: [], optionsFrom: riskOptions, noOptionsText: 'Adım 17\'de henüz risk yazılmadı.' },
           { key: 'keyResults', type: 'repeater', label: 'En çok üç gösterge', addLabel: 'Gösterge ekle', minRows: 1, maxRows: 3, columns: [
             { key: 'kr', type: 'text', label: 'Gösterge', placeholder: 'Ödeyen müşteri sayısı' },
             { key: 'baseline', type: 'text', label: 'Başlangıç değeri', placeholder: '0' },

@@ -7,6 +7,10 @@ import type { PlanDoc } from '@/data/types'
 
 /** Kimlik alan tekrarlı alanlar. Anahtar adım kimliği, değer o adımın satır listeleridir. */
 export const ROW_ID_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  /* Risk bağı varsayıma, yol adayına ve riske bu kimlikle bağlanır. Ayrıntı: src/engine/riskLinks.ts */
+  '10': ['assumptions'],
+  '17': ['risks'],
+  '18': ['paths'],
   S25: ['moves'],
   U31: ['keyResults'],
   U32: ['now', 'next', 'later'],

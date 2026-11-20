@@ -43,6 +43,12 @@ function prefixFor(key: string): ReactNode {
   return <TextAa size={18} aria-hidden />
 }
 
+/** Seçili değer artık seçeneklerde yoksa bunu açıkça söyler. Örneğin bağlı varsayım silindiyse. */
+function selectOptions(options: Option[], value: unknown): Option[] {
+  if (typeof value !== 'string' || !value || options.some((o) => o.value === value)) return options
+  return [...options, { value, label: 'Bu kayıt silindi. Yeniden seçin.' }]
+}
+
 /** Seçenek açıklamaları balonda liste olur. */
 function optionsTooltip(options: Option[]): ReactNode | null {
   const withHelp = options.filter((o) => o.help)
@@ -163,11 +169,13 @@ export function FieldControl({ field, value, onChange, plan, values, compact, id
         <DatePicker id={id} className={cellClass} classNames={DATE_CLASS_NAMES} getPopupContainer={formPopupContainer} variant={variant} aria-label={ariaLabel} components={TEXT_INPUT_COMPONENTS} autoComplete="off" value={value ? dayjs(value as string) : null} format="D MMMM YYYY" onChange={(d) => onChange(d ? d.format('YYYY-MM-DD') : null)} placeholder="Gün seçin" suffix={<CalendarBlank size={18} aria-hidden />} />,
         { extra: value ? formatDate(value as string) : null, tooltip: 'Takvimden gün seçin. Tarih "13 Kasım 2026" biçiminde görünür.' },
       )
-    case 'select':
+    case 'select': {
+      const options = selectOptions(field.optionsFrom ? field.optionsFrom(plan) : field.options, value)
       return wrap(
-        <Select id={id} className={cellClass} variant={variant} aria-label={ariaLabel} components={TEXT_INPUT_COMPONENTS} autoComplete="off" value={(value as string) ?? undefined} options={field.options} onChange={onChange} placeholder={field.placeholder ?? 'Seçin'} allowClear showSearch optionFilterProp="label" notFoundContent="Eşleşen seçenek yok." />,
-        { tooltip: optionsTooltip(field.options), extra: field.options.find((o) => o.value === value)?.help },
+        <Select id={id} className={cellClass} variant={variant} aria-label={ariaLabel} components={TEXT_INPUT_COMPONENTS} autoComplete="off" value={(value as string) ?? undefined} options={options} onChange={onChange} placeholder={field.placeholder ?? 'Seçin'} allowClear showSearch optionFilterProp="label" notFoundContent={field.noOptionsText ?? 'Eşleşen seçenek yok.'} />,
+        { tooltip: optionsTooltip(options), extra: options.find((o) => o.value === value)?.help },
       )
+    }
     case 'segmented':
       return wrap(
         <Radio.Group
@@ -185,9 +193,11 @@ export function FieldControl({ field, value, onChange, plan, values, compact, id
     case 'chips': {
       const sel = (value as string[]) ?? []
       const full = Boolean(field.max) && sel.length >= (field.max ?? 0)
+      const options = field.optionsFrom ? field.optionsFrom(plan) : field.options
+      if (!options.length && field.noOptionsText) return wrap(<span id={id} className="helper">{field.noOptionsText}</span>, { labelAs: 'span' })
       return wrap(
         <div role="group" aria-labelledby={field.label && !compact ? `${id}-etiket` : undefined} aria-label={ariaLabel} className="chip-row">
-          {field.options.map((o) => {
+          {options.map((o) => {
             const on = sel.includes(o.value)
             const disabled = !on && full
             return (
@@ -205,7 +215,7 @@ export function FieldControl({ field, value, onChange, plan, values, compact, id
             )
           })}
         </div>,
-        { extra: field.max ? `En çok ${field.max} seçim. Seçili: ${sel.length}.` : `Seçili: ${sel.length}.`, tooltip: optionsTooltip(field.options), labelAs: 'span' },
+        { extra: field.max ? `En çok ${field.max} seçim. Seçili: ${sel.length}.` : `Seçili: ${sel.length}.`, tooltip: optionsTooltip(options), labelAs: 'span' },
       )
     }
     case 'toggle':
