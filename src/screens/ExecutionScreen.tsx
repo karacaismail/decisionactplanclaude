@@ -28,6 +28,8 @@ import { DraftReview } from '@/components/DraftReview'
 import { ProjectsSummaryCard } from '@/components/ProjectsSummaryCard'
 import { RepeaterTable } from '@/components/RepeaterTable'
 import { RISK_TARGET_LABEL, linkedRisks } from '@/engine/riskLinks'
+import { linkGaps } from '@/engine/linkCheck'
+import { stepHeading, stepPath } from '@/data/registry'
 import { DRIFT_COLUMNS, DRIFT_EXAMPLE, DRIFT_KINDS, DRIFT_TITLE, driftRows, setDriftRows } from '@/engine/drift'
 const HOLDS: ChoiceHolds[] = ['evet', 'kismen', 'hayir']
 const DECISION_HELP: Record<RenewalDecision, string> = {
@@ -81,6 +83,7 @@ export function ExecutionScreen() {
   const showErrors = errors.length > 0
   const okrOn = okrEnabled(plan)
   const riskLinks = linkedRisks(plan)
+  const gaps = linkGaps(plan)
   /* Puan özeti yalnız karar sahibi düğmeye basınca dayanak alanına yazılır. Yazılım kararı vermez. */
   const applySummary = (text: string) => {
     setDraft((d) => ({ ...d, evidence: text }))
@@ -150,6 +153,23 @@ export function ExecutionScreen() {
             <HedefTakibi plan={plan} onUseSummary={applySummary} />
           </Suspense>
         ) : null}
+
+        <Card className="link-check-card" title={<h2 className="card-heading">Bağ denetimi</h2>} extra={<Tag>{gaps.length} eksik bağ</Tag>}>
+          <p className="helper">Yazılım yazılan kayıtlara bakar. Eksik bağı gösterir ve soru sorar. Bağı siz kurarsınız. Bu liste hiçbir kararı durdurmaz.</p>
+          {gaps.length ? (
+            <ul className="link-gap-list">
+              {gaps.map((g, i) => (
+                <li key={`${g.kind}-${i}`} className="link-gap-item">
+                  <span>{g.text}</span>
+                  <span className="link-gap-question">{g.question}</span>
+                  <Link to={stepPath(g.step)}>"{stepHeading(g.step)}" adımını açın.</Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="helper">Eksik bağ bulunmadı.</p>
+          )}
+        </Card>
 
         <Card title={<h2 className="card-heading">Yürütme kararları</h2>}>
           <p className="helper">Alt aşama 3.4 Karar 6 ve Karar 7 ile yürür. Karar 8 işin yönünü sorar ve 3.5'in parçasıdır. Her kararın sonunda bir kontrol vardır.</p>

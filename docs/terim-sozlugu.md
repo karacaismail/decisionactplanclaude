@@ -75,6 +75,8 @@ Adres değişmedi. Görev ekranının adresi yine `/projeler/<proje>/is/<görev>
 | Plan ile gerçekleşen | Planlanan ile gerçekte olanın farkı. İki listede yazılır. | "Planda vardı ama bıraktık." |
 | Hamle etiketi | Ana hamlenin ne yaptığını gösteren etiket. İki değeri vardır: "Mevcut işi güçlendirir" ve "Yeni alan dener". | "2 hamle mevcut işi güçlendirir." |
 | Bağlı risk | Bir hedefi, varsayımı ya da yolu etkileyen risk | "Bu hedefi hangi riskler etkiler?" |
+| Bağ denetimi | Strateji zincirindeki eksik bağların listesi. Yazılım bağı kurmaz. | "Bağ denetimi: 3 eksik bağ" |
+| Eksik bağ | Bir kaydın bağlanması gereken kayda bağlanmaması | Örneğin bir iş hiçbir ana hamleye bağlanmadı. |
 
 ## Değişmeyen terimler
 

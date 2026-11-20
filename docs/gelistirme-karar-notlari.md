@@ -77,6 +77,8 @@ Her iş bir sonuca hizmet etmelidir. Hiçbir sonuca hizmet etmeyen iş boşa har
 
 Sunucu sürümünde bu bağ Plan modülünün içinde kalır. İş ve hedef aynı modüldedir. Bu yüzden bağ bir bağlantı alanıyla kurulabilir. Kaynak: `docs/butunlesik-gelistirme-raporu.md`, 5.2 ve 6.1 bölümleri.
 
+**Durum, 20 Kasım 2026 Cuma günü.** Kaynak haritası analizinin 1. önerisi bu notun bir kısmını uyguladı. 3.2 adımındaki iş artık bir ana hamleye bağlanır. "Strateji uygulama" ekranı bağ denetimini gösterir. İş ile 3.1 hedefi arasındaki doğrudan bağ henüz yok. Bu bağ bu notta açık kalır.
+
 ### Ne olunca bitmiş sayılır?
 
 - 3.2 adımında her işin yanında hedef seçimi görünür.

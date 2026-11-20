@@ -316,6 +316,19 @@ Risk tablosu Adım 17'dedir. Hedef ise sonra 3.1 adımında yazılır. Bu yüzde
 | Riskin etkilediği varsayım ya da yol | Adım 17 | Adım 10'daki varsayımları ve Adım 18'deki yol adaylarını seçenek olarak gösterir. | Risk satırında "Bu risk neyi etkiler?" sorusunu cevaplar. |
 | Hedefi etkileyen riskler | 3.1 | Adım 17'deki riskleri seçenek olarak gösterir. | "Bu hedefi hangi riskler etkiler?" sorusunu cevaplar. |
 | Bağlı riskler | 3.5, "Strateji uygulama" ekranı | Bağlı riskleri hedef, varsayım ve yol başlıklarıyla listeler. | Listeyi okur. |
+| Bağ denetimi | "Strateji uygulama" ekranı | Beş eksik bağı listeler. Her eksik bağ için bir soru sorar. Bağı kendisi kurmaz. | Bağı ilgili adımda kurar. |
+| İşin ana hamleye bağı | 3.2 | 2.5 adımındaki hamleleri seçenek olarak gösterir. | "Hangi ana hamleye hizmet ediyor?" sorusunu cevaplar. |
+| Hedefin sorumlusu | 3.1 | Boş alanı bağ denetiminde gösterir. | "Bu hedefin sorumlusu kim?" sorusunu cevaplar. |
+
+Bağ denetimi beş eksik bağı arar:
+
+1. Seçime bağı yazılmayan ana hamle. Bağ 2.5 adımındaki "Seçime nasıl hizmet eder?" alanıdır.
+2. Hiçbir ana hamleye bağlanmayan iş. Bağ 3.2 adımında kurulur.
+3. Hiçbir hedefe bağlanmayan gösterge. Hedef boşken yazılan gösterge bu durumdadır.
+4. Sorumlusu ya da kaynağı yazılmayan hedef. Kaynak 3.3 adımında yazılır.
+5. Hiçbir hedefi, varsayımı ya da yolu etkilemeyen risk.
+
+Vazgeçiş bu listede yoktur. 2.4 adımı vazgeçişi zaten zorunlu tutar. Bağ denetimi hiçbir kontrolü durdurmaz. 3.1, 3.2 ve 3.3 adımlarının tamamlanma kuralı değişmedi.
 
 ## 7. Yazılım neyi yapmaz?
 
@@ -332,6 +345,7 @@ Risk tablosu Adım 17'dedir. Hedef ise sonra 3.1 adımında yazılır. Bu yüzde
 - Gözden geçiren kişi karar vermez. Kararı yine karar sahibi verir ve kaydeder.
 - Yazılım yeniden bakış için sabit bir aralık koymaz. Tarihi karar sahibi yazar. Tarih gelince karar değişmez.
 - Yazılım hamle etiketleri için doğru oranı söylemez. Oranı karar sahibi değerlendirir.
+- Yazılım eksik bağı kendisi kurmaz. Bağın yanlış olduğuna da karar vermez. Bağı kullanıcı kurar.
 
 ## 8. Kaynak plandan farklar
 
@@ -370,6 +384,7 @@ Her kuralın tek bir kaynağı vardır. Ekranlar kuralı yeniden yazmaz, kaynakt
 | Yedek durumu | `src/engine/backup.ts` |
 | Sahip beklentisi kartının risk sorusu | `src/engine/owner.ts` |
 | Risk bağı ve bağlı riskler | `src/engine/riskLinks.ts` |
+| Bağ denetimi | `src/engine/linkCheck.ts` |
 | Güven düzeyi ve yeniden bakış tarihi | `src/engine/revisit.ts` |
 | Plan ile gerçekleşen | `src/engine/drift.ts` |
 | Bölümün görünmesi, zorunlu alanlar ve sekmeler | `src/components/FormRenderer.tsx` |

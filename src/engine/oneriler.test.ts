@@ -16,6 +16,7 @@ import { CONFIDENCE_OPTIONS, dueRevisits } from './revisit'
 import { DRIFT_COLUMNS, DRIFT_TITLE, driftRows, setDriftRows } from './drift'
 import { moveFocusCalc, moveFocusCount, movesOf } from './strategy'
 import { linkedRisks, riskOptions, riskTargetOptions } from './riskLinks'
+import { LINK_GAP_KINDS, linkGaps } from './linkCheck'
 
 const columnsOf = (step: string, key: string): Field[] => {
   for (const sec of STEPS[step].sections) {
@@ -260,5 +261,72 @@ describe('Öneri 4. Riski hedefe ve varsayıma bağlama', () => {
     expect(riskOptions(m)[0].value).toBe((m.steps['17'].values.risks as Record<string, unknown>[])[0]._id)
     expect(riskTargetOptions(m)[0].value).toBe(`varsayim:${(m.steps['10'].values.assumptions as Record<string, unknown>[])[0]._id}`)
     expect(linkedRisks(m)).toEqual([])
+  })
+})
+
+describe('Öneri 1. Bağ denetimi', () => {
+  const linked = (): PlanDoc => {
+    const p = emptyPlan('p', 'Plan')
+    p.steps['17'] = { values: { risks: [{ _id: 'risk-1', risk: 'Sipariş az gelir.', affects: 'yol:yol-1' }] }, status: 'tamam', updatedAt: '' }
+    p.steps['18'] = { values: { paths: [{ _id: 'yol-1', name: 'Durakta satış' }] }, status: 'tamam', updatedAt: '' }
+    p.steps.S25 = { values: { moves: [{ _id: 'h1', move: 'Tezgâh kur', serves: 'Durakta satışı başlatır', capability: 'Kurulum' }] }, status: 'tamam', updatedAt: '' }
+    p.steps.U31 = { values: { objective: 'İlk 10 ödeyen müşteri', objectiveOwner: 'Ali', keyResults: [{ _id: 'g1', kr: 'Ödeyen müşteri', target: '10' }] }, status: 'tamam', updatedAt: '' }
+    p.steps.U32 = { values: { now: [{ _id: 'i1', action: 'Tezgâhı sipariş et', owner: 'Ali', dueDate: '2026-12-01', move: 'h1' }] }, status: 'tamam', updatedAt: '' }
+    p.steps.U33 = { values: { resources: [{ _id: 'k1', item: 'Tezgâh', budgetKurus: 100000 }] }, status: 'tamam', updatedAt: '' }
+    return p
+  }
+  it('bütün bağlar yazılınca eksik bağ yoktur', () => {
+    expect(linkGaps(linked())).toEqual([])
+  })
+  it('beş eksik bağı bulur, her biri için soru sorar', () => {
+    const p = linked()
+    p.steps.S25.values.moves = [{ _id: 'h1', move: 'Tezgâh kur', capability: 'Kurulum' }]
+    p.steps.U32.values.now = [{ _id: 'i1', action: 'Tezgâhı sipariş et', owner: 'Ali', dueDate: '2026-12-01' }]
+    p.steps.U31.values = { keyResults: [{ _id: 'g1', kr: 'Ödeyen müşteri', target: '10' }] }
+    p.steps['17'].values.risks = [{ _id: 'risk-1', risk: 'Sipariş az gelir.' }]
+    const gaps = linkGaps(p)
+    expect(gaps.map((g) => g.kind)).toEqual(['hamle', 'is', 'gosterge', 'risk'])
+    for (const g of gaps) expect(g.question).toMatch(/\?$/)
+    const q = linked()
+    q.steps.U31.values = { objective: 'İlk 10 ödeyen müşteri', keyResults: [{ _id: 'g1', kr: 'Ödeyen müşteri', target: '10' }] }
+    q.steps.U33.values = { resources: [] }
+    expect(linkGaps(q).map((g) => [g.kind, g.text])).toEqual([
+      ['hedef', '"İlk 10 ödeyen müşteri" hedefinin sorumlusu yazılmadı.'],
+      ['hedef', '"İlk 10 ödeyen müşteri" hedefi için kaynak yazılmadı.'],
+    ])
+  })
+  it('hedefe bağlanan risk eksik sayılmaz, silinmiş kayda giden bağ eksik sayılır', () => {
+    const p = linked()
+    p.steps['17'].values.risks = [{ _id: 'risk-1', risk: 'Sipariş az gelir.', affects: 'yol:silindi' }, { _id: 'risk-2', risk: 'Ruhsat gecikir.' }]
+    p.steps.U31.values.objectiveRisks = ['risk-2']
+    expect(linkGaps(p).map((g) => g.text)).toEqual(['"Sipariş az gelir." riskinin neyi etkilediği yazılmadı.'])
+  })
+  it('vazgeçiş listede yoktur', () => {
+    expect(LINK_GAP_KINDS).toEqual(['hamle', 'is', 'gosterge', 'hedef', 'risk'])
+  })
+  it('3.2 işi "Hangi ana hamleye hizmet ediyor?" diye sorar, seçim 2.5 adımından gelir', () => {
+    const col = columnsOf('U32', 'now').find((c) => c.key === 'move')
+    expect(col?.label).toBe('Hangi ana hamleye hizmet ediyor?')
+    expect(col?.required).toBeFalsy()
+    expect(col && col.type === 'select' && col.optionsFrom ? col.optionsFrom(linked()) : []).toEqual([{ value: 'h1', label: 'Tezgâh kur' }])
+  })
+  it('denetim hiçbir kontrolü durdurmaz ve planı değiştirmez', () => {
+    const p = linked()
+    p.steps.U32.values.now = [{ _id: 'i1', action: 'Bağsız iş', owner: 'Ali', dueDate: '2026-12-01' }]
+    const before = JSON.stringify(p)
+    const suggested = DECISIONS.map((d) => evaluateGate(d.gate, p).suggested)
+    expect(linkGaps(p)).toHaveLength(1)
+    expect(JSON.stringify(p)).toBe(before)
+    expect(STEPS.U32.validate!(p.steps.U32.values, p)).toEqual([])
+    const q = linked()
+    expect(DECISIONS.map((d) => evaluateGate(d.gate, q).suggested)).toEqual(suggested)
+  })
+  it('yeni bağ alanları olmayan eski plan açılır, denetim yalnız eksik bağı gösterir', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.steps.S25 = { values: { moves: [{ move: 'Tezgâh kur', serves: 'Satışı başlatır', capability: 'Kurulum' }] }, status: 'tamam', updatedAt: '' }
+    p.steps.U32 = { values: { now: [{ action: 'Tezgâhı sipariş et', owner: 'Ali', dueDate: '2026-12-01' }] }, status: 'tamam', updatedAt: '' }
+    const m = migratePlan(p)
+    expect(m.steps.U32.status).toBe('tamam')
+    expect(linkGaps(m).map((g) => g.kind)).toEqual(['is'])
   })
 })

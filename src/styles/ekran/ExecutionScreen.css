@@ -83,3 +83,11 @@
 .linked-risk-target { font-weight: 600; overflow-wrap: break-word; }
 
 .linked-risk-names { margin: var(--space-1) 0 0; padding-inline-start: var(--space-6); display: grid; gap: var(--space-1); overflow-wrap: break-word; }
+
+.link-gap-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+
+.link-gap-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-width: 0; overflow-wrap: break-word; }
+
+.link-gap-question { font-weight: 600; }
+
+.link-gap-item a { display: inline-flex; align-items: center; min-height: var(--target-touch); width: fit-content; }

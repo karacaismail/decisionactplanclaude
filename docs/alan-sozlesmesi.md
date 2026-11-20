@@ -77,8 +77,9 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 20 (çıkış kontrolü) | approvedBy, approvedAt | text ve date | Strateji oluşturmanın bitişi |
 | U31 (3.1) | objective | text | Yalnız kayıt. Aksiyon planı bu alanı okumaz. |
 | U31 (3.1) | keyResults | repeater, satır alanları `kr, baseline, target` | Adımın denetimi |
+| U31 (3.1) | objectiveOwner | text, isteğe bağlı | Yalnız bağ denetimi okur. |
 | U31 (3.1) | objectiveRisks | chips, isteğe bağlı. Değerler Adım 17'deki risklerin satır kimliğidir. | Yalnız 3.5 adımındaki bağlı riskler okur. |
-| U32 (3.2) | now, next, later | repeater, satır alanları `action, owner, dueDate` | Aksiyon planı, 3.3 adımının önerisi |
+| U32 (3.2) | now, next, later | repeater, satır alanları `action, owner, dueDate`. Yeni satır alanı `move` isteğe bağlıdır. Değeri 2.5 adımındaki hamlenin satır kimliğidir. | Aksiyon planı, 3.3 adımının önerisi. `move` alanını yalnız bağ denetimi okur. |
 | U33 (3.3) | resources | repeater, satır alanları `item, budgetKurus (money), people` | Kaynak hesabı |
 | U33 (3.3) | resourceOwner, resourceShift | text ve textarea | Adımın tamamlanması |
 | 21 | buildWeeks | number | Adım 21 uyarısı |

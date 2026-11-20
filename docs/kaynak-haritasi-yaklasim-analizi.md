@@ -56,6 +56,8 @@ Ekler faydaya göre sıralandı. İlk dört ek OECD rehberiyle doğrudan bağlı
 
 ### Öneri 1. Bağ denetimi
 
+**Durum.** Uygulandı. İki bağ için yeni alan gerekti. 3.2 adımındaki iş artık bir ana hamle seçer. 3.1 adımındaki hedef artık bir sorumlu yazar. Hedefin kaynağı 3.3 adımındaki kaynak satırlarından okunur.
+
 **Ne yapılır?** Yazılım strateji zincirindeki eksik bağları listeler. Yazılım beş eksik bağı arar:
 
 1. Hiçbir seçime hizmet etmeyen ana hamle.

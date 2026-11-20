@@ -5,12 +5,15 @@
  * Strateji uygulama: 3.1 Hedef ve gösterge, 3.2 Ana işler ve sorumlular, 3.3 Kaynak ve bütçe.
  * Yazılım teşhis koymaz, yol seçmez ve hamle önermez. Stratej önerir, karar sahibi seçer.
  */
-import type { StepDef } from '../schema'
+import type { Field, StepDef } from '../schema'
 import { formatDate } from '@/engine/format'
 import { riskOptions } from '@/engine/riskLinks'
-import { CAPABILITY_OPTIONS, goalIssues, MOVE_FOCUS_OPTIONS, moveFocusCalc, moveIssues, optionIssues, OPTION_SOURCE_OPTIONS, resourceCalc, resourceIssues, taskIssues, TEST_RESULT_OPTIONS, testIssues, testsCalc } from '@/engine/strategy'
+import { CAPABILITY_OPTIONS, goalIssues, MOVE_FOCUS_OPTIONS, moveFocusCalc, moveIssues, movesOf, optionIssues, OPTION_SOURCE_OPTIONS, resourceCalc, resourceIssues, taskIssues, TEST_RESULT_OPTIONS, testIssues, testsCalc } from '@/engine/strategy'
 
 type Row = Record<string, unknown>
+
+/** 3.2 işinin ana hamleye bağı. Seçenekler 2.5 adımındaki hamlelerdir. Bağ denetimi bu bağı okur. */
+const TASK_MOVE: Field = { key: 'move', type: 'select', label: 'Hangi ana hamleye hizmet ediyor?', help: 'Boş bırakabilirsiniz. Bağ denetimi boş bağı gösterir.', options: [], optionsFrom: (plan) => movesOf(plan).map((m) => ({ value: m.id, label: m.move })), noOptionsText: '2.5 adımında henüz ana hamle yazılmadı.' }
 
 function rows(v: unknown): Row[] {
   return Array.isArray(v) ? (v as Row[]) : []
@@ -212,6 +215,7 @@ export const UYGULAMA_PLANI: StepDef[] = [
         title: 'Hedef ve göstergeler',
         fields: [
           { key: 'objective', type: 'text', label: 'Hedef', required: true, maxLength: 160, placeholder: 'İlk 10 ödeyen müşteriyi kazanmak.' },
+          { key: 'objectiveOwner', type: 'text', label: 'Bu hedefin sorumlusu kim?', help: 'Boş bırakabilirsiniz. Bağ denetimi boş alanı gösterir.', maxLength: 120 },
           { key: 'objectiveRisks', type: 'chips', label: 'Bu hedefi hangi riskler etkiler?', help: 'Riskler Adım 17\'deki risk tablosundan gelir. Boş bırakabilirsiniz.', options: [], optionsFrom: riskOptions, noOptionsText: 'Adım 17\'de henüz risk yazılmadı.' },
           { key: 'keyResults', type: 'repeater', label: 'En çok üç gösterge', addLabel: 'Gösterge ekle', minRows: 1, maxRows: 3, columns: [
             { key: 'kr', type: 'text', label: 'Gösterge', placeholder: 'Ödeyen müşteri sayısı' },
@@ -252,16 +256,19 @@ export const UYGULAMA_PLANI: StepDef[] = [
             { key: 'action', type: 'text', label: 'İş' },
             { key: 'owner', type: 'text', label: 'Sorumlu' },
             { key: 'dueDate', type: 'date', label: 'Bitiş tarihi' },
+            TASK_MOVE,
           ] },
           { key: 'next', type: 'repeater', label: 'Sonra. 90 günden sonraki 3 ay.', addLabel: 'İş ekle', columns: [
             { key: 'action', type: 'text', label: 'İş' },
             { key: 'owner', type: 'text', label: 'Sorumlu' },
             { key: 'dueDate', type: 'date', label: 'Bitiş tarihi' },
+            TASK_MOVE,
           ] },
           { key: 'later', type: 'repeater', label: 'Daha sonra. 6 aydan sonrası.', addLabel: 'İş ekle', columns: [
             { key: 'action', type: 'text', label: 'İş' },
             { key: 'owner', type: 'text', label: 'Sorumlu' },
             { key: 'dueDate', type: 'date', label: 'Bitiş tarihi' },
+            TASK_MOVE,
           ] },
         ],
       },
