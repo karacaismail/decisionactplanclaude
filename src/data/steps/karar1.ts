@@ -1,5 +1,6 @@
 import type { StepDef } from '../schema'
 import { UNCERTAINTY_OPTIONS } from '@/engine/crux'
+import { ownerRiskCalc } from '@/engine/owner'
 
 const RATE5 = ['Çok zayıf', 'Zayıf', 'Orta', 'İyi', 'Çok iyi']
 
@@ -188,6 +189,18 @@ export const KARAR1: StepDef[] = [
           { key: 'hoursPerWeek', type: 'number', label: 'Haftada kaç saat ayıracaksınız?', unit: 'saat', min: 1, max: 80, span: 8 },
           { key: 'horizon', type: 'textarea', label: 'Üç yıl sonra bu iş nerede olsun?', help: 'Bu cevap bir sınır değildir. Stratej yolları bu beklentiye göre geliştirir. Boş kalabilir.', rows: 2, maxLength: 300, placeholder: 'Örneğin: Mahallede iki şube. Kendi maaşımı işten alıyorum.' },
           { key: 'hoursNote', type: 'info', label: 'Dikkat', tone: 'uyari', text: 'Haftada 10 saatten az zaman var. Karar sürelerini iki katıyla planlayın. Yeni süre ek harcama yetkisi vermez.', when: { all: [{ field: { key: 'hoursPerWeek', truthy: true } }, { not: { field: { key: 'hoursPerWeek', in: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80] } } }] } },
+        ],
+      },
+      {
+        title: 'Sahip beklentisi',
+        description: 'Sahipler şirketin sahibidir. Aile şirketinde sahipler aile ya da ortaklardır. Bu bölümü boş bırakabilirsiniz.',
+        optional: true,
+        fields: [
+          { key: 'ownerDividend', type: 'text', label: 'Sahipler yıllık ne kadar kâr payı bekliyor?', maxLength: 200, placeholder: 'Örneğin kârın yüzde 20\'si.' },
+          { key: 'ownerDebtLimit', type: 'text', label: 'Şirket en çok ne kadar borçlanabilir?', maxLength: 200, placeholder: 'Örneğin yıllık cironun yarısı.' },
+          { key: 'ownerRisk', type: 'calc', label: 'Sahipler hangi riski kabul etmez?', compute: (v, plan) => ownerRiskCalc(v, plan) },
+          { key: 'ownerNeverSell', type: 'text', label: 'Sahipler hangi işi hiçbir koşulda satmaz?', maxLength: 200, placeholder: 'Örneğin ilk kurulan atölye.' },
+          { key: 'ownerSociety', type: 'textarea', label: 'Sahiplerin çevre ve toplum beklentisi nedir?', rows: 2, maxLength: 300, placeholder: 'Örneğin işçileri mahalleden alırız.' },
         ],
       },
     ],

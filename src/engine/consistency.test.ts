@@ -261,6 +261,8 @@ describe('isteğe bağlı bölüm hiçbir kuralın istediği alanı taşımaz', 
    * Alan bütçesi. Kapsam kaymasına karşı kontroldür.
    * Yeni alan eklemek bu testi kırar. Bütçeyi yükseltme kararını karar sahibi verir.
    * Gerekçe docs/strateji-tanimi-bosluk-ve-bilinmeyen-analizi.md dosyasının 10.3. bölümündedir.
+   * Ürün sahibi 20 Kasım 2026 Cuma günü "Sahip beklentisi" kartını onayladı. Kart isteğe bağlı bölümde 4 alan ekler.
+   * Bu yüzden toplam bütçe 240'tan 244'e çıktı. Açık gelen bölümlerin bütçesi değişmedi.
    */
   it('strateji öncesi alan sayısı bütçeyi aşmaz', () => {
     let all = 0
@@ -271,7 +273,7 @@ describe('isteğe bağlı bölüm hiçbir kuralın istediği alanı taşımaz', 
         if (!sec.optional) open += real(sec).length
       }
     }
-    expect(all).toBeLessThanOrEqual(240)
+    expect(all).toBeLessThanOrEqual(244)
     expect(open).toBeLessThanOrEqual(149)
   })
 

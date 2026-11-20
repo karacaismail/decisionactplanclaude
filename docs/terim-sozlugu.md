@@ -67,6 +67,8 @@ Adres değişmedi. Görev ekranının adresi yine `/projeler/<proje>/is/<görev>
 
 | Terim | Anlamı | Örnek |
 |---|---|---|
+| Sahip | Şirketin sahibi. Aile şirketinde sahipler aile ya da ortaklardır. | "Sahip beklentisi" |
+| Sahip beklentisi | Sahiplerin şirketten beklediği şeyler. Örneğin kâr payı ve borç sınırı. | "Sahipler yıllık ne kadar kâr payı bekliyor?" |
 | Gözden geçiren | Kararı inceleyen kurul ya da kişi. Gözden geçiren karar vermez. | "Gözden geçiren: Yönetim kurulu" |
 | Güven düzeyi | Karar sahibinin karardan ne kadar emin olduğu. Üç cevap vardır: "Eminim", "Kısmen eminim" ve "Emin değilim". | "Güven düzeyi: Kısmen eminim" |
 | Yeniden bakış tarihi | Karar sahibinin karara yeniden bakacağı gün | "Yeniden bakış tarihi: 1 Şubat 2027 Pazartesi günü" |

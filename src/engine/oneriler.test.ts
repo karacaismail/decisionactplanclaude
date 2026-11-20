@@ -4,6 +4,9 @@
  */
 import { describe, expect, it } from 'vitest'
 import { DECISIONS } from '@/data/decisions'
+import { buildDemoPlan } from '@/data/demo'
+import { buildHandoffReport } from '@/reports/handoff'
+import { evaluateReadiness } from './readiness'
 import { STEPS } from '@/data/registry'
 import type { Field } from '@/data/schema'
 import { emptyPlan, type Decision, type PlanDoc } from '@/data/types'
@@ -151,5 +154,54 @@ describe('Öneri 7. Keşif ve mevcut işi güçlendirme etiketi', () => {
     const m = migratePlan(p)
     expect(movesOf(m)).toEqual([{ id: 'a', move: 'Durakta satış', serves: null, capability: 'Satış', have: 'var', focus: null }])
     expect(moveFocusCount(m.steps.S25.values)).toEqual({ guclendirir: 0, dener: 0, none: 1 })
+  })
+})
+
+describe('Öneri 2. Sahip beklentisi kartı', () => {
+  const OWNER_KEYS = ['ownerDividend', 'ownerDebtLimit', 'ownerNeverSell', 'ownerSociety']
+  const section = () => STEPS['02'].sections.find((s) => s.title === 'Sahip beklentisi')
+  it('Adım 02 isteğe bağlı bir "Sahip beklentisi" bölümü taşır', () => {
+    const sec = section()
+    expect(sec?.optional).toBe(true)
+    expect(sec?.fields.filter((f) => f.type !== 'calc' && f.type !== 'info').map((f) => f.key)).toEqual(OWNER_KEYS)
+    for (const key of OWNER_KEYS) expect(STEPS['02'].completeWhen).not.toContain(key)
+  })
+  it('kart risk sorusunu yeniden sormaz, mevcut alanları gösterir', () => {
+    const calc = section()?.fields.find((f) => f.type === 'calc')
+    expect(calc?.label).toBe('Sahipler hangi riski kabul etmez?')
+    const p = emptyPlan('p', 'Plan')
+    p.steps['01'] = { values: { redLines: 'Borçla büyümem.' }, status: 'taslak', updatedAt: '' }
+    const values = { stopRules: [{ _id: 'r', rule: 'Kasa 3 aydan kısalırsa dururum.' }] }
+    const result = calc && calc.type === 'calc' ? calc.compute(values, p) : null
+    expect(result?.lines.join(' ')).toContain('Borçla büyümem.')
+    expect(result?.lines.join(' ')).toContain('Kasa 3 aydan kısalırsa dururum.')
+    /* Kartta risk için değer saklayan ayrı bir alan yoktur. Yalnız hesap kutusu vardır. */
+    expect(section()?.fields.some((f) => f.type !== 'calc' && /risk/i.test(f.key))).toBe(false)
+  })
+  it('kart hiçbir kontrolü ve hazırlık önerisini değiştirmez', () => {
+    const full = buildDemoPlan()
+    const bare = buildDemoPlan()
+    full.steps['02'].values = { ...full.steps['02'].values, ownerDividend: 'Kârın yüzde 20\'si', ownerDebtLimit: 'Yıllık cironun yarısı', ownerNeverSell: 'İlk atölye', ownerSociety: 'Mahalleden işçi alırız.' }
+    for (const n of [1, 2, 3, 4, 5]) {
+      const gate = DECISIONS[n - 1].gate
+      expect(gate.criteria.map((c) => c.check(full))).toEqual(gate.criteria.map((c) => c.check(bare)))
+    }
+    expect(evaluateReadiness(full, { secondReader: 'Ayşe' }).suggested).toBe(evaluateReadiness(bare, { secondReader: 'Ayşe' }).suggested)
+  })
+  it('teslim raporu yazılan beklentiyi gösterir', () => {
+    const p = buildDemoPlan()
+    p.steps['02'].values = { ...p.steps['02'].values, ownerDividend: 'Kârın yüzde 20\'si', ownerNeverSell: 'İlk atölye' }
+    const text = JSON.stringify(buildHandoffReport(p))
+    expect(text).toContain('Sahiplerin kâr payı beklentisi: Kârın yüzde 20\'si')
+    expect(text).toContain('Sahiplerin satmayacağı iş: İlk atölye')
+  })
+  it('beklentisi olmayan eski plan açılır ve Adım 02 tamam kalır', () => {
+    const p = buildDemoPlan()
+    const values = { ...p.steps['02'].values }
+    const status = p.steps['02'].status
+    const m = migratePlan(p)
+    expect(m.steps['02'].values).toEqual(values)
+    expect(m.steps['02'].status).toBe(status)
+    expect(JSON.stringify(buildHandoffReport(m))).not.toContain('Sahiplerin')
   })
 })

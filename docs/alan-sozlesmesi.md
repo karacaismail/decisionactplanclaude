@@ -42,6 +42,8 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 17 | risks | repeater, satır alanları `risk, likelihood (rate 1 ile 3), impact (rate 1 ile 3), trigger, response, owner` | Kontrol 5 |
 | 04 | factorNotes | repeater, satır alanları `factor, change, effect (select: firsat, tehdit), action` | Adım 18 durum özeti |
 | 02 | horizon | textarea, isteğe bağlı | Teslim raporu, sınırlar |
+| 02 | ownerDividend, ownerDebtLimit, ownerNeverSell | text, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
+| 02 | ownerSociety | textarea, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
 | 09 | failedAttempts | repeater, satır alanları `who, what, why, difference` | Teslim raporu |
 | 10 | assumptions | repeater. Yeni satır alanı `affectsPath` isteğe bağlıdır. | Teslim raporu |
 | 12 | strengths | repeater, satır alanları `name, valuable, rare, hardToCopy, organized (select: evet, hayir), basis` | Adım 12 tamamlama kuralı, Adım 16 güç listesi, Adım 18 durum özeti, teslim raporu |
@@ -95,6 +97,8 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 33 | trialResult | segmented: ayni, farkli, bilinmiyor | Kontrol 8 |
 | 33 | cashHolds | toggle | Kontrol 8 |
 | 34 | acceptedInWriting | toggle | Kontrol 8 |
+
+"Sahip beklentisi" bölümünde risk için ayrı alan yoktur. Bölüm Adım 01'deki `redLines` alanını ve Adım 02'deki `stopRules` alanını gösterir. Bu alanları hiçbir kontrol okumaz. Bu alanlar Adım 02'nin parçasıdır. Bu yüzden değişince Adım 02'nin eskime kuralı geçerlidir.
 
 Para alanları kuruş cinsinden tam sayı tutar. Örneğin 1.250,50 TL için 125050.
 

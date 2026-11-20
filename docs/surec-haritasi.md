@@ -208,6 +208,7 @@ Bu kayıtlar isteğe bağlıdır. Hiçbiri hazırlık kontrolünün ölçütü d
 | Ayrı görüş | Adım 17 | 5. bölüm |
 | Alımı durdurabilen kişi | Adım 08 | 2. bölüm |
 | Üç yıllık beklenti | Adım 02 | 3. bölüm |
+| Sahip beklentisi | Adım 02 | 3. bölüm |
 | Altı sorunun cevabı | Yazılım plandan bulur. | Ek 3 |
 | Belirsizliğin seviyesi | Adım 04 | 5. bölüm |
 | En kötü durum | Adım 17 | 3. bölüm, sınırlar |
@@ -238,7 +239,7 @@ Ekran bu kuralı şöyle gösterir:
 
 Bölümü yalnız kullanıcı kapatır. Kullanıcı bir alanı boşaltınca bölüm kendiliğinden kapanmaz. Sekme seçimi sonraki adıma taşınmaz. Doluluk yüzdesi yalnız zorunlu bölümlerden hesaplanır.
 
-Strateji öncesi adımlarda 76 bölüm vardır. Bu bölümlerin 31'i isteğe bağlıdır.
+Strateji öncesi adımlarda 77 bölüm vardır. Bu bölümlerin 32'si isteğe bağlıdır.
 
 ### Kısa yol
 
@@ -258,7 +259,7 @@ Kural şudur: bir kontrol, kısa yolda gizlenen bir adımı okuyamaz. Teslim rap
 
 Form kendiliğinden büyümesin diye testlerde bir alan bütçesi vardır.
 
-- Strateji öncesi adımlarda en çok 240 alan olur.
+- Strateji öncesi adımlarda en çok 244 alan olur. Ürün sahibi 20 Kasım 2026 Cuma günü "Sahip beklentisi" kartını onayladı. Kart 4 alan ekledi. Bu yüzden bütçe 240'tan 244'e çıktı.
 - Açık gelen bölümlerde en çok 149 alan olur.
 
 Yeni alan eklemek testi kırar. Bütçeyi yükseltme kararını karar sahibi verir.
@@ -305,6 +306,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 
 | Ek | Nerede? | Yazılım ne yapar? | Kullanıcı ne yapar? |
 |---|---|---|---|
+| Sahip beklentisi | Adım 02, isteğe bağlı bölüm | Risk sorusunu yeniden sormaz. Adım 01'deki kırmızı çizgileri ve bu adımdaki durdurma kurallarını gösterir. Beklentiyi teslim raporuna yazar. | Kâr payı beklentisini, borç sınırını, satılmayacak işi ve çevre ve toplum beklentisini yazar. |
 | Gözden geçiren kurul | Adım 03 | Sütunu gösterir. | Kararı gözden geçiren kurulu yazar. |
 | Güven düzeyi ve yeniden bakış tarihi | Kontrol kararı kaydı | Tarihi gelen kararı plan özetinde listeler. Kararı değiştirmez. | Güven düzeyini seçer. Bakış tarihini kendisi yazar. |
 | Plan ile gerçekleşen | 3.5, "Strateji uygulama" ekranı | İki listeyi gösterir. Listeleri yorumlamaz. | Planda olmayan ama ortaya çıkan işi yazar. Planda olup bırakılan işi yazar. Her satıra nedenini yazar. |
@@ -361,6 +363,7 @@ Her kuralın tek bir kaynağı vardır. Ekranlar kuralı yeniden yazmaz, kaynakt
 | Veri bütünlüğü denetimleri | `src/engine/integrity.ts` |
 | Bakılmayan alanlar ve varsayım oranı | `src/engine/blindspots.ts` |
 | Yedek durumu | `src/engine/backup.ts` |
+| Sahip beklentisi kartının risk sorusu | `src/engine/owner.ts` |
 | Güven düzeyi ve yeniden bakış tarihi | `src/engine/revisit.ts` |
 | Plan ile gerçekleşen | `src/engine/drift.ts` |
 | Bölümün görünmesi, zorunlu alanlar ve sekmeler | `src/components/FormRenderer.tsx` |

@@ -78,6 +78,8 @@ Vazgeçiş bu listede yoktur. 2.4 adımı vazgeçişi zaten zorunlu tutar.
 
 ### Öneri 2. Sahip beklentisi kartı
 
+**Durum.** Uygulandı. Kart Adım 02'de isteğe bağlı bir bölümdür. Adım 02 ile Adım 01 karşılaştırıldı. 3. soru iki alanla örtüşür. Bu alanlar Adım 01'deki kırmızı çizgiler ve Adım 02'deki durdurma kurallarıdır. Kart bu soruyu yeniden sormaz. Kart bu iki alanı gösterir. Öteki dört soru yeni alandır.
+
 **Ne yapılır?** Şirketin sahipleri beklentilerini yazar. Aile şirketinde sahip aile ya da ortaklardır. Kart beş soru sorar:
 
 1. Sahipler yıllık ne kadar kâr payı bekliyor?

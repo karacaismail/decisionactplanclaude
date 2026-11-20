@@ -361,6 +361,11 @@ export function buildHandoffReport(plan: PlanDoc, now: Date = new Date()): Hando
   if (deps) limits.push({ label: 'Tek kaynağa bağımlılık', value: `${deps.labels.join(', ')}${deps.note ? `. ${deps.note.replace(/\.$/, '')}` : ''}` })
   const horizon = str(v(plan, '02', 'horizon'))
   if (horizon) limits.push({ label: 'Üç yıllık beklenti', value: horizon.replace(/\.$/, '') })
+  /* Sahip beklentisi kartı. Boş alan rapora girmez. */
+  for (const [key, label] of [['ownerDividend', 'Sahiplerin kâr payı beklentisi'], ['ownerDebtLimit', 'Sahiplerin borç sınırı'], ['ownerNeverSell', 'Sahiplerin satmayacağı iş'], ['ownerSociety', 'Sahiplerin çevre ve toplum beklentisi']] as const) {
+    const value = str(v(plan, '02', key))
+    if (value) limits.push({ label, value: value.replace(/\.$/, '') })
+  }
   const owner = [...plan.decisions].reverse().find((d) => d.decidedBy)?.decidedBy
   if (owner) limits.push({ label: 'Karar sahibi', value: owner })
 
