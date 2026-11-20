@@ -66,10 +66,11 @@ describe('kayıtlı modüller', () => {
     expect(destek.every((n) => !/^\d/.test(n.group ?? ''))).toBe(true)
   })
 
+  /* Bütün ekranlar ilk kez dönüştürülür. Tam takım çalışırken bu iş 5 saniyeyi aşabilir. Süre yalnız bu teste verilir. */
   it('modül ekranları yükleyici işlevle gelir', async () => {
     const loaded = await Promise.all(MODULE_ROUTES.map((r) => r.load()))
     expect(loaded.every((m) => typeof m.default === 'function')).toBe(true)
-  })
+  }, 30_000)
 
   it('her modülün yaşam döngüsü geç yüklenir', async () => {
     for (const m of MODULES) {
