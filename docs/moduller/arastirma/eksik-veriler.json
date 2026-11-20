@@ -1,0 +1,3070 @@
+{
+  "asOf": "2026-11-21",
+  "katalogAlanlari": [
+    {
+      "id": "tubitak1501",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1501_Sanayi_Ar-Ge_Destek_Programi_2026-2_Proje_Cagri_Metni_13.07.2026_v2.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-07/1501_Sanayi_Ar-Ge_Destek_Programi_2026-2_Proje_Cagri_Metni_13.07.2026_v2.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1501-tubitak-sanayi-ar-ge-projeleri-destekleme-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1501_Sanayi_Ar-Ge_Destek_Programi_2026-2_Proje_Cagri_Metni_13.07.2026_v2.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-07/1501_Sanayi_Ar-Ge_Destek_Programi_2026-2_Proje_Cagri_Metni_13.07.2026_v2.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1501-tubitak-sanayi-ar-ge-projeleri-destekleme-programi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tubitak1507",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 3500000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Proje bütçesi en fazla 3.500.000 TL’dir."
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi"
+          ],
+          "not": "Proje bütçesi üst sınırı. Hibe katkısı destek oranına bağlıdır."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tubitak1707",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 10000000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-11/1707_Siparis_Ar-Ge_2026-3_Cagri_Dokumani-sure_uzatimi.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "Başvurulan projelerin bütçesi en fazla 10.000.000 TL"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-11/1707_Siparis_Ar-Ge_2026-3_Cagri_Dokumani-sure_uzatimi.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi"
+          ],
+          "not": "2026 yılı 3. çağrı proje bütçesi üst sınırı. Hibe katkısı destek oranına bağlıdır."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-11/1707_Siparis_Ar-Ge_2026-3_Cagri_Dokumani-sure_uzatimi.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-11/1707_Siparis_Ar-Ge_2026-3_Cagri_Dokumani-sure_uzatimi.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-11/1707_Siparis_Ar-Ge_2026-3_Cagri_Dokumani-sure_uzatimi.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-11/1707_Siparis_Ar-Ge_2026-3_Cagri_Dokumani-sure_uzatimi.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tubitak1711",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 10000000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-09/1711_YZE_2026_Cagri_Metni_Guncel.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "en fazla 10.000.000 TL (on milyon Türk Lirası) olacaktır."
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-09/1711_YZE_2026_Cagri_Metni_Guncel.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi",
+            "https://tubitak.gov.tr/sites/default/files/2026-06/1711_Yapay_Zeka_Ekosistem_Cagrisi_2026_Cagri_Metni_0.pdf"
+          ],
+          "not": "2026 çağrısı proje bütçesi üst sınırı. Hibe katkısı destek oranına bağlıdır."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-09/1711_YZE_2026_Cagri_Metni_Guncel.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-09/1711_YZE_2026_Cagri_Metni_Guncel.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi",
+            "https://tubitak.gov.tr/sites/default/files/2026-06/1711_Yapay_Zeka_Ekosistem_Cagrisi_2026_Cagri_Metni_0.pdf"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-09/1711_YZE_2026_Cagri_Metni_Guncel.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-09/1711_YZE_2026_Cagri_Metni_Guncel.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi",
+            "https://tubitak.gov.tr/sites/default/files/2026-06/1711_Yapay_Zeka_Ekosistem_Cagrisi_2026_Cagri_Metni_0.pdf"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tubitak1505",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-03/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-03/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf",
+            "https://tubitak.gov.tr/sites/default/files/2026-04/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-03/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-03/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf",
+            "https://tubitak.gov.tr/sites/default/files/2026-04/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "TÜBİTAK ilk dönem payını proje başlangıcında proje özel hesabına aktarır.",
+              "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-03/1505_uygulama_esaslari_29.12.2025_77YK_05.03.2026_907659_baskanlik_oluru_islenmis_hali_koprulu.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "Proje başlangıcında destek kapsamına alınan dönemsel bütçenin TÜBİTAK tarafından karşılanacak bölümü"
+            }
+          ],
+          "not": "TÜBİTAK aktarımının kesin gün sayısı bilinmiyor. Esaslardaki diğer gün sayıları hesabın açılması ve müşteri kuruluş payıyla ilgilidir."
+        }
+      ]
+    },
+    {
+      "id": "tubitak1702",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 4000000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi",
+            "asOf": "2026-11-21",
+            "alinti": "Proje bütçesi üst sınırı 4.000.000 TL’dir."
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi"
+          ],
+          "not": "Proje bütçesi üst sınırı. Hibe katkısı destek oranına bağlıdır."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "TÜBİTAK dönem giderlerini raporla alır. Kuruluş, sözleşmeden sonra programın koşullarına göre teminatla ön ödeme isteyebilir.",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "asOf": "2026-11-21",
+            "alinti": "proje sözleşmesi imzalandıktan sonra ilgili destek programı uygulama esasları"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/mali-hususlar-ve-odeme",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tubitak1509",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "kaynakli",
+            "value": [
+              {
+                "tutar": 25000000,
+                "paraBirimi": "TRY",
+                "kapsam": "Tek ortaklı proje"
+              },
+              {
+                "tutar": 80000000,
+                "paraBirimi": "TRY",
+                "kapsam": "Ortaklı proje"
+              }
+            ],
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi",
+            "asOf": "2026-11-21",
+            "alinti": "tek ortaklı projelerde 25 M TL, ortaklı projelerde 80 M TL"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 25000000,
+                "paraBirimi": "TRY",
+                "kapsam": "Ortak başına"
+              },
+              "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi",
+              "asOf": "2026-11-21",
+              "alinti": "Her ortak en fazla 25 M TL bütçe limiti ile başvuru yapabilir"
+            }
+          ]
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-ortakli-destek-programlari/1509-tubitak-uluslararasi-sanayi-ar-ge-projeleri-destekleme-programi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "eureka1709",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+            "https://tubitak.gov.tr/en/announcement/1709-eureka-eurostars-20262-call-open-application"
+          ],
+          "not": "Çağrı, proje bütçesini EUR cinsinden sınırlar. Para birimi önerilerinde ilgili iki tutar yer alıyor."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+            "https://tubitak.gov.tr/en/announcement/1709-eureka-eurostars-20262-call-open-application"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Sermaye şirketlerine harcama sonrası ödeme yapılır. Şirket isterse teminat karşılığı ön ödeme alabilir. Genel ve özel bütçeli kamu idareleri ile vakıf üniversiteleri teminatsız ön ödeme alır.",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "harcama yapması sonrasında ödeme yapılacaktır."
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+            "https://tubitak.gov.tr/en/announcement/1709-eureka-eurostars-20262-call-open-application"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bigg1812",
+      "alanlar": [
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-09/1812-2026-2_Cagri_Duyurusu_v2.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://tubitak.gov.tr/sites/default/files/2026-09/1812-2026-2_Cagri_Duyurusu_v2.pdf",
+            "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1812-yatirim-tabanli-girisimcilik-destek-programi-bigg-yatirim"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebIsKurma",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/1231/girisimci-destek-program"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "İlk dönemde koşulları sağlayan işletme sekiz brüt asgari ücret tutarında performans desteği alır.",
+              "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+              "asOf": "2026-11-21",
+              "alinti": "8 brüt asgari ücret kadar geri ödemesiz destek sağlanır."
+            }
+          ],
+          "not": "KOSGEB, farklı bileşenlerde farklı sınırlar uygular. Program için tek sabit TRY tavanı yok."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/1231/girisimci-destek-program"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/1231/girisimci-destek-program"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebGirisimciA",
+      "alanlar": [
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/1231/girisimci-destek-program"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebGirisimciB",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/1231/girisimci-destek-program"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "İş geliştirme desteği kurul ve jüri sonuçları alındıktan sonra işletmeye 15 gün içinde bildirim yapılır.",
+              "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+              "asOf": "2026-11-21",
+              "alinti": "değerlendirme sonuçları 15 gün içerisinde işletmeye sistem üzerinden bildirilir."
+            }
+          ],
+          "not": "Bu süre faiz ve kâr payı desteğinin toplam değerlendirme süresi değildir."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/1231/girisimci-destek-program"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebYapayZekaKredisi",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Yapay%20Zeka%20Kredi%20Programi/2026/2026.09.28/Yapay_Zeka_Kredi_Yo%CC%88nergesi_Rev.02.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Yapay%20Zeka%20Kredi%20Programi/2026/2026.09.28/Yapay_Zeka_Kredi_Yo%CC%88nergesi_Rev.02.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9427/kosgebden-teknoloji-girisimlerine-yapay-zek-kredi-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Yapay%20Zeka%20Kredi%20Programi/2026/2026.09.28/Yapay_Zeka_Kredi_Yo%CC%88nergesi_Rev.02.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Yapay%20Zeka%20Kredi%20Programi/2026/2026.09.28/Yapay_Zeka_Kredi_Yo%CC%88nergesi_Rev.02.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9427/kosgebden-teknoloji-girisimlerine-yapay-zek-kredi-programi"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "Teminat mektubu geldikten sonra kredi cüzdana blokeli aktarılır. İlk uygun faturadan sonra ilgili tutar serbest bırakılır.",
+              "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Yapay%20Zeka%20Kredi%20Programi/2026/2026.09.28/Yapay_Zeka_Kredi_Yo%CC%88nergesi_Rev.02.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "teminat mektubu geldikten sonra GO Dijital Cüzdan hesabına blokeli olarak aktarılır."
+            }
+          ],
+          "not": "Olay sırası kaynaklı. Aktarımın kaç günde yapıldığı bilinmiyor."
+        }
+      ]
+    },
+    {
+      "id": "kosgebIsletmeGelistirme",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "KOSGEB 15 Nisan 2024 Pazartesi günü yeni başvuru almayı durdurdu.",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekler/6530/yururlukten-kaldirilan-destekler",
+            "asOf": "2026-11-21",
+            "alinti": "Bu program 15.04.2024 tarihinde başvuruya kapatılmıştır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekler/6530/yururlukten-kaldirilan-destekler"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekler/6530/yururlukten-kaldirilan-destekler"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 150000,
+                "paraBirimi": "TRY",
+                "kapsam": "Eski programda teknopark işletmeleri ile Ar-Ge ve tasarım merkezleri için nitelikli eleman desteği"
+              },
+              "sourceUrl": "https://webdosya.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirme-destek-programi",
+              "asOf": "2026-11-21",
+              "alinti": "Sanayide Nitelikli Eleman Desteğinin üst limiti 150.000 (yüz elli bin) TL’dir."
+            }
+          ],
+          "not": "KOSGEB yeni başvuru almıyor. Bu alan eski dosyalar için geçerli esaslardan doğrulanmalı."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekler/6530/yururlukten-kaldirilan-destekler"
+          ],
+          "not": "KOSGEB yeni başvuru almıyor. Bu alan eski dosyalar için geçerli esaslardan doğrulanmalı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekler/6530/yururlukten-kaldirilan-destekler"
+          ],
+          "not": "KOSGEB yeni başvuru almıyor. Bu alan eski dosyalar için geçerli esaslardan doğrulanmalı."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Eski dosyalarda destek kapsamındaki gideri işletme banka aracılığıyla öder. KOSGEB tamamlanmış ödeme için destek talebi alır.",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirme-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "vadeli işlemler dâhil olmak üzere ödemenin tamamlanmış olması gerekmektedir."
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirme-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6798/isletme-gelistirmedestekprogrami",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekler/6530/yururlukten-kaldirilan-destekler"
+          ],
+          "not": "Bu bilgi yalnız eski dosyalar içindir."
+        }
+      ]
+    },
+    {
+      "id": "kosgebKapasite",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KAPAS%C4%B0TE%20GEL%C4%B0ST%C4%B0RME/2026/2026.05.12/01-Kapasite_Geli%C5%9Ftirme_Destek_Program%C4%B1_Ba%C5%9Fvuru_ve_De%C4%9Ferlendirme_Takvimi_Formu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KAPAS%C4%B0TE%20GEL%C4%B0ST%C4%B0RME/2026/2026.05.12/01-Kapasite_Geli%C5%9Ftirme_Destek_Program%C4%B1_Ba%C5%9Fvuru_ve_De%C4%9Ferlendirme_Takvimi_Formu.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi%C2%A0"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "Takvim, inceleme için bir ay ve kurul süreci için ayrı bir ay gösterir.",
+              "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KAPAS%C4%B0TE%20GEL%C4%B0ST%C4%B0RME/2026/2026.05.12/01-Kapasite_Geli%C5%9Ftirme_Destek_Program%C4%B1_Ba%C5%9Fvuru_ve_De%C4%9Ferlendirme_Takvimi_Formu.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "Başvuruların Kontrolü ve İncelenmesi 1 ay"
+            }
+          ],
+          "not": "Takvim aşama bazında süre verir. Kurum dönemleri değiştirebilir."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KAPAS%C4%B0TE%20GEL%C4%B0ST%C4%B0RME/2026/2026.05.12/01-Kapasite_Geli%C5%9Ftirme_Destek_Program%C4%B1_Ba%C5%9Fvuru_ve_De%C4%9Ferlendirme_Takvimi_Formu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KAPAS%C4%B0TE%20GEL%C4%B0ST%C4%B0RME/2026/2026.05.12/01-Kapasite_Geli%C5%9Ftirme_Destek_Program%C4%B1_Ba%C5%9Fvuru_ve_De%C4%9Ferlendirme_Takvimi_Formu.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi%C2%A0"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebKuresel",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KURESEL%20REKABETC%C4%B0L%C4%B0K/2026/2026.09.07/2026_Y%C4%B1l%C4%B1_1._Proje_Teklif_C%CC%A7ag%CC%86r%C4%B1s%C4%B1.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KURESEL%20REKABETC%C4%B0L%C4%B0K/2026/2026.09.07/2026_Y%C4%B1l%C4%B1_1._Proje_Teklif_C%CC%A7ag%CC%86r%C4%B1s%C4%B1.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9206/kuresel-rekabetcilik-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9206/kuresel-rekabetcilik-destek-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KURESEL%20REKABETC%C4%B0L%C4%B0K/2026/2026.09.07/2026_Y%C4%B1l%C4%B1_1._Proje_Teklif_C%CC%A7ag%CC%86r%C4%B1s%C4%B1.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KURESEL%20REKABETC%C4%B0L%C4%B0K/2026/2026.09.07/2026_Y%C4%B1l%C4%B1_1._Proje_Teklif_C%CC%A7ag%CC%86r%C4%B1s%C4%B1.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9206/kuresel-rekabetcilik-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9206/kuresel-rekabetcilik-destek-programi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebDijitalDonusum",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KOB%C4%B0%20Dijital%20Donusum%20DP/2026/2026.10.09/KOBI%CC%87DijitalDo%CC%88nu%CC%88s%CC%A7u%CC%88mDestekProgram%C4%B1Yo%CC%88nergesi.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KOB%C4%B0%20Dijital%20Donusum%20DP/2026/2026.10.09/KOBI%CC%87DijitalDo%CC%88nu%CC%88s%CC%A7u%CC%88mDestekProgram%C4%B1Yo%CC%88nergesi.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9144/kobi-dijital-donusum-destek-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KOB%C4%B0%20Dijital%20Donusum%20DP/2026/2026.10.09/KOBI%CC%87DijitalDo%CC%88nu%CC%88s%CC%A7u%CC%88mDestekProgram%C4%B1Yo%CC%88nergesi.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KOB%C4%B0%20Dijital%20Donusum%20DP/2026/2026.10.09/KOBI%CC%87DijitalDo%CC%88nu%CC%88s%CC%A7u%CC%88mDestekProgram%C4%B1Yo%CC%88nergesi.pdf",
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9144/kobi-dijital-donusum-destek-programi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kosgebTekmer",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9297/teknoloji-merkezi-destek-programi"
+          ],
+          "not": "KOSGEB tavanları bileşenlere göre yayımlar. Her bileşenin tavanı önerilen TEKMER kaydında yer alıyor."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9297/teknoloji-merkezi-destek-programi"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9297/teknoloji-merkezi-destek-programi"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tb10962Atilim",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 25000000,
+                "paraBirimi": "TRY",
+                "kapsam": "Yurt dışı reklam, tanıtım ve pazarlama"
+              },
+              "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "yıllık en fazla 25.000.000 TL"
+            }
+          ],
+          "not": "Bu tutar gider kalemine ait. Programın tek bir tavanı olarak kullanılmaz."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tb10962Marka",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 250000000,
+                "paraBirimi": "TRY",
+                "kapsam": "Tüm destekli markalar Marka programında"
+              },
+              "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "hâlinde yıllık en fazla 250.000.000 TL"
+            },
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 500000000,
+                "paraBirimi": "TRY",
+                "kapsam": "En az bir destekli marka TURQUALITY veya E-TURQUALITY programında"
+              },
+              "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "fazla 500.000.000 TL tutarında desteklenir."
+            }
+          ],
+          "not": "Yıllık tavan markaların hangi programda bulunduğuna göre değişir."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tb10962Surdurulebilirlik",
+      "alanlar": [
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+            "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "tbEIhracat",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf",
+            "https://ticaret.gov.tr/data/632b145a13b8767974670b9a/2026%20Y%C4%B1l%C4%B1na%20%C4%B0li%C5%9Fkin%20E-%C4%B0hracat%20Destekleri%20%C3%9Cst%20Limitleri.xlsx",
+            "https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/e-ihracat-destekleri/genelge-ekleri"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 73990019,
+                "paraBirimi": "TRY",
+                "kapsam": "2026 yıllık toplam sınır, Şirketler"
+              },
+              "sourceUrl": "https://ticaret.gov.tr/data/632b145a13b8767974670b9a/2026%20Y%C4%B1l%C4%B1na%20%C4%B0li%C5%9Fkin%20E-%C4%B0hracat%20Destekleri%20%C3%9Cst%20Limitleri.xlsx",
+              "asOf": "2026-11-21",
+              "alinti": "73990019"
+            },
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 221970061,
+                "paraBirimi": "TRY",
+                "kapsam": "2026 yıllık toplam sınır, Perakende e-ticaret siteleri, pazaryerleri ve konsorsiyumlar"
+              },
+              "sourceUrl": "https://ticaret.gov.tr/data/632b145a13b8767974670b9a/2026%20Y%C4%B1l%C4%B1na%20%C4%B0li%C5%9Fkin%20E-%C4%B0hracat%20Destekleri%20%C3%9Cst%20Limitleri.xlsx",
+              "asOf": "2026-11-21",
+              "alinti": "221970061"
+            },
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 19728673,
+                "paraBirimi": "TRY",
+                "kapsam": "2026 yıllık toplam sınır, B2B platformları"
+              },
+              "sourceUrl": "https://ticaret.gov.tr/data/632b145a13b8767974670b9a/2026%20Y%C4%B1l%C4%B1na%20%C4%B0li%C5%9Fkin%20E-%C4%B0hracat%20Destekleri%20%C3%9Cst%20Limitleri.xlsx",
+              "asOf": "2026-11-21",
+              "alinti": "19728673"
+            }
+          ],
+          "not": "Tavan, başvuran türüne göre değişir."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf",
+            "https://ticaret.gov.tr/data/632b145a13b8767974670b9a/2026%20Y%C4%B1l%C4%B1na%20%C4%B0li%C5%9Fkin%20E-%C4%B0hracat%20Destekleri%20%C3%9Cst%20Limitleri.xlsx",
+            "https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/e-ihracat-destekleri/genelge-ekleri"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ticaret.gov.tr/data/6447baf113b8761694f892bb/E-%C4%B0HRACAT%20DESTEKLER%C4%B0NE%20%C4%B0L%C4%B0%C5%9EK%C4%B0N%20GENELGE%2016.11.2026.pdf",
+            "https://ticaret.gov.tr/data/632b145a13b8767974670b9a/2026%20Y%C4%B1l%C4%B1na%20%C4%B0li%C5%9Fkin%20E-%C4%B0hracat%20Destekleri%20%C3%9Cst%20Limitleri.xlsx",
+            "https://ticaret.gov.tr/data/632b13e013b8767974670b91/E-ihracat%20Karar.pdf",
+            "https://ticaret.gov.tr/destekler/e-ihracat-destekleri/genelge-ekleri"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "yatirimTesvik",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Kararın 5. maddesi, sayılan beş teşvik unsurunun yeniden değerlenmiş toplamını gerçekleşen sabit yatırım tutarıyla sınırlar.",
+            "sourceUrl": "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "hesaplanmış gerçekleşen sabit yatırım tutarını geçemez."
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "https://www.sanayi.gov.tr/destek-ve-tesvikler/yatirim-tesvik-sistemleri"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "https://www.sanayi.gov.tr/destek-ve-tesvikler/yatirim-tesvik-sistemleri"
+          ],
+          "not": "Bu kayıt için tek bir sayısal tavan doğrulanmadı."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "https://www.sanayi.gov.tr/destek-ve-tesvikler/yatirim-tesvik-sistemleri"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "https://www.sanayi.gov.tr/destek-ve-tesvikler/yatirim-tesvik-sistemleri"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "hit30",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://hit30.sanayi.gov.tr/tesvikler",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://hit30.sanayi.gov.tr/tesvikler",
+            "https://hit30.sanayi.gov.tr/cagrilar"
+          ],
+          "not": "Çağrı bütçeleri ile yatırımcıya uygulanacak teşvik sınırı farklıdır. USD çağrı bütçeleri para birimi önerilerinde yer alıyor."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://hit30.sanayi.gov.tr/tesvikler",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://hit30.sanayi.gov.tr/tesvikler",
+            "https://hit30.sanayi.gov.tr/cagrilar"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "argeMerkezi",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "5746 sayılı Kanunun 3. maddesi, kapsamdaki Ar-Ge ve yenilik harcamaları ile münhasıran tasarım harcamalarının tamamını kazançtan indirmeye izin verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "ticari kazancın tespitinde indirim konusu yapılır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet_arge_ve_tasarim_merkezleri_destegi.pdf"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet_arge_ve_tasarim_merkezleri_destegi.pdf"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet_arge_ve_tasarim_merkezleri_destegi.pdf"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/arge_ve_tasarim_merkezleri_basvuru_bilgilendirme_kilavuzu.pdf",
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet_arge_ve_tasarim_merkezleri_destegi.pdf"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "kanun4691",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Münhasıran bölgedeki yazılım, tasarım ve Ar-Ge faaliyetlerinden doğan kazançlar 31 Aralık 2028 Pazar gününe kadar gelir ve kurumlar vergisinden istisnadır.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "31/12/2028 tarihine kadar gelir ve kurumlar vergisinden müstesnadır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4691.pdf"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "teknogirisimRozeti",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Girişim, teknoloji ve yenilik tabanlı, ölçeklenebilir iş modelini gösteren bir belge alır.",
+            "sourceUrl": "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "asOf": "2026-11-21",
+            "alinti": "ölçeklenebilir iş modeline sahip olduğunu gösteren belgeyi"
+          },
+          "incelenenKaynaklar": [
+            "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "https://teknogirisim.sanayi.gov.tr/faq",
+            "https://teknogirisim.sanayi.gov.tr/"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "https://teknogirisim.sanayi.gov.tr/faq",
+            "https://teknogirisim.sanayi.gov.tr/"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "https://teknogirisim.sanayi.gov.tr/faq",
+            "https://teknogirisim.sanayi.gov.tr/"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://resmigazete.gov.tr/eskiler/2025/07/20250703-2.htm",
+            "https://teknogirisim.sanayi.gov.tr/faq",
+            "https://teknogirisim.sanayi.gov.tr/"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "turcorn",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Program, girişime ihtiyacına göre yol gösterici ve hızlandırma desteği sağlar.",
+            "sourceUrl": "https://www.turcorn.gov.tr/tr/sikca-sorulan-sorular",
+            "asOf": "2026-11-21",
+            "alinti": "ihtiyaçlarına özel desteklerin sağlandığı programımızdır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.turcorn.gov.tr/site/upload/Node/100497/files/Turcorn-100-Programi-Usul-ve-Esaslari.pdf",
+            "https://www.turcorn.gov.tr/tr/sikca-sorulan-sorular"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turcorn.gov.tr/site/upload/Node/100497/files/Turcorn-100-Programi-Usul-ve-Esaslari.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turcorn.gov.tr/site/upload/Node/100497/files/Turcorn-100-Programi-Usul-ve-Esaslari.pdf",
+            "https://www.turcorn.gov.tr/tr/sikca-sorulan-sorular"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turcorn.gov.tr/site/upload/Node/100497/files/Turcorn-100-Programi-Usul-ve-Esaslari.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turcorn.gov.tr/site/upload/Node/100497/files/Turcorn-100-Programi-Usul-ve-Esaslari.pdf",
+            "https://www.turcorn.gov.tr/tr/sikca-sorulan-sorular"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "kanun5746",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Kanun, koşulları sağlayan personel için sigorta primi işveren hissesinin yarısına destek verir. Ar-Ge ve tasarım harcamaları için kazanç indirimi de uygulanır.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "hissesinin yarısı, (…)16 Maliye Bakanlığı bütçesine konulacak ödenekten karşılanır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5746&MevzuatTertip=5",
+            "https://www.gib.gov.tr/yardim-kaynaklar/yararli-bilgiler/kanunlarina-gore-vergisel-tesvikler/l-5746"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5746&MevzuatTertip=5",
+            "https://www.gib.gov.tr/yardim-kaynaklar/yararli-bilgiler/kanunlarina-gore-vergisel-tesvikler/l-5746"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5746&MevzuatTertip=5",
+            "https://www.gib.gov.tr/yardim-kaynaklar/yararli-bilgiler/kanunlarina-gore-vergisel-tesvikler/l-5746"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf",
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5746&MevzuatTertip=5",
+            "https://www.gib.gov.tr/yardim-kaynaklar/yararli-bilgiler/kanunlarina-gore-vergisel-tesvikler/l-5746"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "vergi11257",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "2026 yılında başlayan vergilendirme dönemlerinden itibaren kapsamdaki hizmet ihracatı kazancına yüzde 100 indirim oranı uygulanır. Kanundaki koşullar geçerlidir.",
+            "sourceUrl": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2FCK11257_not.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "%100 olarak belirlenmiştir."
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2FCK11257_not.pdf"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2FCK11257_not.pdf"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2FCK11257_not.pdf"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=5520&MevzuatTertip=5",
+            "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2FCK11257_not.pdf"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "sgk4447",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Fon, koşulları sağlayan çalışan için prime esas kazanç üzerinden hesaplanan işveren payının tamamını karşılar.",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21",
+            "alinti": "sigorta primi işveren payının tamamı İşsizlik Sigortası Fonundan karşılanmaktadır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ],
+          "not": "Tutar, çalışanın prime esas kazancı üzerinden belirlenir."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "asgariUcretDestegi",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": [
+                {
+                  "tutar": 42.33,
+                  "paraBirimi": "TRY",
+                  "kapsam": "Prim günü başına"
+                },
+                {
+                  "tutar": 1270,
+                  "paraBirimi": "TRY",
+                  "kapsam": "SGK sayfasında yazan aylık tutar"
+                }
+              ],
+              "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+              "asOf": "2026-11-21",
+              "alinti": "Destek tutarı günlük 42,33 TL aylık 1.270 TL’dir."
+            }
+          ],
+          "not": "İşyeri toplamı prim gününe bağlı. SGK aylık tutarı 1.270 TRY olarak yayımlar."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.sgk.gov.tr/Content/Post/c52f99f0-da6c-4029-9b9a-a0d6f96a6a42/Guncel-Sigorta-Primi-Tesvik-Destek-ve-Indirimleri-2026-08-04-10-29-55"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "iskurIep",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.iskur.gov.tr/medya/svunhe1j/isbasi-egitim-programi-kapsaminda-katilimcilarin-temel-haklari-ve-yukumlulukleri.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.iskur.gov.tr/medya/svunhe1j/isbasi-egitim-programi-kapsaminda-katilimcilarin-temel-haklari-ve-yukumlulukleri.pdf",
+            "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/isbasi-egitim-programlari/",
+            "https://engelsiz.iskur.gov.tr/faaliyetlerimiz/isbasi-egitim-programlari-iep/"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 1403.78,
+                "paraBirimi": "TRY",
+                "kapsam": "Geleceğin meslekleri, iş arayanın günlük ödemesi"
+              },
+              "sourceUrl": "https://engelsiz.iskur.gov.tr/faaliyetlerimiz/isbasi-egitim-programlari-iep/",
+              "asOf": "2026-11-21",
+              "alinti": "Geleceğin meslekleri olarak belirlenen mesleklerde düzenlenen programlarda katılımcılara günlük 1.403,78 TL"
+            }
+          ],
+          "not": "Tutar katılımcı türüne ve programa göre değişir."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.iskur.gov.tr/medya/svunhe1j/isbasi-egitim-programi-kapsaminda-katilimcilarin-temel-haklari-ve-yukumlulukleri.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.iskur.gov.tr/medya/svunhe1j/isbasi-egitim-programi-kapsaminda-katilimcilarin-temel-haklari-ve-yukumlulukleri.pdf",
+            "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/isbasi-egitim-programlari/",
+            "https://engelsiz.iskur.gov.tr/faaliyetlerimiz/isbasi-egitim-programlari-iep/"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.iskur.gov.tr/medya/svunhe1j/isbasi-egitim-programi-kapsaminda-katilimcilarin-temel-haklari-ve-yukumlulukleri.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.iskur.gov.tr/medya/svunhe1j/isbasi-egitim-programi-kapsaminda-katilimcilarin-temel-haklari-ve-yukumlulukleri.pdf",
+            "https://media.iskur.gov.tr/89450/rize.pdf",
+            "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/isbasi-egitim-programlari/",
+            "https://engelsiz.iskur.gov.tr/faaliyetlerimiz/isbasi-egitim-programlari-iep/"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "bks",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+            "https://www.hmb.gov.tr/finansal-bks-sss"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "Yatırımın üst sınırı yoktur. Vergi indirimi ayrı kurala bağlıdır.",
+              "sourceUrl": "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "yatırımlarda üst limit bulunmamaktadır."
+            },
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 2500000,
+                "paraBirimi": "TRY",
+                "kapsam": "Yatırımcının yıllık vergi indirimi"
+              },
+              "sourceUrl": "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "Yıllık vergi indirim tutarı 2.500.000 TL’yi aşamaz."
+            }
+          ],
+          "not": "Bu kayıt için tek bir sayısal tavan doğrulanmadı."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+            "https://www.hmb.gov.tr/finansal-bks-sss"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ms.hmb.gov.tr/uploads/2026/05/2_BKS-Sistemi-Egitim-Sunumu-11.05.2026-6aadc7b467bfb58b.pdf",
+            "https://www.hmb.gov.tr/finansal-bks-sss"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "kgf",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-genel-destek-programi",
+            "https://www.kgf.com.tr/"
+          ],
+          "not": "Kefalet tutarı paket ve yararlanıcı türüne göre değişir. KGF ürün sayfasının metni komut satırından doğrulanamadı."
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-genel-destek-programi",
+            "https://www.kgf.com.tr/"
+          ],
+          "not": "Kefalet tutarı paket ve yararlanıcı türüne göre değişir. KGF ürün sayfasının metni komut satırından doğrulanamadı."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-genel-destek-programi",
+            "https://www.kgf.com.tr/"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.kgf.com.tr/index.php/tr/bilgi-merkezi/sikca-sorulan-sorular?start=20",
+            "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-genel-destek-programi",
+            "https://www.kgf.com.tr/"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "eximbank",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler"
+          ],
+          "not": "Banka tahsisi firma bazında belirler. Düzenleyici limitler önerilen kredi kaydında yer alıyor."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Banka faizi peşin düşer ve kalan kredi tutarını Türk lirası olarak firma hesabına aktarır.",
+            "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "asOf": "2026-11-21",
+            "alinti": "kalan tutar TL olarak firma hesabına aktarılır."
+          },
+          "incelenenKaynaklar": [
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+            "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tkyb",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": {
+                "tutar": 745000000,
+                "paraBirimi": "TRY",
+                "kapsam": "Fon büyüklüğü"
+              },
+              "sourceUrl": "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu",
+              "asOf": "2026-11-21",
+              "alinti": "745 Milyon TL"
+            }
+          ],
+          "not": "Kaynak fon büyüklüğünü verir. Girişim başına sınır bilinmiyor."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkiyekalkinmafonu.com.tr/fonlarimiz/teknoloji-ve-inovasyon-fonu"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "ttgv",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Vakıf program ve çağrı bazında destek verir. Güdümlü Proje Programı, çağrı bazında yayımlanır.",
+            "sourceUrl": "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "asOf": "2026-11-21",
+            "alinti": "Güdümlü Proje (GÜP) Programı"
+          },
+          "incelenenKaynaklar": [
+            "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "https://ttgv.org.tr/tr/programlar/eko-uretim-programi",
+            "https://ttgv.org.tr/"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "https://ttgv.org.tr/tr/programlar/eko-uretim-programi",
+            "https://ttgv.org.tr/"
+          ],
+          "not": "Bu kayıt için tek bir sayısal tavan doğrulanmadı."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "https://ttgv.org.tr/tr/programlar/eko-uretim-programi",
+            "https://ttgv.org.tr/"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.ttgv.org.tr/tr/gudumlu-projeler",
+            "https://ttgv.org.tr/tr/programlar/eko-uretim-programi",
+            "https://ttgv.org.tr/"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        }
+      ]
+    },
+    {
+      "id": "istka",
+      "alanlar": [
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://istka.org.tr/Archive/Content/f77c5ed3f36892a6e109b6c26e22e6a9f767d35d.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://istka.org.tr/Archive/Content/f77c5ed3f36892a6e109b6c26e22e6a9f767d35d.pdf",
+            "https://www.istka.org.tr/acik-destek-programlari"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "2026 Yaratıcı Ekonomi çağrısında ön ödeme süresi sözleşmede belirlenir.",
+              "sourceUrl": "https://istka.org.tr/Archive/Content/f77c5ed3f36892a6e109b6c26e22e6a9f767d35d.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "belirtilen banka hesabına ön ödeme olarak aktarılır."
+            }
+          ],
+          "not": "Çağrı rehberi ön ödemeyi doğrular. Her başvuru için sabit süre bilinmiyor."
+        }
+      ]
+    },
+    {
+      "id": "techIstanbul",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Girişimler çözümlerini İBB birimlerinde ve iştiraklerinde gerçek koşullarda dener.",
+            "sourceUrl": "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "asOf": "2026-11-21",
+            "alinti": "İBB birim ve iştirakleriyle gerçek kullanım senaryolarında uygulamalarına olanak tanıyor."
+          },
+          "incelenenKaynaklar": [
+            "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "https://tech.istanbul/growth"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "https://tech.istanbul/growth"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "https://tech.istanbul/growth"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://istanbulseninhaber.ibb.istanbul/haber-detay/tech-istanbul-growth-2026-basvurulari-basladi",
+            "https://tech.istanbul/growth"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "ekip",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Program eğitim, mentorluk, sunum ve pilot uygulama olanağı sağlar.",
+            "sourceUrl": "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "Eğitim, mentörlük, Demo Day ve pilot uygulama (PoC) süreçlerini"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "https://ekip.emlakkonut.com.tr/programlar/poc"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "https://ekip.emlakkonut.com.tr/programlar/poc"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "https://ekip.emlakkonut.com.tr/programlar/poc"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://yatirimciiliskileri.emlakkonut.com.tr/public/pdf/FAAL%C4%B0YET%20RAPORU%202025%204%C3%87.pdf",
+            "https://ekip.emlakkonut.com.tr/programlar/poc"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "adim",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Merkezler teknik uzmanlık ve test olanağı sağlar. İşletme, yatırım kararı vermeden önce teknolojiyi dener.",
+            "sourceUrl": "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "asOf": "2026-11-21",
+            "alinti": "Providing access to technical expertise and testing, as well as the possibility to 'test before invest'"
+          },
+          "incelenenKaynaklar": [
+            "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "https://dijitalavrupa.sanayi.gov.tr/Adim",
+            "https://dijitalavrupa.sanayi.gov.tr/"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "https://dijitalavrupa.sanayi.gov.tr/Adim",
+            "https://dijitalavrupa.sanayi.gov.tr/"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "https://dijitalavrupa.sanayi.gov.tr/Adim",
+            "https://dijitalavrupa.sanayi.gov.tr/"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://digital-strategy.ec.europa.eu/en/policies/edihs",
+            "https://dijitalavrupa.sanayi.gov.tr/Adim",
+            "https://dijitalavrupa.sanayi.gov.tr/"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "abProgramlari",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Ufuk Avrupa’da azami hibe, finansman oranı ve uygun giderler hibe sözleşmesinde belirlenir. Dijital Avrupa koşulları için ilgili çağrıya bakılır.",
+            "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "maximum grant amount, funding rate, total eligible costs, etc."
+          },
+          "incelenenKaynaklar": [
+            "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "https://ufukavrupa.org.tr/en"
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "https://ufukavrupa.org.tr/en"
+          ],
+          "not": "Bu kayıt için tek bir sayısal tavan doğrulanmadı."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "https://ufukavrupa.org.tr/en"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "Ufuk Avrupa tek aşamalı çağrılarda başvuru son gününden yaklaşık beş ay sonra değerlendirme sonucu öngörür.",
+              "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+              "asOf": "2026-11-21",
+              "alinti": "information on the outcome of the evaluation: around 5 months from the deadline for submission"
+            }
+          ],
+          "not": "Ufuk Avrupa için hedef süre var. İki aşamalı çağrının ve Dijital Avrupa’nın takvimi ilgili çağrıda aranır."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "https://ufukavrupa.org.tr/en"
+          ],
+          "not": "İlk ödemenin süresi ve bu süreyi başlatan olay birlikte doğrulanmadı."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Ufuk Avrupa’da sözleşme sonrası genellikle ön finansman, ardından rapora bağlı ara ödeme ve son ödeme vardır. Dijital Avrupa için ilgili sözleşmeye bakılır.",
+            "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "There will be one or several interim payments linked to a periodic report"
+          },
+          "incelenenKaynaklar": [
+            "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf",
+            "https://ufukavrupa.org.tr/en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eic",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+            "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"
+          ],
+          "not": "Hibe ve yatırım ayrı EUR sınırlarına sahip. Para birimi önerilerinde tutarlar ayrı ayrı yer alıyor."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+            "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"
+          ],
+          "not": "Hibenin ilk ön finansmanı hibe sözleşmesinin koşullarına bağlı. EIC için ortak gün sayısı doğrulanmadı."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Hibe bileşeninde ilk ön finansman, hibe sözleşmesinin hükümlerine göre ödenir. Yatırım bileşeni için yatırım sözleşmesi hazırlanır.",
+            "sourceUrl": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+            "asOf": "2026-11-21",
+            "alinti": "a first pre-financing payment"
+          },
+          "incelenenKaynaklar": [
+            "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+            "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turkpatent",
+      "alanlar": [
+        {
+          "alan": "tutar.metin",
+          "fact": {
+            "state": "kaynakli",
+            "value": "İlk kez patent başvurusu yapan KOBİ, ilk başvuru, araştırma ve inceleme raporu ücretlerinde yüzde 75 indirim alır.",
+            "sourceUrl": "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim",
+            "asOf": "2026-11-21",
+            "alinti": "başvuru, araştırma ve inceleme raporu ücretlerine yüzde 75 indirim"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim"
+          ],
+          "ilgiliBulgular": [
+            {
+              "state": "kaynakli",
+              "value": "G06N sınıfındaki yapay zekâ başvurularında acil araştırma raporu ücretine yüzde 50 indirim uygulanır.",
+              "sourceUrl": "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim",
+              "asOf": "2026-11-21",
+              "alinti": "acil araştırma raporu düzenleme ücretlerinde de yüzde 50 indirim"
+            }
+          ]
+        },
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.turkpatent.gov.tr/haberler/kobilerin-ilk-patent-basvurularina-ve-yapay-zeka-alanindaki-acil-arastirma-raporlarina-indirim"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        }
+      ]
+    },
+    {
+      "id": "meslekOrgutleri",
+      "alanlar": [
+        {
+          "alan": "tutar.tavanTL",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "Üye hizmeti kaydında ortak bir para tavanı yok. Kuruluş veya çağrı bazındaki yardımlar ayrı incelenir."
+        },
+        {
+          "alan": "sure.degerlendirme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "Başvurudan nihai karara kadar genel süre doğrulanmadı."
+        },
+        {
+          "alan": "sure.ilkOdeme",
+          "fact": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "asOf": "2026-11-21"
+          },
+          "incelenenKaynaklar": [
+            "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ],
+          "not": "Kaynak vergi, belge veya hizmet faydasını açıklıyor. Genel nakit tavan veya ilk nakit ödeme süresi yayımlanmamış."
+        },
+        {
+          "alan": "odemeBicimi",
+          "fact": {
+            "state": "kaynakli",
+            "value": "Odalar ve borsalar üyelerin mesleki faaliyetlerini kolaylaştırır. Kayıt üyelik ve hizmet bilgisini gösterir.",
+            "sourceUrl": "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "asOf": "2026-11-21",
+            "alinti": "oda ve borsa mensuplarının meslekî faaliyetlerini kolaylaştırmak"
+          },
+          "incelenenKaynaklar": [
+            "https://www.tobb.org.tr/Sayfalar/Kurulus_Gorev_Organ.php",
+            "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri"
+          ]
+        }
+      ]
+    }
+  ],
+  "eximbankUrunleri": [
+    {
+      "id": "eximbank",
+      "ad": {
+        "state": "kaynakli",
+        "value": "Türk Eximbank Reeskont Kredisi",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+        "asOf": "2026-11-21",
+        "alinti": "Reeskont Kredisi"
+      },
+      "basvuran": {
+        "state": "kaynakli",
+        "value": "İhracata yönelik üretim yapan imalatçılar, döviz kazandırıcı hizmet ihracatı yapan firmalar ve ihracatçılar başvurabilir.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+        "asOf": "2026-11-21",
+        "alinti": "döviz kazandırıcı hizmet ihracı yapan firmalarımız ve tüm ihracatçılarımız"
+      },
+      "kapsam": {
+        "state": "kaynakli",
+        "value": "İhracata hazırlık için kredi sağlar.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler",
+        "asOf": "2026-11-21",
+        "alinti": "ihracata hazırlık aşamasındaki finansman ihtiyaçlarını"
+      },
+      "belge": {
+        "state": "kaynakli",
+        "value": "Kredi Talep Formu",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+        "asOf": "2026-11-21",
+        "alinti": "Kredi Talep Formu"
+      },
+      "tutar": {
+        "metin": {
+          "state": "kaynakli",
+          "value": "Türk Eximbank kredi tahsisini firma bazında belirler. TCMB kullanım limitlerini firma grubu, ciro ve senedin para birimine göre uygular.",
+          "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+          "asOf": "2026-11-21",
+          "alinti": "firma bazında belirlenmektedir."
+        },
+        "tavanTL": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+          "asOf": "2026-11-21"
+        },
+        "duzenleyiciLimitler": {
+          "dovizKazandiriciHizmetSunanFirmalarIcinTemelLimit": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 5500000000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://tcmb.gov.tr/wps/wcm/connect/36dbca10-791d-4a7f-84cb-f6b4de48a3ec/%C4%B0hracat%2Bve%2BD%C3%B6viz%2BKazand%C4%B1r%C4%B1c%C4%B1%2BHizmetler%2BReeskont%2BKredileri%2BUygulama%2BTalimat%C4%B1_Ocak26.pdf?CACHEID=ROOTWORKSPACE-36dbca10-791d-4a7f-84cb-f6b4de48a3ec-pLBM41J&MOD=AJPERES",
+            "asOf": "2026-11-21",
+            "alinti": "5 milyar 500 milyon Türk lirası"
+          },
+          "kosuluSaglayanFirmalarIcinAlternatifDovizLimiti": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 350000000,
+              "paraBirimi": "EUR"
+            },
+            "sourceUrl": "https://tcmb.gov.tr/wps/wcm/connect/36dbca10-791d-4a7f-84cb-f6b4de48a3ec/%C4%B0hracat%2Bve%2BD%C3%B6viz%2BKazand%C4%B1r%C4%B1c%C4%B1%2BHizmetler%2BReeskont%2BKredileri%2BUygulama%2BTalimat%C4%B1_Ocak26.pdf?CACHEID=ROOTWORKSPACE-36dbca10-791d-4a7f-84cb-f6b4de48a3ec-pLBM41J&MOD=AJPERES",
+            "asOf": "2026-11-21",
+            "alinti": "350 milyon Euro limit tahsis edilebilir."
+          },
+          "yabanciParaLimitiArtisKosulu": {
+            "state": "kaynakli",
+            "value": "Bu limit firma niteliklerine göre dört katına kadar artırılabilir.",
+            "sourceUrl": "https://tcmb.gov.tr/wps/wcm/connect/36dbca10-791d-4a7f-84cb-f6b4de48a3ec/%C4%B0hracat%2Bve%2BD%C3%B6viz%2BKazand%C4%B1r%C4%B1c%C4%B1%2BHizmetler%2BReeskont%2BKredileri%2BUygulama%2BTalimat%C4%B1_Ocak26.pdf?CACHEID=ROOTWORKSPACE-36dbca10-791d-4a7f-84cb-f6b4de48a3ec-pLBM41J&MOD=AJPERES",
+            "asOf": "2026-11-21",
+            "alinti": "Bu limit firma niteliklerine göre dört katına kadar artırılabilir."
+          }
+        }
+      },
+      "sure": {
+        "degerlendirme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+          "asOf": "2026-11-21"
+        },
+        "ilkOdeme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+          "asOf": "2026-11-21"
+        }
+      },
+      "odemeBicimi": {
+        "state": "kaynakli",
+        "value": "Banka faizi peşin düşer ve kalan kredi tutarını Türk lirası olarak firma hesabına aktarır.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/reeskont-kredisi",
+        "asOf": "2026-11-21",
+        "alinti": "kalan tutar TL olarak firma hesabına aktarılır."
+      }
+    },
+    {
+      "id": "eximbankKisaVadeliAlacakSigortasi",
+      "oncekiId": "eximbank",
+      "ad": {
+        "state": "kaynakli",
+        "value": "Kısa Vadeli Alacak Sigortası",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+        "asOf": "2026-11-21",
+        "alinti": "Kısa Vadeli Alacak Sigortası"
+      },
+      "basvuran": {
+        "state": "kaynakli",
+        "value": "İhracatçı firma poliçe başvurusu yapabilir.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+        "asOf": "2026-11-21",
+        "alinti": "ihracatçı firma Poliçe Başvuru Formunu"
+      },
+      "kapsam": {
+        "state": "kaynakli",
+        "value": "Türk Eximbank yurt dışına 360 güne kadar vadeli satışlardan doğan alacakları ticari ve politik risklere karşı teminata alır.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+        "asOf": "2026-11-21",
+        "alinti": "360 güne kadar yapılan vadeli satışlarınızı teminat altına alıyoruz."
+      },
+      "firmaLimiti": {
+        "state": "kaynakli",
+        "value": "Firma genelinde üst limit bulunmaz. Banka alıcı bazında limit belirler.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+        "asOf": "2026-11-21",
+        "alinti": "Üst limit bulunmamaktadır."
+      },
+      "sure": {
+        "degerlendirme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+          "asOf": "2026-11-21"
+        },
+        "ilkOdeme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+          "asOf": "2026-11-21"
+        }
+      },
+      "odemeBicimi": {
+        "state": "kaynakli",
+        "value": "Sigorta kapsamında uygun bulunan tazminat, alıcı limit onayının para birimiyle ödenir. Fatura Türk lirasıysa banka Türk lirasıyla öder.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+        "asOf": "2026-11-21",
+        "alinti": "Tazminat ödemeleri Alıcı Limit Onayı’nın düzenlendiği para birimi ile yapılır."
+      },
+      "zararinKesinlesmesi": {
+        "state": "kaynakli",
+        "value": "Banka SSS sayfası, vadesi geçmiş alacak için fatura vadesinin dolmasından sonra 4 aylık kesinleşme süresi verir. Ürün sayfası sürenin risk türüne göre değişebileceğini ve poliçede yazdığını belirtir.",
+        "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/kisa-vadeli-alacak-sigortasi",
+        "asOf": "2026-11-21",
+        "alinti": "Vadesi geçmiş bir alacağın vadesinin dolduğu tarihten 4 ay sonra zarar kesinleşir."
+      }
+    }
+  ],
+  "kosgebKayitlari": [
+    {
+      "id": "kosgebTekmer",
+      "ad": {
+        "state": "kaynakli",
+        "value": "Teknoloji Merkezi Destek Programı",
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "TEKNOLOJİ MERKEZİ DESTEK PROGRAMI"
+      },
+      "basvuran": {
+        "state": "kaynakli",
+        "value": "Programdan TEKMER işletici kuruluşu ve teknoloji geliştirme bölgesi yönetici şirketi yararlanabilir. Destek bileşenine göre başvuru koşulu değişir.",
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "Programdan TEKMER işletici kuruluşu ve TGB yönetici şirketi yararlanabilir."
+      },
+      "kurulusOnBasvurusu": {
+        "state": "kaynakli",
+        "value": "Üniversiteler, TGB yönetici şirketleri ve KOSGEB listesindeki diğer TEKMER kurucuları tek başına veya birlikte başvurabilir. Üniversite veya TGB yönetici şirketi dışındaki kurucular üniversite veya TGB yönetici şirketi ile iş birliği yapar.",
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "Kurucular, münferiden veya müştereken başvuru yapabilirler."
+      },
+      "bilesenler": [
+        {
+          "ad": {
+            "state": "kaynakli",
+            "value": "Kuruluş Desteği",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Kuruluş Desteği"
+          },
+          "kapsam": {
+            "state": "kaynakli",
+            "value": [
+              "Yazılım",
+              "Personel",
+              "Eğitim",
+              "Danışmanlık",
+              "Organizasyon",
+              "Tanıtım"
+            ],
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Yazılım, Personel, Eğitim, Danışmanlık, Organizasyon ve Tanıtım Giderleri"
+          },
+          "yillikTavan": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 6506000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Kuruluş Desteği 6.506.000 3 19.518.000"
+          },
+          "programTablosundakiTavan": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 19518000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "19.518.000"
+          }
+        },
+        {
+          "ad": {
+            "state": "kaynakli",
+            "value": "Performans Desteği",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Performans Desteği"
+          },
+          "kapsam": {
+            "state": "kaynakli",
+            "value": [
+              "Yazılım",
+              "Personel",
+              "Eğitim",
+              "Danışmanlık",
+              "Organizasyon",
+              "Tanıtım"
+            ],
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Personel giderleri ise Kuruluş Desteği ve Performans Desteği kapsamında desteklenmektedir."
+          },
+          "yillikTavan": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 6506000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Performans Desteği 6.506.000 7 45.542.000"
+          },
+          "programTablosundakiTavan": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 45542000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "45.542.000"
+          }
+        },
+        {
+          "ad": {
+            "state": "kaynakli",
+            "value": "Hızlandırma Desteği",
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Hızlandırma Desteği"
+          },
+          "kapsam": {
+            "state": "kaynakli",
+            "value": [
+              "Yazılım",
+              "Eğitim",
+              "Danışmanlık",
+              "Organizasyon",
+              "Tanıtım"
+            ],
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Yazılım, Eğitim, Danışmanlık, Organizasyon ve Tanıtım Giderleri"
+          },
+          "yillikTavan": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 6506000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "Hızlandırma Desteği 6.506.000 10 65.060.000"
+          },
+          "programTablosundakiTavan": {
+            "state": "kaynakli",
+            "value": {
+              "tutar": 65060000,
+              "paraBirimi": "TRY"
+            },
+            "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+            "asOf": "2026-11-21",
+            "alinti": "65.060.000"
+          }
+        }
+      ],
+      "tutar": {
+        "metin": {
+          "state": "kaynakli",
+          "value": "KOSGEB, 2026 yılı için her destek bileşenine yıllık üst limit uygular. Bileşenlerin tavanları ilgili tabloda yer alır.",
+          "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+          "asOf": "2026-11-21",
+          "alinti": "2026 yılı için yıllık üst limit 6.506.000 TL.dir."
+        },
+        "tavanTL": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9297/teknoloji-merkezi-destek-programi",
+          "asOf": "2026-11-21"
+        }
+      },
+      "sure": {
+        "degerlendirme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/TKENOLOJ%C4%B0%20MERKEZ%C4%B0%20DP/2026.07.03/Teknoloji_Merkezi_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+          "asOf": "2026-11-21"
+        },
+        "ilkOdeme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/TKENOLOJ%C4%B0%20MERKEZ%C4%B0%20DP/2026.07.03/Teknoloji_Merkezi_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+          "asOf": "2026-11-21"
+        }
+      },
+      "asamaSureleri": {
+        "kurulusBasvuruKontrolu": {
+          "state": "kaynakli",
+          "value": "Kuruluş Desteği başvurusunu uygulama birimi en geç 30 gün içinde ön kontrolden geçirir.",
+          "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/TKENOLOJ%C4%B0%20MERKEZ%C4%B0%20DP/2026.07.03/Teknoloji_Merkezi_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+          "asOf": "2026-11-21",
+          "alinti": "en geç 30 gün içinde ilgili uygulama birimi tarafından sistem üzerinden kontrol edilir."
+        },
+        "performansBasvuruKontrolu": {
+          "state": "kaynakli",
+          "value": "Performans Desteği başvurusunu uygulama birimi en geç 15 gün içinde ön kontrolden geçirir.",
+          "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/TKENOLOJ%C4%B0%20MERKEZ%C4%B0%20DP/2026.07.03/Teknoloji_Merkezi_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+          "asOf": "2026-11-21",
+          "alinti": "Başvuru, en geç 15 gün içinde ilgili uygulama birimi tarafından sistem üzerinden kontrol edilir."
+        }
+      },
+      "odemeBicimi": {
+        "state": "kaynakli",
+        "value": "KOSGEB, Kuruluş Desteği kapsamında erken ödeme yapabilir.",
+        "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/TKENOLOJ%C4%B0%20MERKEZ%C4%B0%20DP/2026.07.03/Teknoloji_Merkezi_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "Kuruluş Desteği kapsamında erken ödeme yapılabilir."
+      }
+    },
+    {
+      "id": "kosgebSegem",
+      "oncekiId": "kosgebTekmer",
+      "ad": {
+        "state": "kaynakli",
+        "value": "Sektörel Gelişim Merkezi (SEGEM) Destek Programı",
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "SEKTÖREL GELİŞİM MERKEZİ (SEGEM) DESTEK PROGRAMI"
+      },
+      "basvuran": {
+        "state": "kaynakli",
+        "value": "Model fabrikalar, Rekabetçi Sektörler Programı kapsamındaki merkezler ve KOSGEB’in aradığı koşulları sağlayan işletmeler başvurabilir.",
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "a) Model fabrikalar, b) Rekabetçi Sektörler Programı kapsamındaki merkezler, c) Sektörün gelişimine katkı sunan işletmeler."
+      },
+      "kapsam": {
+        "state": "kaynakli",
+        "value": [
+          "Personel",
+          "Yazılım",
+          "Eğitim",
+          "Danışmanlık",
+          "Organizasyon",
+          "Tanıtım"
+        ],
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "Personel, yazılım, eğitim, danışmanlık, organizasyon ve tanıtım giderler destek kapsamındadır."
+      },
+      "yillikTavan": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 6506000,
+          "paraBirimi": "TRY"
+        },
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "2026 yılı) için 6.506.000 TL’dir."
+      },
+      "oran": {
+        "state": "kaynakli",
+        "value": 100,
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "Destek oranı %100 olarak uygulanır."
+      },
+      "sure": {
+        "degerlendirme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/SEGEM/2026/2026.10.14/SEGEM_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+          "asOf": "2026-11-21"
+        },
+        "ilkOdeme": {
+          "state": "bilinmiyor",
+          "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/SEGEM/2026/2026.10.14/SEGEM_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+          "asOf": "2026-11-21"
+        }
+      },
+      "basvuruKontrolu": {
+        "state": "kaynakli",
+        "value": "Uygulama birimi, destek programı veya hedef-faaliyet başvurusunu sistemde onay tarihinden itibaren en geç 15 gün içinde ön kontrolden geçirir.",
+        "sourceUrl": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/SEGEM/2026/2026.10.14/SEGEM_Destek_Program%C4%B1_Yo%CC%88nergesi.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "onaylandığı tarihten itibaren en geç 15 gün içerisinde"
+      },
+      "odemeBicimi": {
+        "state": "kaynakli",
+        "value": "KOSGEB üç aylık faaliyet ve gider raporunu inceler ve başarı oranına göre geri ödemesiz destek öder.",
+        "sourceUrl": "https://www.kosgeb.gov.tr/site/tr/genel/detay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+        "asOf": "2026-11-21",
+        "alinti": "hesaplanan başarı oranına göre, KOSGEB tarafından destek ödemesi yapılır."
+      }
+    }
+  ],
+  "eximbankUrunDizini": [
+    {
+      "state": "kaynakli",
+      "value": "Sevk Sonrası Reeskont Kredileri",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/sevk-sonrasi-reeskont-kredileri",
+      "asOf": "2026-11-21",
+      "alinti": "Sevk Sonrası Reeskont Kredileri"
+    },
+    {
+      "state": "kaynakli",
+      "value": "İhracata Hazırlık Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/ihracata-hazirlik-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "İhracata Hazırlık Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "Sevk Öncesi İhracat Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/sevk-oncesi-ihracat-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "Sevk Öncesi İhracat Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "E-İhracat Destek Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/e-ihracat-destek-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "E-İhracat Destek Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "İhracata Yönelik İşletme Sermayesi Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/ihracata-yonelik-isletme-sermayesi-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "İhracata Yönelik İşletme Sermayesi Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "İhracata Yönelik Yatırım Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/ihracata-yonelik-yatirim-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "İhracata Yönelik Yatırım Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "Marka Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/marka-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "Marka Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "Finansal Kiralama İşlemlerine Yönelik Kredi Programı",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/finansal-kiralama-sirketlerine-yonelik-krediler",
+      "asOf": "2026-11-21",
+      "alinti": "Finansal Kiralama İşlemlerine Yönelik Kredi Programı"
+    },
+    {
+      "state": "kaynakli",
+      "value": "IBRD Yeşil İhracat Destek Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/ibrd-yesil-ihracat-destek-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "IBRD Yeşil İhracat Destek Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "Avrupa Yatırım Bankası Kredisi",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/avrupa-yatirim-bankasi-ayb-kredisi",
+      "asOf": "2026-11-21",
+      "alinti": "Avrupa Yatırım Bankası Kredisi"
+    },
+    {
+      "state": "kaynakli",
+      "value": "Spesifik İhracat Kredi Sigortası",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/orta-ve-uzun-vadeli-alacak-sigortasi/spesifik-ihracat-kredi-sigortasi",
+      "asOf": "2026-11-21",
+      "alinti": "Spesifik İhracat Kredi Sigortası"
+    },
+    {
+      "state": "kaynakli",
+      "value": "Sevk Öncesi İhracat Kredi Sigortası",
+      "sourceUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/alacak-sigortasi/orta-ve-uzun-vadeli-alacak-sigortasi/sevk-oncesi-ihracat-kredi-sigortasi",
+      "asOf": "2026-11-21",
+      "alinti": "Sevk Öncesi İhracat Kredi Sigortası"
+    }
+  ],
+  "paraBirimleri": [
+    {
+      "id": "eureka1709",
+      "alan": "tutar.metin",
+      "kapsam": "2026/2 Türk proje ortaklarının proje bütçesi üst sınırı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 600000,
+          "paraBirimi": "EUR"
+        },
+        "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "proje bütçesi 600.000 Avroyu geçemez."
+      }
+    },
+    {
+      "id": "eureka1709",
+      "alan": "tutar.metin",
+      "kapsam": "2026/2 Türk kurum ve kuruluşlarının ortaklı proje başvurularında proje bütçesi üst sınırı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 850000,
+          "paraBirimi": "EUR"
+        },
+        "sourceUrl": "https://tubitak.gov.tr/sites/default/files/2026-07/1709-EUREKA-EUROSTARS_CAGRI_DUYURUSU_20262.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "ortaklı proje başvurularında ise proje bütçesi en fazla 850.000 Avrodur."
+      }
+    },
+    {
+      "id": "eic",
+      "alan": "tutar.metin",
+      "kapsam": "Katalogdaki hibe bileşeni tutarı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 2500000,
+          "paraBirimi": "EUR"
+        },
+        "sourceUrl": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+        "asOf": "2026-11-21",
+        "alinti": "Grant component up to EUR 2.5M"
+      },
+      "not": "Bu tutar genel program sayfasında geçer. 2027 çağrısının standart hibe tavanı bir sonraki bulgudadır."
+    },
+    {
+      "id": "eic",
+      "alan": "tutar.metin",
+      "kapsam": "2027 çalışma programında standart hibe tavanı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 2499999,
+          "paraBirimi": "EUR"
+        },
+        "sourceUrl": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "ceiling of the maximum grant amount, i.e. EUR 2 499 999"
+      },
+      "not": "Çalışma programı, istisnai ve iyi gerekçelendirilmiş karma finansman başvurularında daha yüksek hibeye izin verir."
+    },
+    {
+      "id": "eic",
+      "alan": "tutar.metin",
+      "kapsam": "Ortaklık yatırımı alt sınırı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 1000000,
+          "paraBirimi": "EUR"
+        },
+        "sourceUrl": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "minimum investment component is EUR 1 million"
+      }
+    },
+    {
+      "id": "eic",
+      "alan": "tutar.metin",
+      "kapsam": "Ortaklık yatırımı üst sınırı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 10000000,
+          "paraBirimi": "EUR"
+        },
+        "sourceUrl": "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "the maximum is EUR 10 million"
+      }
+    },
+    {
+      "id": "tb10962Marka",
+      "alan": "kosullar[1]",
+      "kapsam": "Son üç takvim yılı için ortalama gelir alt sınırı",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 1500000,
+          "paraBirimi": "USD"
+        },
+        "sourceUrl": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+        "asOf": "2026-11-21",
+        "alinti": "toplamda en az 1.500.000 ABD doları olması"
+      },
+      "not": "Genelgenin 51. maddesi, yararlanıcı ile organik bağı olan yurt içindeki şirketin toplamını esas alır."
+    },
+    {
+      "id": "hit30",
+      "alan": "tutar.metin",
+      "kapsam": "HIT-Çip çağrısının toplam destek bütçesi",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 5000000000,
+          "paraBirimi": "USD"
+        },
+        "sourceUrl": "https://hit30.sanayi.gov.tr/cagrilar#area3",
+        "asOf": "2026-11-21",
+        "alinti": "With a total support budget of $5 billion, the goal is to establish a major production capacity"
+      }
+    },
+    {
+      "id": "hit30",
+      "alan": "tutar.metin",
+      "kapsam": "HIT-Ar-Ge çağrısının toplam hibe bütçesi",
+      "fact": {
+        "state": "kaynakli",
+        "value": {
+          "tutar": 1000000000,
+          "paraBirimi": "USD"
+        },
+        "sourceUrl": "https://hit30.sanayi.gov.tr/cagrilar#area6",
+        "asOf": "2026-11-21",
+        "alinti": "with a total grant support budget of $1 billion"
+      }
+    }
+  ]
+}
