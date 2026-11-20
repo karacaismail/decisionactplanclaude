@@ -22,7 +22,7 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 02 | retriesPerDecision | number | Deneme hakkı |
 | 02 | hoursPerWeek | number | Süre uyarısı |
 | 02 | extraIncome | toggle | Kontrol 1 beklet satırı |
-| 03 | rights | repeater | Kontrol 1 |
+| 03 | rights | repeater, satır alanları `gate, owner, proposer, objector, informed`. Yeni satır alanı `reviewer` isteğe bağlıdır. | Kontrol 1. `reviewer` alanını hiçbir kontrol okumaz. |
 | 06 | interviews | repeater, satır alanları `person, role, recognizes (toggle), spendsToday (toggle), lastEvent, frequency, loss, ladder (evidenceLadder), quote` | Kontrol 2 |
 | 07 | repeatMeasure, effortMeasure, lossMeasure | measure | Kontrol 2 |
 | 08 | behavior, accessPath | textarea | Kontrol 2 ve 3 |

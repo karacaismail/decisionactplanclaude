@@ -2,7 +2,7 @@
 
 Bu belge sürecin tek güncel kaynağıdır. Başka bir belge bu belgeyle çelişirse bu belge geçerlidir.
 
-Bu belge 14 Kasım 2026 Cumartesi günü yazıldı. Son güncelleme 15 Kasım 2026 Pazar günü yapıldı. Kod değişirse bu belge de aynı gün güncellenir.
+Bu belge 14 Kasım 2026 Cumartesi günü yazıldı. Son güncelleme 20 Kasım 2026 Cuma günü yapıldı. Kod değişirse bu belge de aynı gün güncellenir.
 
 **Stratej kimdir?** Stratej, stratejiyi geliştiren kişinin unvanıdır. Tanım Erol Mütercimler'e aittir.
 
@@ -299,6 +299,14 @@ Yazılım birbirini tutmayan kayıtları yakalar. Yorum yapmaz.
 
 Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamasi-karsilastirma-raporu.md) dosyasındadır.
 
+### Kaynak haritasından gelen ekler
+
+Ürün sahibi bu ekleri 20 Kasım 2026 Cuma günü onayladı. Eklerin gerekçesi [kaynak haritası analizindedir](kaynak-haritasi-yaklasim-analizi.md). Bütün ekler isteğe bağlıdır. Hiçbir ek bir kontrolü açıp kapatmaz. Hiçbir ek bir kararı eskitmez.
+
+| Ek | Nerede? | Yazılım ne yapar? | Kullanıcı ne yapar? |
+|---|---|---|---|
+| Gözden geçiren kurul | Adım 03 | Sütunu gösterir. | Kararı gözden geçiren kurulu yazar. |
+
 ## 7. Yazılım neyi yapmaz?
 
 - Yazılım yol seçmez. Stratej yolu önerir ve gerekçesini kurar. Karar sahibi seçer ve kaydeder.
@@ -311,6 +319,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 - Yazılım kanıtın doğru olduğunu denetlemez. Kanıtı karar sahibi girer.
 - Yazılım bilinmeyen sorunu tahmin etmez. Yalnız hangi adıma bakılmadığını gösterir.
 - Yazılım yedeği kendisi almaz. Yalnız yedeğin eskidiğini hatırlatır.
+- Gözden geçiren kişi karar vermez. Kararı yine karar sahibi verir ve kaydeder.
 
 ## 8. Kaynak plandan farklar
 

@@ -228,7 +228,7 @@ export const KARAR1: StepDef[] = [
     who: 'Kurucular birlikte.',
     /* Kontrol 1 ekipte bu adımı okur. Bu yüzden adım kısa yolda da görünür. Tek kurucuda profil koşulu adımı gizler. */
     shortPath: true,
-    howTo: ['Her kontrol için tek bir karar sahibi yazın.', 'Kim öneri yapar? Kim itiraz eder? Kime bilgi verilir? Üçünü de yazın.', 'Anlaşmazlık kuralını yazın.'],
+    howTo: ['Her kontrol için tek bir karar sahibi yazın.', 'Kim öneri yapar? Kim itiraz eder? Kime bilgi verilir? Üçünü de yazın.', 'Bir kurul kararı gözden geçiriyorsa adını yazın. Örneğin yönetim kurulu ya da aile konseyi.', 'Anlaşmazlık kuralını yazın.'],
     sections: [
       {
         fields: [
@@ -238,6 +238,7 @@ export const KARAR1: StepDef[] = [
             { key: 'proposer', type: 'text', label: 'Öneren' },
             { key: 'objector', type: 'text', label: 'İtiraz eden' },
             { key: 'informed', type: 'text', label: 'Bilgilenen' },
+            { key: 'reviewer', type: 'text', label: 'Gözden geçiren', placeholder: 'Örneğin yönetim kurulu', help: 'Gözden geçiren kararı inceler. Kararı yine karar sahibi verir. Bu sütunu boş bırakabilirsiniz.' },
           ] },
           { key: 'disputeRule', type: 'textarea', label: 'Anlaşmazlık kuralı', rows: 2, placeholder: 'Anlaşamazsak dış göz dinlenir. Son kararı karar sahibi verir.' },
         ],

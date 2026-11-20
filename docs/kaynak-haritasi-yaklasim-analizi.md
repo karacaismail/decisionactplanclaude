@@ -1,6 +1,6 @@
 # Kaynak haritasındaki yaklaşımlar ürüne nasıl yarar?
 
-Bu belge bir öneridir. Ürün sahibinin onayını bekliyor. Belge 20 Kasım 2026 Cuma günü yazıldı.
+Belge 20 Kasım 2026 Cuma günü yazıldı. Ürün sahibi aynı gün sekiz önerinin hepsini onayladı. Önerilen sıra da onaylandı. Her önerinin durumu kendi başlığının altında yazar.
 
 İncelenen metnin adı "Stratejik Yönetim Yazılımı İçin Akademik ve Kurumsal Kaynak Haritası"dır. Ürün sahibi bu metni 16 Kasım 2026 Pazartesi günü verdi. Metin 170 kaynak, 15 düşünce okulu ve bir veri modeli önerir.
 
@@ -93,6 +93,8 @@ Vazgeçiş bu listede yoktur. 2.4 adımı vazgeçişi zaten zorunlu tutar.
 **İş büyüklüğü.** Orta.
 
 ### Öneri 3. Gözden geçiren kurul
+
+**Durum.** Uygulandı.
 
 **Ne yapılır?** Karar hakları tablosuna bir sütun eklenir. Sütunun adı "Gözden geçiren"dir. Örneğin yönetim kurulu, aile konseyi ya da belediye meclisi bu sütuna yazılır.
 

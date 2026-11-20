@@ -61,6 +61,14 @@ Adres değişmedi. Görev ekranının adresi yine `/projeler/<proje>/is/<görev>
 
 `src/data/terimler.test.ts` testi proje modülünü de tarar. Projenin çalışmasına "iş" denirse test başarısız olur.
 
+## Kaynak haritası terimleri
+
+Ürün sahibi bu terimleri 20 Kasım 2026 Cuma günü onayladı. Terimlerin gerekçesi [kaynak haritası analizindedir](kaynak-haritasi-yaklasim-analizi.md).
+
+| Terim | Anlamı | Örnek |
+|---|---|---|
+| Gözden geçiren | Kararı inceleyen kurul ya da kişi. Gözden geçiren karar vermez. | "Gözden geçiren: Yönetim kurulu" |
+
 ## Değişmeyen terimler
 
 Kullanıcı şu terimleri olduğu gibi bıraktı:
