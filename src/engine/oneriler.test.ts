@@ -160,7 +160,7 @@ describe('Öneri 7. Keşif ve mevcut işi güçlendirme etiketi', () => {
 })
 
 describe('Öneri 2. Sahip beklentisi kartı', () => {
-  const OWNER_KEYS = ['ownerDividend', 'ownerDebtLimit', 'ownerNeverSell', 'ownerSociety']
+  const OWNER_KEYS = ['expectedDividend', 'debtLimit', 'neverSell', 'societyExpectation']
   const section = () => STEPS['02'].sections.find((s) => s.title === 'Sahip beklentisi')
   it('Adım 02 isteğe bağlı bir "Sahip beklentisi" bölümü taşır', () => {
     const sec = section()
@@ -183,7 +183,7 @@ describe('Öneri 2. Sahip beklentisi kartı', () => {
   it('kart hiçbir kontrolü ve hazırlık önerisini değiştirmez', () => {
     const full = buildDemoPlan()
     const bare = buildDemoPlan()
-    full.steps['02'].values = { ...full.steps['02'].values, ownerDividend: 'Kârın yüzde 20\'si', ownerDebtLimit: 'Yıllık cironun yarısı', ownerNeverSell: 'İlk atölye', ownerSociety: 'Mahalleden işçi alırız.' }
+    full.steps['02'].values = { ...full.steps['02'].values, expectedDividend: 'Kârın yüzde 20\'si', debtLimit: 'Yıllık cironun yarısı', neverSell: 'İlk atölye', societyExpectation: 'Mahalleden işçi alırız.' }
     for (const n of [1, 2, 3, 4, 5]) {
       const gate = DECISIONS[n - 1].gate
       expect(gate.criteria.map((c) => c.check(full))).toEqual(gate.criteria.map((c) => c.check(bare)))
@@ -192,7 +192,7 @@ describe('Öneri 2. Sahip beklentisi kartı', () => {
   })
   it('teslim raporu yazılan beklentiyi gösterir', () => {
     const p = buildDemoPlan()
-    p.steps['02'].values = { ...p.steps['02'].values, ownerDividend: 'Kârın yüzde 20\'si', ownerNeverSell: 'İlk atölye' }
+    p.steps['02'].values = { ...p.steps['02'].values, expectedDividend: 'Kârın yüzde 20\'si', neverSell: 'İlk atölye' }
     const text = JSON.stringify(buildHandoffReport(p))
     expect(text).toContain('Sahiplerin kâr payı beklentisi: Kârın yüzde 20\'si')
     expect(text).toContain('Sahiplerin satmayacağı iş: İlk atölye')

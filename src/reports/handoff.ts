@@ -362,7 +362,7 @@ export function buildHandoffReport(plan: PlanDoc, now: Date = new Date()): Hando
   const horizon = str(v(plan, '02', 'horizon'))
   if (horizon) limits.push({ label: 'Üç yıllık beklenti', value: horizon.replace(/\.$/, '') })
   /* Sahip beklentisi kartı. Boş alan rapora girmez. */
-  for (const [key, label] of [['ownerDividend', 'Sahiplerin kâr payı beklentisi'], ['ownerDebtLimit', 'Sahiplerin borç sınırı'], ['ownerNeverSell', 'Sahiplerin satmayacağı iş'], ['ownerSociety', 'Sahiplerin çevre ve toplum beklentisi']] as const) {
+  for (const [key, label] of [['expectedDividend', 'Sahiplerin kâr payı beklentisi'], ['debtLimit', 'Sahiplerin borç sınırı'], ['neverSell', 'Sahiplerin satmayacağı iş'], ['societyExpectation', 'Sahiplerin çevre ve toplum beklentisi']] as const) {
     const value = str(v(plan, '02', key))
     if (value) limits.push({ label, value: value.replace(/\.$/, '') })
   }

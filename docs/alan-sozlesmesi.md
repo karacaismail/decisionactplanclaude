@@ -42,8 +42,8 @@ Her adımın cevapları `plan.steps["NN"].values` altında durur. Adım 00 ve Ad
 | 17 | risks | repeater, satır alanları `risk, likelihood (rate 1 ile 3), impact (rate 1 ile 3), trigger, response, owner`. Yeni satır alanı `affects` isteğe bağlıdır. Değeri `varsayim:<satır kimliği>` ya da `yol:<satır kimliği>` olur. | Kontrol 5. `affects` alanını hiçbir kontrol okumaz. 3.5 adımındaki bağlı riskler okur. |
 | 04 | factorNotes | repeater, satır alanları `factor, change, effect (select: firsat, tehdit), action` | Adım 18 durum özeti |
 | 02 | horizon | textarea, isteğe bağlı | Teslim raporu, sınırlar |
-| 02 | ownerDividend, ownerDebtLimit, ownerNeverSell | text, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
-| 02 | ownerSociety | textarea, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
+| 02 | expectedDividend, debtLimit, neverSell | text, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
+| 02 | societyExpectation | textarea, isteğe bağlı, "Sahip beklentisi" bölümü | Teslim raporu, sınırlar |
 | 09 | failedAttempts | repeater, satır alanları `who, what, why, difference` | Teslim raporu |
 | 10 | assumptions | repeater. Yeni satır alanı `affectsPath` isteğe bağlıdır. | Teslim raporu |
 | 12 | strengths | repeater, satır alanları `name, valuable, rare, hardToCopy, organized (select: evet, hayir), basis` | Adım 12 tamamlama kuralı, Adım 16 güç listesi, Adım 18 durum özeti, teslim raporu |

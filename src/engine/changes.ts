@@ -24,10 +24,10 @@ export const CHANGE_LABELS: Record<string, string> = {
   hoursPerWeek: 'Haftalık çalışma saati',
   extraIncome: 'Başka gelir',
   horizon: 'Üç yıllık beklenti',
-  ownerDividend: 'Sahiplerin kâr payı beklentisi',
-  ownerDebtLimit: 'Sahiplerin borç sınırı',
-  ownerNeverSell: 'Sahiplerin satmayacağı iş',
-  ownerSociety: 'Sahiplerin çevre ve toplum beklentisi',
+  expectedDividend: 'Sahiplerin kâr payı beklentisi',
+  debtLimit: 'Sahiplerin borç sınırı',
+  neverSell: 'Sahiplerin satmayacağı iş',
+  societyExpectation: 'Sahiplerin çevre ve toplum beklentisi',
 }
 
 /** Kayda geçen sınır alanları. */
