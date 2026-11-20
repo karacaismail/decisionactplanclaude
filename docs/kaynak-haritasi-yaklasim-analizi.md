@@ -135,6 +135,8 @@ Bakış tarihi gelince yazılım kararı listede gösterir. Yazılım kararı de
 
 ### Öneri 6. Plan ile gerçekleşenin ayrımı
 
+**Durum.** Uygulandı.
+
 **Ne yapılır?** 3.5 adımına iki liste eklenir:
 
 1. "Planda yoktu ama ortaya çıktı." Örneğin yeni bir müşteri grubu kendiliğinden geldi.

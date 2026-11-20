@@ -307,6 +307,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 |---|---|---|---|
 | Gözden geçiren kurul | Adım 03 | Sütunu gösterir. | Kararı gözden geçiren kurulu yazar. |
 | Güven düzeyi ve yeniden bakış tarihi | Kontrol kararı kaydı | Tarihi gelen kararı plan özetinde listeler. Kararı değiştirmez. | Güven düzeyini seçer. Bakış tarihini kendisi yazar. |
+| Plan ile gerçekleşen | 3.5, "Strateji uygulama" ekranı | İki listeyi gösterir. Listeleri yorumlamaz. | Planda olmayan ama ortaya çıkan işi yazar. Planda olup bırakılan işi yazar. Her satıra nedenini yazar. |
 
 ## 7. Yazılım neyi yapmaz?
 
@@ -359,6 +360,7 @@ Her kuralın tek bir kaynağı vardır. Ekranlar kuralı yeniden yazmaz, kaynakt
 | Bakılmayan alanlar ve varsayım oranı | `src/engine/blindspots.ts` |
 | Yedek durumu | `src/engine/backup.ts` |
 | Güven düzeyi ve yeniden bakış tarihi | `src/engine/revisit.ts` |
+| Plan ile gerçekleşen | `src/engine/drift.ts` |
 | Bölümün görünmesi, zorunlu alanlar ve sekmeler | `src/components/FormRenderer.tsx` |
 | Yöntem yardımı verisi | `src/data/models-howto.json` |
 | Teslim raporu | `src/reports/handoff.ts` |

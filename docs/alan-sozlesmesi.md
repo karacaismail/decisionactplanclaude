@@ -139,6 +139,17 @@ Kayıtlar `plan.strategyReviews` dizisinde durur. Son kayıt geçerlidir.
 | evidence | metin, isteğe bağlı | Kararın dayandığı gözlem ya da sayı |
 | decidedBy, decidedAt | metin ve tarih | Karar sahibi ve karar zamanı |
 
+## Plan ile gerçekleşen kaydı
+
+Kayıt `plan.planDrift` alanında durur. Kayıt 20 Kasım 2026 Cuma günü eklendi. Kayıt isteğe bağlıdır. Hiçbir kontrol bu alanı okumaz. Kayıt sürüm almaz ve hiçbir kararı eskitmez.
+
+| Alan | Tür | Anlamı |
+|---|---|---|
+| unplanned | liste, satır alanları `_id, what, why` | "Planda yoktu ama ortaya çıktı." listesi |
+| dropped | liste, satır alanları `_id, what, why` | "Planda vardı ama bıraktık." listesi |
+
+`what` alanı "Ne oldu?" sorusunun cevabıdır. `why` alanı "Neden?" sorusunun cevabıdır. Kaydı olmayan eski plan boş listeyle açılır. Bozuk liste boş sayılır.
+
 ## Sürüm 3 taşıması
 
 Eski kayıtta hedef ve iş alanları Adım 19'da durur. Yazılım açılışta bu alanları taşır:

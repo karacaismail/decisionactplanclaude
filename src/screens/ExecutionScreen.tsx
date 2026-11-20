@@ -1,3 +1,4 @@
+import '@/styles/desen/form.css'
 import '@/styles/desen/page-karar.css'
 import '@/styles/desen/kapi.css'
 import '@/styles/desen/mobil-kapi-page.css'
@@ -25,6 +26,8 @@ import { PageHeader } from '@/components/PageHeader'
 import { SubStageList } from '@/components/SubStageList'
 import { DraftReview } from '@/components/DraftReview'
 import { ProjectsSummaryCard } from '@/components/ProjectsSummaryCard'
+import { RepeaterTable } from '@/components/RepeaterTable'
+import { DRIFT_COLUMNS, DRIFT_EXAMPLE, DRIFT_KINDS, DRIFT_TITLE, driftRows, setDriftRows } from '@/engine/drift'
 const HOLDS: ChoiceHolds[] = ['evet', 'kismen', 'hayir']
 const DECISION_HELP: Record<RenewalDecision, string> = {
   surdur: 'Seçim doğru. Aynı yolla devam edersiniz.',
@@ -49,6 +52,7 @@ export function ExecutionScreen() {
   const { message } = AntApp.useApp()
   const record = usePlanStore((s) => s.recordStrategyReview)
   const setOkrEnabled = usePlanStore((s) => s.setOkrEnabled)
+  const updatePlan = usePlanStore((s) => s.update)
   const [draft, setDraft] = useState<ReviewDraft>(EMPTY)
   const [errors, setErrors] = useState<string[]>([])
 
@@ -241,6 +245,26 @@ export function ExecutionScreen() {
             </>
           ) : null}
         </Card>
+
+        {locked ? null : (
+          <Card className="drift-card" title={<h2 className="card-heading">Plan ile gerçekleşen</h2>}>
+            <p className="helper">Bu kart alt aşama 3.5'in parçasıdır. Plan ile olan biten her zaman aynı değildir. Farkı buraya yazın. Bu listeler hiçbir kararı değiştirmez.</p>
+            {DRIFT_KINDS.map((kind) => (
+              <section key={kind} className="drift-list" aria-labelledby={`fark-${kind}`}>
+                <h3 className="substage-title" id={`fark-${kind}`}>{DRIFT_TITLE[kind]}</h3>
+                <p className="helper">{DRIFT_EXAMPLE[kind]}</p>
+                <RepeaterTable
+                  columns={DRIFT_COLUMNS}
+                  value={driftRows(plan, kind)}
+                  onChange={(rows) => updatePlan((p) => setDriftRows(p, kind, rows))}
+                  addLabel="Satır ekle"
+                  plan={plan}
+                  idPrefix={`fark-${kind}`}
+                />
+              </section>
+            ))}
+          </Card>
+        )}
       </div>
     </div>
   )

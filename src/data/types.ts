@@ -86,6 +86,10 @@ export interface ConditionalPermit {
   closedAt?: string
 }
 
+/** Plan ile gerçekleşenin ayrımı. "unplanned": planda yoktu ama ortaya çıktı. "dropped": planda vardı ama bıraktık. */
+export type DriftKind = 'unplanned' | 'dropped'
+export type DriftRow = Record<string, unknown> & { _id: string; what?: string; why?: string }
+
 /** Karar kaydındaki güven düzeyi. */
 export type Confidence = 'emin' | 'kismen' | 'degil'
 
@@ -321,6 +325,8 @@ export interface PlanDoc {
   changes?: ChangeRecord[]
   /** Hedef takibi. Kayıt yoksa hedef takibi kapalıdır. Anahtar kapanınca kayıt silinmez. */
   okr?: OkrState
+  /** Plan ile gerçekleşenin ayrımı. İsteğe bağlıdır. Hiçbir kontrol okumaz. Ayrıntı: src/engine/drift.ts */
+  planDrift?: Partial<Record<DriftKind, DriftRow[]>>
 }
 
 export function emptyPlan(id: string, name: string): PlanDoc {

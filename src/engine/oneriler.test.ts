@@ -10,6 +10,7 @@ import { emptyPlan, type Decision, type PlanDoc } from '@/data/types'
 import { migratePlan } from '@/store/planStore'
 import { evaluateGate } from './gate'
 import { CONFIDENCE_OPTIONS, dueRevisits } from './revisit'
+import { DRIFT_COLUMNS, DRIFT_TITLE, driftRows, setDriftRows } from './drift'
 
 const columnsOf = (step: string, key: string): Field[] => {
   for (const sec of STEPS[step].sections) {
@@ -82,5 +83,38 @@ describe('Öneri 5. Karar kaydına güven düzeyi ve bakış tarihi', () => {
     const m = migratePlan(p)
     expect(m.decisions[0]).toEqual(decision({ id: 'eski' }))
     expect(dueRevisits(m, new Date('2026-11-20T09:00:00'))).toEqual([])
+  })
+})
+
+describe('Öneri 6. Plan ile gerçekleşenin ayrımı', () => {
+  it('iki liste vardır ve her satır "Neden?" diye sorar', () => {
+    expect(DRIFT_TITLE).toEqual({ unplanned: 'Planda yoktu ama ortaya çıktı.', dropped: 'Planda vardı ama bıraktık.' })
+    expect(DRIFT_COLUMNS.map((c) => c.label)).toContain('Neden?')
+  })
+  it('satır yazmak sürüm almaz ve hiçbir kararı eskitmez', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.decisions = [{ id: 'd', gate: 6, scope: '', criteria: [], suggested: 'ilerle', chosen: 'ilerle', reason: 'G', retriesLeft: 1, decidedBy: 'Ali', decidedAt: '2026-11-01T00:00:00.000Z', revision: 1 }]
+    const revision = p.revision
+    const before = DECISIONS.map((d) => evaluateGate(d.gate, p).suggested)
+    setDriftRows(p, 'unplanned', [{ _id: 'a', what: 'Yeni müşteri grubu geldi', why: 'Komşu ilçeden duyan oldu' }])
+    setDriftRows(p, 'dropped', [{ _id: 'b', what: 'Öğle satışı', why: 'Kasa yetmedi' }])
+    expect(driftRows(p, 'unplanned')).toHaveLength(1)
+    expect(driftRows(p, 'dropped')[0].why).toBe('Kasa yetmedi')
+    expect(p.revision).toBe(revision)
+    expect(p.decisions[0].stale).toBeFalsy()
+    expect(DECISIONS.map((d) => evaluateGate(d.gate, p).suggested)).toEqual(before)
+  })
+  it('listesi olmayan eski plan açılır ve boş liste gösterir', () => {
+    const p = emptyPlan('p', 'Plan')
+    const m = migratePlan(p)
+    expect('planDrift' in m).toBe(false)
+    expect(driftRows(m, 'unplanned')).toEqual([])
+    expect(driftRows(m, 'dropped')).toEqual([])
+  })
+  it('bozuk liste boş sayılır', () => {
+    const p = emptyPlan('p', 'Plan')
+    ;(p as unknown as { planDrift: unknown }).planDrift = { unplanned: 'bozuk', dropped: [null, { _id: 'x', what: 'Tezgâh' }] }
+    expect(driftRows(p, 'unplanned')).toEqual([])
+    expect(driftRows(p, 'dropped')).toEqual([{ _id: 'x', what: 'Tezgâh' }])
   })
 })

@@ -71,3 +71,7 @@
 .okr-switch-help { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: var(--space-4) 0; }
 
 .okr-switch-help p { margin: 0; font-size: var(--font-body); line-height: 1.5; color: var(--color-text-primary); overflow-wrap: break-word; }
+
+.drift-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; }
+
+.drift-list + .drift-list { margin-top: var(--space-6); }
