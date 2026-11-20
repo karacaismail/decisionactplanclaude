@@ -16,6 +16,7 @@ import { stepPath } from '@/data/registry'
 import { formatDate, formatMoney } from '@/engine/format'
 import { OUTCOME_LABEL, TRANSITION_LABEL, type ChangeRecord, type Decision, type TransitionOutcome, type TransitionRecord } from '@/data/types'
 import { DECISIONS } from '@/data/decisions'
+import { CONFIDENCE_LABEL } from '@/engine/revisit'
 type Filter = 'hepsi' | 'kararlar' | 'gecis' | 'degisiklikler'
 type Entry = { kind: 'karar'; at: string; d: Decision } | { kind: 'gecis'; at: string; t: TransitionRecord } | { kind: 'degisiklik'; at: string; c: ChangeRecord }
 
@@ -82,6 +83,8 @@ export function HistoryScreen() {
           {d.secondOpinion ? <span>İkinci görüş: {d.secondOpinion}</span> : null}
           {d.conditional ? <span>Koşullu iş: {d.conditional.scope}. Bitiş {formatDate(d.conditional.deadline, false)}.</span> : null}
           {d.reopenWhen ? <span>Yeniden açılır: {d.reopenWhen}</span> : null}
+          {d.confidence ? <span>Güven düzeyi: {CONFIDENCE_LABEL[d.confidence]}</span> : null}
+          {d.revisitAt ? <span>Yeniden bakış tarihi: {formatDate(d.revisitAt)}</span> : null}
         </div>
       </article>
     )

@@ -226,6 +226,8 @@ html[data-focus-mode='keyboard'] .hero :focus-visible::before { background: var(
 
 .backup-action { display: block; margin-top: var(--space-2); }
 
+.revisit-list { margin: var(--space-2) 0 0; padding-inline-start: var(--space-6); display: grid; gap: var(--space-1); }
+
 .mobil-overview :is(.overview-record-list, .overview-route-list, .overview-stage-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); min-width: 0; }
 
 .mobil-overview .overview-record-list > li { min-width: 0; display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-panel); background: var(--color-surface-context); }

@@ -4,16 +4,19 @@ import '@/styles/desen/choice.css'
 import '@/styles/desen/kapi-ortak.css'
 import '@/styles/desen/k-form.css'
 import '@/styles/desen/save-row.css'
+import '@/styles/desen/form.css'
+import '@/styles/desen/choice-buttons.css'
 import '@/styles/desen/kapi.css'
 import '@/styles/bilesen/OutcomePanel.css'
 import { useEffect, useId, useState } from 'react'
 import { Button, DatePicker, Form, Input, InputNumber, Radio } from 'antd'
 import dayjs from 'dayjs'
 import { User, UserCircle, Target, FileText } from '@phosphor-icons/react'
-import { OUTCOME_LABEL, type Outcome, type PlanDoc } from '@/data/types'
+import { OUTCOME_LABEL, type Confidence, type Outcome, type PlanDoc } from '@/data/types'
 import type { GateDef } from '@/data/schema'
 import type { GateEvaluation } from '@/engine/gate'
 import { OUTCOME_PRIORITY, OVERRIDE_REASON_MIN, validateDecision } from '@/engine/gate'
+import { CONFIDENCE_OPTIONS } from '@/engine/revisit'
 import { DecisionBadge } from './DecisionBadge'
 import { Callout } from './Callout'
 export interface OutcomeDraft {
@@ -23,6 +26,10 @@ export interface OutcomeDraft {
   secondOpinion: string
   decidedBy: string
   reopenWhen: string
+  /** İsteğe bağlı. Boş dize "seçilmedi" demektir. */
+  confidence?: Confidence | ''
+  /** İsteğe bağlı. "YYYY-MM-DD" biçiminde gün. */
+  revisitAt?: string
   conditional?: { scope: string; amountKurus: number; deadline: string; owner: string; closingEvidence: string }
 }
 
@@ -156,6 +163,21 @@ export function OutcomePanel({ evaluation, onSave, onChange, singleFounder, savi
         </Form.Item>
         <Form.Item label="Yeniden açılma koşulu" htmlFor={id('yeniden')}>
           <Input id={id('yeniden')} value={d.reopenWhen} onChange={(e) => update({ ...d, reopenWhen: e.target.value })} placeholder="Hangi olayda?" />
+        </Form.Item>
+      </div>
+      <div className="two-col">
+        <Form.Item label={<span id={id('guven-etiket')}>Bu karardan ne kadar eminsiniz?</span>} extra="Bu soruyu boş bırakabilirsiniz.">
+          <Radio.Group
+            className="choice-buttons"
+            aria-labelledby={id('guven-etiket')}
+            optionType="button"
+            value={d.confidence || undefined}
+            onChange={(e) => update({ ...d, confidence: e.target.value })}
+            options={CONFIDENCE_OPTIONS}
+          />
+        </Form.Item>
+        <Form.Item label="Bu karara ne zaman yeniden bakılacak?" htmlFor={id('bakis')} extra="Tarihi siz seçersiniz. Tarih gelince karar plan özetinde görünür. Karar değişmez.">
+          <DatePicker id={id('bakis')} format="DD.MM.YYYY" value={d.revisitAt ? dayjs(d.revisitAt) : null} onChange={(v) => update({ ...d, revisitAt: v ? v.format('YYYY-MM-DD') : '' })} />
         </Form.Item>
       </div>
 

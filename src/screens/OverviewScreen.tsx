@@ -20,6 +20,7 @@ import { EmptyState } from '@/components/EmptyState'
 import { DecisionBadge, outcomeColor } from '@/components/DecisionBadge'
 import { planPosition } from '@/engine/position'
 import { BACKUP_DAYS, backupState } from '@/engine/backup'
+import { dueRevisits } from '@/engine/revisit'
 import { downloadJson, safeFileName } from '@/engine/sync'
 import { exportPlanFile } from '@/store/bundle'
 import { PageHeader } from '@/components/PageHeader'
@@ -125,6 +126,7 @@ export function OverviewScreen() {
   const lastT = lastTransition(plan)
   const transitionExpired = Boolean(lastT && !lastT.stale && lastT.outcome === 'kosullu' && effectiveTransition(lastT) === 'degil')
   const gecisText = transitionText(plan)
+  const revisits = dueRevisits(plan)
   const strategyLocked = decisionLocked(plan, STRATEGY_N)
   /* Sıradaki karar. Geçiş ve strateji bölümünde ilk uygulama kararıdır. */
   const current = DECISIONS.find((d) => d.n === (position.decision ?? EXECUTION_DECISIONS.find((n) => !gatePassed(plan, n)))) ?? DECISIONS[DECISIONS.length - 1]
@@ -360,6 +362,19 @@ export function OverviewScreen() {
       {transitionStale ? (
         <Callout tone="uyari" title="Hazırlık kararı inceleme bekliyor">
           Temel verisi değişti. Hazırlık kararı yeniden inceleme ister. <Link to="/gecis">Hazırlık kontrolünü açın.</Link>
+        </Callout>
+      ) : null}
+
+      {revisits.length ? (
+        <Callout tone="bilgi" title="Yeniden bakış tarihi gelen kararlar">
+          Bu kararların yeniden bakış tarihi geldi. Yazılım kararları değiştirmedi.
+          <ul className="revisit-list">
+            {revisits.map((d) => (
+              <li key={d.id}>
+                <Link to={`/karar/${d.gate}/kapi`}>Kontrol {d.gate}</Link>. Bakış tarihi {formatDate(d.revisitAt)}.
+              </li>
+            ))}
+          </ul>
         </Callout>
       ) : null}
 

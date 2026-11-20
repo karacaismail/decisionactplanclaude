@@ -306,6 +306,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 | Ek | Nerede? | Yazılım ne yapar? | Kullanıcı ne yapar? |
 |---|---|---|---|
 | Gözden geçiren kurul | Adım 03 | Sütunu gösterir. | Kararı gözden geçiren kurulu yazar. |
+| Güven düzeyi ve yeniden bakış tarihi | Kontrol kararı kaydı | Tarihi gelen kararı plan özetinde listeler. Kararı değiştirmez. | Güven düzeyini seçer. Bakış tarihini kendisi yazar. |
 
 ## 7. Yazılım neyi yapmaz?
 
@@ -320,6 +321,7 @@ Kuralların kaynağı [codex-uygulamasi-karsilastirma-raporu.md](codex-uygulamas
 - Yazılım bilinmeyen sorunu tahmin etmez. Yalnız hangi adıma bakılmadığını gösterir.
 - Yazılım yedeği kendisi almaz. Yalnız yedeğin eskidiğini hatırlatır.
 - Gözden geçiren kişi karar vermez. Kararı yine karar sahibi verir ve kaydeder.
+- Yazılım yeniden bakış için sabit bir aralık koymaz. Tarihi karar sahibi yazar. Tarih gelince karar değişmez.
 
 ## 8. Kaynak plandan farklar
 
@@ -356,6 +358,7 @@ Her kuralın tek bir kaynağı vardır. Ekranlar kuralı yeniden yazmaz, kaynakt
 | Veri bütünlüğü denetimleri | `src/engine/integrity.ts` |
 | Bakılmayan alanlar ve varsayım oranı | `src/engine/blindspots.ts` |
 | Yedek durumu | `src/engine/backup.ts` |
+| Güven düzeyi ve yeniden bakış tarihi | `src/engine/revisit.ts` |
 | Bölümün görünmesi, zorunlu alanlar ve sekmeler | `src/components/FormRenderer.tsx` |
 | Yöntem yardımı verisi | `src/data/models-howto.json` |
 | Teslim raporu | `src/reports/handoff.ts` |

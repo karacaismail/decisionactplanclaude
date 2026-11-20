@@ -116,6 +116,17 @@ Strateji oluşturma ve strateji uygulama adımları ekranda alt aşama koduyla g
 
 Öteki adımlar ekranda "Adım" sözüyle ve numarasıyla görünür. Örneğin "Adım 12".
 
+## Kontrol kararı kaydı
+
+Kontrol kararları `plan.decisions` dizisinde durur. Her kontrolün son kaydı geçerlidir. Aşağıdaki iki alan 20 Kasım 2026 Cuma günü eklendi. İkisi de isteğe bağlıdır. Hiçbir kontrol bu alanları okumaz.
+
+| Alan | Tür | Anlamı |
+|---|---|---|
+| confidence | emin, kismen, degil | "Bu karardan ne kadar eminsiniz?" sorusunun cevabı |
+| revisitAt | gün, örneğin `2027-02-01` | "Bu karara ne zaman yeniden bakılacak?" sorusunun cevabı |
+
+Bakış tarihi gelince plan özeti kararı listeler. Yazılım kararı değiştirmez. Bu iki alanı taşımayan eski karar olduğu gibi açılır.
+
 ## Strateji gözden geçirme kaydı
 
 Kayıtlar `plan.strategyReviews` dizisinde durur. Son kayıt geçerlidir.

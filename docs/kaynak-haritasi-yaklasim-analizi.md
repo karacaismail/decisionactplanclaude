@@ -118,6 +118,8 @@ Vazgeçiş bu listede yoktur. 2.4 adımı vazgeçişi zaten zorunlu tutar.
 
 ### Öneri 5. Karar kaydına güven düzeyi ve bakış tarihi
 
+**Durum.** Uygulandı.
+
 **Ne yapılır?** Karar kaydına iki alan eklenir:
 
 1. "Bu karardan ne kadar eminsiniz?" Üç cevap vardır: "Eminim", "Kısmen eminim" ve "Emin değilim".

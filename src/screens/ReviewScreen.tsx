@@ -105,6 +105,8 @@ export function ReviewScreen() {
         retriesLeft: evaluation.retriesLeft - (draft.chosen === 'yenidenDene' ? 1 : 0),
         decidedBy: draft.decidedBy,
         reopenWhen: draft.reopenWhen || undefined,
+        confidence: draft.confidence || undefined,
+        revisitAt: draft.revisitAt || undefined,
       },
       `Kontrol ${d.n}: ${OUTCOME_LABEL[draft.chosen]}`,
     )

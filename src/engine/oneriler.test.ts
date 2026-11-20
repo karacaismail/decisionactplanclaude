@@ -6,9 +6,10 @@ import { describe, expect, it } from 'vitest'
 import { DECISIONS } from '@/data/decisions'
 import { STEPS } from '@/data/registry'
 import type { Field } from '@/data/schema'
-import { emptyPlan, type PlanDoc } from '@/data/types'
+import { emptyPlan, type Decision, type PlanDoc } from '@/data/types'
 import { migratePlan } from '@/store/planStore'
 import { evaluateGate } from './gate'
+import { CONFIDENCE_OPTIONS, dueRevisits } from './revisit'
 
 const columnsOf = (step: string, key: string): Field[] => {
   for (const sec of STEPS[step].sections) {
@@ -41,5 +42,45 @@ describe('Öneri 3. Gözden geçiren kurul', () => {
     const m = migratePlan(p)
     expect(m.steps['03'].values.rights).toEqual([{ _id: 'a', gate: '5', owner: 'Ali', proposer: 'Ayşe' }])
     expect(criterion(m, 1, 'hak')).toBe(true)
+  })
+})
+
+describe('Öneri 5. Karar kaydına güven düzeyi ve bakış tarihi', () => {
+  const decision = (patch: Partial<Decision>): Decision => ({ id: 'd1', gate: 1, scope: 'Yetki', criteria: [], suggested: 'ilerle', chosen: 'ilerle', reason: 'Gerekçe', retriesLeft: 1, decidedBy: 'Ali', decidedAt: '2026-11-01T10:00:00.000Z', revision: 1, ...patch })
+  it('güven düzeyinin üç cevabı vardır', () => {
+    expect(CONFIDENCE_OPTIONS.map((o) => o.label)).toEqual(['Eminim', 'Kısmen eminim', 'Emin değilim'])
+  })
+  it('bakış tarihi gelen karar listede görünür, gelmeyen görünmez', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.decisions = [decision({ id: 'a', gate: 1, revisitAt: '2026-11-20' }), decision({ id: 'b', gate: 2, revisitAt: '2026-12-20' })]
+    expect(dueRevisits(p, new Date('2026-11-20T09:00:00')).map((d) => d.id)).toEqual(['a'])
+  })
+  it('aynı kontrolde sonraki karar eski kararın yerini alır', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.decisions = [decision({ id: 'a', gate: 1, revisitAt: '2026-11-10' }), decision({ id: 'b', gate: 1, decidedAt: '2026-11-15T10:00:00.000Z' })]
+    expect(dueRevisits(p, new Date('2026-11-20T09:00:00'))).toEqual([])
+  })
+  it('liste kararı değiştirmez', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.decisions = [decision({ id: 'a', revisitAt: '2026-11-01', confidence: 'degil' })]
+    const before = JSON.stringify(p)
+    dueRevisits(p, new Date('2026-11-20T09:00:00'))
+    expect(JSON.stringify(p)).toBe(before)
+  })
+  it('yeni alanlar kontrol önerisini değiştirmez', () => {
+    const p = emptyPlan('p', 'Plan')
+    const def = DECISIONS[0].gate
+    const before = evaluateGate(def, p)
+    p.decisions = [decision({ confidence: 'emin', revisitAt: '2026-11-01' })]
+    const after = evaluateGate(def, p)
+    expect(after.suggested).toBe(before.suggested)
+    expect(after.criteria).toEqual(before.criteria)
+  })
+  it('güven düzeyi ve bakış tarihi olmayan eski karar açılır', () => {
+    const p = emptyPlan('p', 'Plan')
+    p.decisions = [decision({ id: 'eski' })]
+    const m = migratePlan(p)
+    expect(m.decisions[0]).toEqual(decision({ id: 'eski' }))
+    expect(dueRevisits(m, new Date('2026-11-20T09:00:00'))).toEqual([])
   })
 })

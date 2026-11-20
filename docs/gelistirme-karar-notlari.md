@@ -165,7 +165,8 @@ Codex'in belge haritası bu konuyu şöyle kaydetti: her şirket inceleme aralı
 ### Bugün kodda ne var?
 
 - 3.5 adımında bir gözden geçirme kaydı var. Kayıt "Seçim hâlâ doğru mu?" sorusunu sorar.
-- Bir sonraki gözden geçirmenin tarihi için hatırlatma yok.
+- Bir sonraki gözden geçirmenin tarihi için otomatik hatırlatma yok.
+- 20 Kasım 2026 Cuma günü kontrol kararı kaydına "Yeniden bakış tarihi" alanı eklendi. Tarihi karar sahibi yazar. Kodda sabit aralık yoktur. Tarih gelince plan özeti kararı listeler. Kaynak: `src/engine/revisit.ts`.
 - Genel yönün bakış süresi ve güncelleme aralığı için bir ayar yok.
 
 ### Geliştirmede ne yapılacak?

@@ -86,6 +86,9 @@ export interface ConditionalPermit {
   closedAt?: string
 }
 
+/** Karar kaydındaki güven düzeyi. */
+export type Confidence = 'emin' | 'kismen' | 'degil'
+
 export interface Decision {
   id: string
   gate: number
@@ -101,6 +104,10 @@ export interface Decision {
   decidedBy: string
   decidedAt: string
   reopenWhen?: string
+  /** Karar sahibi bu karardan ne kadar emin? İsteğe bağlıdır. Hiçbir kontrol okumaz. */
+  confidence?: Confidence
+  /** Karara yeniden bakılacak gün. Örneğin "2027-02-01". İsteğe bağlıdır. Hiçbir kontrol okumaz. */
+  revisitAt?: string
   revision: number
   /** Dayandığı veri sonradan değiştiyse karar yeniden incelenmeyi bekler. */
   stale?: boolean
