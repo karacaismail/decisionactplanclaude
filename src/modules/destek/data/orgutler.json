@@ -1,0 +1,1481 @@
+{
+  "aciklama": "Meslek örgütleri ve sektörel birlikler araştırması. Kayıtlar danışmanın işletmeyle hangi kuruluştan nasıl yararlanacağını anlatır. Kaynaktaki sözler docs/moduller/arastirma/meslek-orgutleri.json dosyasında durur.",
+  "asOf": "2026-11-21",
+  "alanlar": {
+    "tur": "oda, borsa, birlik, dernek, federasyon, OSB, kooperatif birliği",
+    "kapsam": "duzey: ulusal, il, ilçe, bölge, sektör",
+    "hizmetler": "Her hizmetin bilgi alanı bir Fact olur. value yalın Türkçe açıklamadır. alinti kaynaktaki sözdür.",
+    "destekProgramlariylaBag": "programId katalog.json kimliğidir. Katalogda olmayan program için programId null ve katalogdaYok doludur. iliski: ortak, program, yurutme, uyelik_kosulu, avantaj, belge, dislayici_olabilir, bilinmiyor."
+  },
+  "kayitlar": [
+    {
+      "id": "tobb",
+      "ad": "Türkiye Odalar ve Borsalar Birliği (TOBB)",
+      "tur": "birlik",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "TOBB bütün ticaret ve sanayi odalarının ve ticaret borsalarının ulusal üst kuruluşudur."
+      },
+      "kimlerUyeOlur": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "İşletme TOBB'a doğrudan üye olmaz. İşletme bulunduğu yerdeki odaya ya da borsaya kaydolur. Kanunda TOBB üyeliğinin biçimi bu araştırmada ayrıca okunmadı.",
+      "hizmetler": [
+        {
+          "ad": "Kapasite raporu onayı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda kapasite raporunu düzenler. TOBB raporu inceler ve onaylar. Rapor onaydan sonra 2 yıl geçerlidir.",
+            "sourceUrl": "https://www.tobb.org.tr/SanayiMudurlugu/Sayfalar/AnaSayfa.php",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Yerli malı belgesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Sanayi ürünü için işletme üyesi olduğu odaya başvurur. Tarım ve hayvancılık ürünü için ticaret borsasına başvurur. Başvuru Sanayi Bilgi Sistemi üzerinden yapılır.",
+            "sourceUrl": "https://www.tobb.org.tr/SanayiMudurlugu/Sayfalar/AnaSayfa.php",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Türkiye sektör meclisleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TOBB sektörler için danışma meclisleri kurar. İşletme sektörün sorununu bu meclislere iletebilir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Tedarik zinciri finansmanı (Paraf Kart)",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TOBB ile Halk Bankası tedarikçi ve alıcı arasında banka güvenceli vadeli satış sistemi kurdu. Oda, borsa ve sektör meclisi üyesi firmalar yararlanabilir.",
+            "sourceUrl": "https://www.tobb.org.tr/Sayfalar/20210105-TOBBHalkBank.php",
+            "asOf": "2026-11-21",
+            "not": "Sayfa 5 Ocak 2021 tarihli lansman duyurusudur. Ürünün bugün sürdüğü doğrulanmadı."
+          }
+        },
+        {
+          "ad": "KGF ortaklığı ve TOBB Nefes Kredisi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TOBB Kredi Garanti Fonunun ortaklarındandır. KGF 2026 yılında TOBB Nefes Kredisi kefalet programını yürütür.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/tobb-nefes-kredisi-2026-destek-programi",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin hangi odaya ya da borsaya kayıtlı olduğunu öğrenin.",
+        "Belge gerekiyorsa başvuruyu o oda ya da borsa üzerinden yapın.",
+        "Kapasite raporu ve yerli malı belgesi için Sanayi Bilgi Sistemini kullanın.",
+        "İşletmenin sektör sorununu ilgili sektör meclisine iletmesini önerin.",
+        "Nakit sıkıntısı varsa bankaya TOBB Nefes Kredisini sorun."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "kgf",
+          "iliski": "ortak",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TOBB, Kredi Garanti Fonunun ortakları arasında yer alır.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/hakkimizda/ortaklik-yapisi",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": "kgf",
+          "iliski": "program",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "KGF, TOBB Nefes Kredisi 2026 Destek Programını yürütür. Krediyi anlaşmalı bankalar verir.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/tobb-nefes-kredisi-2026-destek-programi",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "kaynak": {
+        "url": "https://www.tobb.org.tr/",
+        "ad": "TOBB resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "ticaretSanayiOdasi",
+      "ad": "Ticaret odası, sanayi odası, ticaret ve sanayi odası",
+      "tur": "oda",
+      "kapsam": {
+        "duzey": "il",
+        "ornek": "Oda bulunduğu il ya da ilçede çalışır. Örneğin bir ilin ticaret ve sanayi odası."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Ticaret siciline kayıtlı tacirler, sanayiciler ve deniz tacirleri odaya üye olur. Şubeler ve fabrikalar da kaydolur.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": true,
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Kapasite raporu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Ticaret ve sanayi odası sanayici için kapasite raporu düzenler. Ayrı sanayi odası olan illerde raporu sanayi odası düzenler.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Kapasite raporu için ön koşul",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Kapasite raporu için işletme ticaret siciline tescilli olmalı. İşletme işyerinin bulunduğu yerdeki odaya da üye olmalı.",
+            "sourceUrl": "https://www.tobb.org.tr/SanayiMudurlugu/Sayfalar/AnaSayfa.php",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Dış ticaret belgeleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda menşe şahadetnamesi, ATA, A.TR ve EUR.1 belgeleri, TIR karnesi ve barkod işlemleri için hizmet verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Fatura onayı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda fatura suretini onaylar.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "İmza onayı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda kayıtlı üyenin imzasını onaylar.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Yerli malı belgesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda yerli malı belgesi verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Ticaret sicili hizmetleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda ticaret sicili işlemlerini yürütür. Ticaret Sicili Gazetesi suretini de verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Kurs ve meslek eğitimi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda Millî Eğitim Bakanlığının izniyle ticaret ve sanayi kursları açabilir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Hakemlik ve tahkim",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Taraflar isterse oda ticari anlaşmazlıkta hakem olur.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin oda kaydını ve faaliyet belgesini kontrol edin.",
+        "Üretim yapan işletmede kapasite raporunun tarihine bakın.",
+        "Rapor 2 yıldan eskiyse odadan yenisini isteyin.",
+        "İhracat varsa menşe belgesini odadan ya da ihracatçı birliğinden alın.",
+        "Odanın eğitim takvimini işletmeyle birlikte inceleyin."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "yatirimTesvik",
+          "iliski": "belge",
+          "bilgi": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "bagNotu": "Kapasite raporunun teşvik başvurusunda istenip istenmediği 9903 sayılı Kararda doğrulanmadı.",
+      "kaynak": {
+        "url": "https://www.tobb.org.tr/OdaveBorsalarDB/Sayfalar/AnaSayfa.php",
+        "ad": "TOBB oda ve borsalar sayfası",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "ticaretBorsasi",
+      "ad": "Ticaret borsası",
+      "tur": "borsa",
+      "kapsam": {
+        "duzey": "il",
+        "ornek": "Borsa bulunduğu il ya da ilçede çalışır. Örneğin bir ilin ticaret borsası."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Borsa listesindeki malları alıp satanlar borsaya kaydolur. Örneğin hububat ya da hayvan ticareti yapanlar.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": true,
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Satış tescili ve günlük fiyat",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Borsa alım satımı kayda alır. Borsa günlük fiyatları da ilan eder.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Eksper raporu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Borsa eksper raporu verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Analiz raporu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Borsa analiz raporu verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Fiyat belgesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Borsa, listesindeki malların fiyatı için belge verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Laboratuvar",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Borsa malın türünü ve niteliğini belirlemek için laboratuvar kurabilir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Tarım ürününde yerli malı belgesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Tarım ve hayvancılık ürününde işletme yerli malı belgesini borsadan ister.",
+            "sourceUrl": "https://www.tobb.org.tr/SanayiMudurlugu/Sayfalar/AnaSayfa.php",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin sattığı malın borsa listesinde olup olmadığını sorun.",
+        "Mal listedeyse işletmenin borsa kaydını kontrol edin.",
+        "Satış belgesini ve fiyat belgesini borsadan alın.",
+        "Kalite sorunu varsa borsanın laboratuvarını sorun."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı. Tarım programları eklenince bağ yeniden araştırılmalı.",
+      "kaynak": {
+        "url": "https://www.tobb.org.tr/OdaveBorsalarDB/Sayfalar/AnaSayfa.php",
+        "ad": "TOBB oda ve borsalar sayfası",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "tesk",
+      "ad": "Türkiye Esnaf ve Sanatkârları Konfederasyonu (TESK)",
+      "tur": "birlik",
+      "turNotu": "TESK bir konfederasyondur. Esnaf odaları, birlikler ve federasyonlar TESK çatısındadır.",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "TESK esnaf ve sanatkârların ulusal üst kuruluşudur."
+      },
+      "kimlerUyeOlur": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "Esnaf TESK'e doğrudan üye olmaz. Esnaf ilçedeki esnaf ve sanatkârlar odasına kaydolur.",
+      "hizmetler": [
+        {
+          "ad": "Esnaf kapasite raporu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Esnafın kapasite raporunu mühendis düzenler. Oda raporu onaylar. TESK onayından sonra rapor 3 yıl geçerlidir.",
+            "sourceUrl": "https://www.tesk.org.tr/view/menu/goster.php?Guid=a1646782-101d-11ea-9eaf-000c29b32a85",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "A.TR ve menşe belgeleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Ticaret Bakanlığı A.TR ve menşe belgelerinin basımı ve dağıtımı için TESK'i de yetkilendirdi.",
+            "sourceUrl": "https://www.tesk.org.tr/view/menu/goster.php?Guid=b83a92d6-2e24-11ea-9eaf-000c29b32a85",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Yerli malı belgesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TESK de yerli malı belgesi işlemlerini yürütür. İşlemler 1 Ocak 2026 tarihinden beri yeni kurallara göre yapılır.",
+            "sourceUrl": "https://www.tesk.org.tr/view/menu/goster.php?Guid=ca2fa920-2e24-11ea-9eaf-000c29b32a85",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "KGF ortaklığı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TESK, Kredi Garanti Fonunun ortakları arasında yer alır.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/hakkimizda/ortaklik-yapisi",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin esnaf mı yoksa tacir mi olduğunu öğrenin.",
+        "İşletme esnafsa belge işini esnaf odası üzerinden yürütün.",
+        "Üretim yapan esnafta kapasite raporunun tarihine bakın.",
+        "Kredi gerekiyorsa esnaf kredi kooperatifini sorun."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "kgf",
+          "iliski": "ortak",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TESK, Kredi Garanti Fonunun ortakları arasında yer alır.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/hakkimizda/ortaklik-yapisi",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "kaynak": {
+        "url": "https://www.tesk.org.tr/",
+        "ad": "TESK resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "esnafOdasi",
+      "ad": "Esnaf ve sanatkârlar odası",
+      "tur": "oda",
+      "kapsam": {
+        "duzey": "ilçe",
+        "ornek": "Oda bulunduğu ilçede çalışır. Büyükşehir merkezinde oda büyükşehir ilçelerini kapsar."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Esnaf ve sanatkâr sicile kaydolur. Sicil kişinin bilgisini meslekle ilgili odaya gönderir. Oda üyeliği o zaman açılır.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "Kanun sicil kaydından sonra kaydı odaya gönderir. Kanunda \"zorunludur\" sözü bu araştırmada bulunamadı. Bu yüzden değer bilinmiyor bırakıldı.",
+      "ayrimNotu": {
+        "state": "kaynakli",
+        "value": "Esnaf odasına kayıtlı kişi TOBB odasına kaydolamaz. TOBB odasına kayıtlı kişi de esnaf odasına kaydolamaz.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Meslekî yeterlik belgesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda mesleğe yeni başlayan esnafa eğitim verir. Oda belediyeye verilecek meslekî yeterlik belgesini de verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Meslekî danışmanlık",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda üyelerine meslekî konularda danışmanlık yapar.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Kurslar",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda üyeler için meslekî eğitim ve kurs programı hazırlar.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Belge düzenleme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda üyenin istediği belgeleri bilgisayarda düzenler.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5362&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Esnaf kapasite raporu onayı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Mühendisin düzenlediği kapasite raporunu oda elektronik ortamda onaylar.",
+            "sourceUrl": "https://www.tesk.org.tr/view/menu/goster.php?Guid=a1646782-101d-11ea-9eaf-000c29b32a85",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin esnaf siciline kayıtlı olup olmadığını öğrenin.",
+        "Yeni işyeri açılıyorsa odadan meslekî yeterlik belgesini isteyin.",
+        "Odanın kurs programını işletmeyle birlikte inceleyin.",
+        "Kredi gerekiyorsa işletmeyi esnaf kredi kooperatifine yönlendirin."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı.",
+      "kaynak": {
+        "url": "https://www.tesk.org.tr/",
+        "ad": "TESK resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "tim",
+      "ad": "Türkiye İhracatçılar Meclisi (TİM)",
+      "tur": "birlik",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "TİM bütün ihracatçı birliklerinin ulusal çatısıdır."
+      },
+      "kimlerUyeOlur": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5910&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5910&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "İhracatçı TİM'e doğrudan üye olmaz. İhracatçı sektörüne uygun ihracatçı birliğine üye olur.",
+      "hizmetler": [
+        {
+          "ad": "İhracatta Sınırları Aş eğitimleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TİM ihracatçı ve ihracata hazırlanan işletmeler için eğitim serisi düzenler. Konular dış ticaret, ödeme, gümrük ve e-ticarettir.",
+            "sourceUrl": "https://tim.org.tr/tr/ihracatta-sinirlari-as-egitimleri",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "TİM-TEB Girişim Evi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TİM teknoloji girişimleri için kuluçka ve hızlandırma programı yürütür.",
+            "sourceUrl": "https://tim.org.tr/tr/girisimcilik",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Hizmet sektörü programlarının yürütülmesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TİM ve ihracatçı birlikleri hizmet ihracatı destek programlarını tanıtır ve yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin ihracat yapıp yapmadığını öğrenin.",
+        "İhracata yeni başlıyorsa TİM eğitimlerini önerin.",
+        "Teknoloji girişimiyse Girişim Evi programını önerin.",
+        "Hizmet ihracatı varsa destek başvurusunu ihracatçı birliğine sorun."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "tb10962Atilim",
+          "iliski": "yurutme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TİM ve ihracatçı birlikleri 10962 sayılı Karardaki programları tanıtır ve yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": "tb10962Marka",
+          "iliski": "yurutme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TİM ve ihracatçı birlikleri 10962 sayılı Karardaki programları tanıtır ve yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": "tb10962Surdurulebilirlik",
+          "iliski": "yurutme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TİM ve ihracatçı birlikleri 10962 sayılı Karardaki programları tanıtır ve yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "kaynak": {
+        "url": "https://tim.org.tr/",
+        "ad": "TİM resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "ihracatciBirligi",
+      "ad": "İhracatçı birlikleri",
+      "tur": "birlik",
+      "kapsam": {
+        "duzey": "sektör ve bölge",
+        "ornek": "Birlik bir sektörün ihracatçılarını bir bölgede toplar. Örneğin Ege İhracatçılar Birliği ve Uludağ İhracatçı Birliği."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "İhracatçılar ilgili ihracatçı birliğine üye olur. Bir birliğe üye olan ihracatçı başka sektörün malını da ihraç edebilir.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5910&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": true,
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5910&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Menşe şahadetnamesi onayı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "İhracatçı menşe belgesinin başvurusunu ihracatçı birliğine verir. Birlik inceler ve onaylar.",
+            "sourceUrl": "https://tim.org.tr/tr/dolasim-mense-ispat-belgeleri",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "A.TR ve EUR.1 belgeleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "İhracatçı belgeyi elektronik ortamda doldurur. Birlik belgeyi kontrol eder ve gümrüğe gönderir.",
+            "sourceUrl": "https://tim.org.tr/tr/dolasim-mense-ispat-belgeleri",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "UR-GE projeleri",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Birlik üye şirketlerle kümelenme projesi yürütür. Proje eğitim, danışmanlık, yurt dışı pazarlama ve alım heyetini kapsar.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "UR-GE destek oranı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "UR-GE projesinde eğitim, danışmanlık ve tanıtım giderinin %75'i desteklenir. Proje başına üst sınır 6.000.000 TL'dir.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "UR-GE projesine katılım sınırı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Bir şirket en çok 3 UR-GE projesine katılabilir. Proje süresi 3 yıldır.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Fuar desteğine erişim",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Bakanlığın desteklediği yurt içi fuara katılan şirket ihracatçı birliğine üye olmalıdır.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Fuar, sergi ve tanıtım",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Birlik fuar, sergi ve tanıtım etkinlikleri düzenler ya da bunlara katılır.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5910&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Test ve belgelendirmede destek",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Birlik laboratuvar, test ve belgelendirme konusunda üyelerine destek verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5910&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin hangi ihracatçı birliğine üye olduğunu öğrenin.",
+        "Üyelik yoksa ilk ihracattan önce üyelik başvurusu yaptırın.",
+        "Birliğin açık UR-GE projelerini sorun.",
+        "Uygun proje varsa işletmenin katılım başvurusunu hazırlayın.",
+        "Fuar desteği isteniyorsa önce üyeliğin geçerli olduğunu doğrulayın."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": null,
+          "katalogdaYok": "5973 sayılı İhracat Destekleri Kararı",
+          "iliski": "uyelik_kosulu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Yurt içi fuar desteğinde katılımcı ihracatçı birliğine üye olmalıdır. UR-GE projelerini ihracatçı birlikleri gibi işbirliği kuruluşları yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": "tbEIhracat",
+          "iliski": "bilinmiyor",
+          "bilgi": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": "tb10962Atilim",
+          "iliski": "yurutme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "İhracatçı birlikleri hizmet sektörü programlarını tanıtır ve yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "bagNotu": "Katalogdaki tbEIhracat kaydının 5973 sayılı Kararı kapsayıp kapsamadığı belli değil. Kararın metninde \"e-ihracat\" sözü bulunamadı.",
+      "kaynak": {
+        "url": "https://tim.org.tr/",
+        "ad": "TİM resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "osb",
+      "ad": "Organize sanayi bölgesi (OSB)",
+      "tur": "OSB",
+      "kapsam": {
+        "duzey": "bölge",
+        "ornek": "OSB bir ildeki sanayi alanını yönetir. İhtisas OSB yalnız bir sektöre açıktır."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "OSB'de parsel alan ya da kendi parselinde üretim yapan kişi \"katılımcı\" olur. Finansal kiracı da katılımcıdır.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "OSB'de üyelik yoktur. Kanun \"katılımcı\" ve \"kiracı\" sözlerini kullanır.",
+      "hizmetler": [
+        {
+          "ad": "Altyapı hizmeti",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSB elektrik, su, doğalgaz, arıtma ve yol hizmetini kurar ve işletir. OSB'deki işletme altyapıyı OSB'den almak zorundadır.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Yapı ve işyeri ruhsatı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSB yapı ruhsatını ve işyeri açma ve çalışma ruhsatını verir.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Atık su bedeli",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSB arıtma tesisi işletiyorsa belediye atık su bedeli almaz.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Elektrik üretimi izni",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSB'deki işletme elektrik üretim tesisi kurmak isterse OSB'den izin alır.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin OSB içinde olup olmadığını öğrenin.",
+        "Yatırım OSB'de yapılacaksa teşvik başvurusunda bunu belirtin.",
+        "Ruhsat işlerini belediye yerine OSB müdürlüğüne sorun.",
+        "Güneş paneli gibi üretim tesisi için önce OSB iznini alın."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "yatirimTesvik",
+          "iliski": "avantaj",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSB'de yapılan teşvikli yatırım, sigorta primi işveren hissesi desteğinde bir alt bölgenin desteğini alır.",
+            "sourceUrl": "https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "kaynak": {
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+        "ad": "4562 sayılı Organize Sanayi Bölgeleri Kanunu",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "osbuk",
+      "ad": "Organize Sanayi Bölgeleri Üst Kuruluşu (OSBÜK)",
+      "tur": "birlik",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "OSBÜK bütün OSB'lerin ulusal üst kuruluşudur."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "OSBÜK'e işletmeler değil OSB'ler üye olur. Tüzel kişilik kazanan her OSB üyedir.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": true,
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "OSB sorunlarında girişim",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSBÜK OSB'lerin sorunları için kamu kurumları nezdinde girişimde bulunur. İşletme bu yola kendi OSB'si üzerinden ulaşır.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4562&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin sorununu önce kendi OSB müdürlüğüne iletin.",
+        "Sorun bütün OSB'leri ilgilendiriyorsa OSB yönetiminden OSBÜK'e iletmesini isteyin."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "OSBÜK sitesi 21 Kasım 2026 Cumartesi günü yanıt vermedi. OSBÜK'ün kendi hizmetleri okunamadı.",
+      "kaynak": {
+        "url": "https://www.osbuk.org.tr/",
+        "ad": "OSBÜK resmî sitesi (okunamadı)",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "sektorelDernekler",
+      "ad": "Sektörel dernekler, federasyonlar ve konfederasyonlar (genel yapı)",
+      "tur": "dernek",
+      "kapsam": {
+        "duzey": "sektör",
+        "ornek": "Dernek bir sektörün işletmelerini toplar. Dernekler federasyon kurar. Federasyonlar konfederasyon kurar."
+      },
+      "kimlerUyeOlur": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5253&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": false,
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "Dernek üyeliği isteğe bağlıdır. Kural Anayasanın 33. maddesindedir.",
+      "yapi": [
+        {
+          "state": "kaynakli",
+          "value": "Üst kuruluş, derneklerin kurduğu federasyon ve federasyonların kurduğu konfederasyondur.",
+          "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5253&MevzuatTur=1&MevzuatTertip=5",
+          "asOf": "2026-11-21"
+        },
+        {
+          "state": "kaynakli",
+          "value": "Federasyonun üye sayısı beşin altına düşerse ve bu durum üç ayda düzelmezse federasyon sona erer. Konfederasyonda sınır üçtür.",
+          "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5253&MevzuatTur=1&MevzuatTertip=5",
+          "asOf": "2026-11-21"
+        }
+      ],
+      "hizmetler": [
+        {
+          "ad": "Ticaret Bakanlığı desteklerinde işbirliği kuruluşu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Bakanlığın belirlediği sektörel çatı kuruluşları ve diğer kuruluşlar \"işbirliği kuruluşu\" olabilir. Bu kuruluşlar UR-GE gibi projeleri yürütür.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Hizmet sektöründe heyet ve HİSER projesi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Hizmet sektöründe işbirliği kuruluşunun heyet giderinin %50'si desteklenir. Heyet başına üst sınır 6.000.000 TL'dir.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin sektörünü ve alt sektörünü belirleyin.",
+        "O sektörün en büyük derneğini ya da federasyonunu bulun.",
+        "Derneğin üyelik koşulunu ve aidatını sorun.",
+        "Derneğin yürüttüğü UR-GE ya da HİSER projesi olup olmadığını sorun.",
+        "Üyelik işletmeye fayda sağlayacaksa başvuruyu birlikte hazırlayın."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "tb10962Atilim",
+          "iliski": "yurutme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Hizmet sektöründe sektörel çatı kuruluşu \"işbirliği kuruluşu\" olabilir. Heyet ve HİSER desteği Atılım Programının ortak destekleridir.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": null,
+          "katalogdaYok": "5973 sayılı İhracat Destekleri Kararı",
+          "iliski": "yurutme",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Mal ihracatında sektörel çatı kuruluşu işbirliği kuruluşu olabilir ve UR-GE projesi yürütebilir.",
+            "sourceUrl": "https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "kaynak": {
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5253&MevzuatTur=1&MevzuatTertip=5",
+        "ad": "5253 sayılı Dernekler Kanunu",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "tubisad",
+      "ad": "TÜBİSAD Bilişim Sanayicileri Derneği",
+      "tur": "dernek",
+      "kapsam": {
+        "duzey": "sektör",
+        "ornek": "Bilişim, telekomünikasyon ve yeni medya sektörü."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Bilişim, telekomünikasyon ve yeni medya alanında çalışan firmalar üye olabilir.",
+        "sourceUrl": "https://www.tubisad.org.tr/tr/uyelik/detay/Uyelik-Kriterleri/23/9/0",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": false,
+        "sourceUrl": "https://www.tubisad.org.tr/tr/uyelik/detay/Uyelik-Kriterleri/23/9/0",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Kamu nezdinde temsil",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Dernek yasa ve teşvik hazırlanırken üyelerin görüşünü kamuya iletir.",
+            "sourceUrl": "https://www.tubisad.org.tr/tr/uyelik/detay/Uyelik-Kazanimlari/22/8/0",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Komiteler ve iş bağlantıları",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Üye komite toplantılarına ve etkinliklere katılır. Böylece iş bağlantısı kurar.",
+            "sourceUrl": "https://www.tubisad.org.tr/tr/uyelik/detay/Uyelik-Kazanimlari/22/8/0",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Üye logosu",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Üye kendi tanıtımında \"TÜBİSAD Üyesi\" logosunu kullanabilir.",
+            "sourceUrl": "https://www.tubisad.org.tr/tr/uyelik/detay/Uyelik-Kazanimlari/22/8/0",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "Bilişim işletmesinde TÜBİSAD üyeliğinin maliyetini ve faydasını tartın.",
+        "İşletmenin ilgilendiği konudaki komiteyi bulun.",
+        "Teşvik ya da mevzuat sorununu komite üzerinden iletin."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı.",
+      "kaynak": {
+        "url": "https://www.tubisad.org.tr/",
+        "ad": "TÜBİSAD resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "tgdf",
+      "ad": "Türkiye Gıda ve İçecek Sanayi Dernekleri Federasyonu (TGDF)",
+      "tur": "federasyon",
+      "kapsam": {
+        "duzey": "sektör",
+        "ornek": "Gıda ve içecek sanayisi. Üyeleri 29 sektörel dernektir."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "TGDF'ye işletmeler değil gıda dernekleri üye olur. İşletme önce kendi alt sektörünün derneğine üye olur.",
+        "sourceUrl": "https://www.tgdf.org.tr/hakkimizda/",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.tgdf.org.tr/hakkimizda/",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Gıda mevzuatına katkı",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "TGDF Türk Gıda Kodeksini hazırlayan komisyonun tek sivil toplum üyesidir.",
+            "sourceUrl": "https://www.tgdf.org.tr/hakkimizda/",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "Gıda işletmesinin alt sektörünü belirleyin. Örneğin süt, un ya da şekerleme.",
+        "TGDF üye dernekleri listesinden o alt sektörün derneğini bulun.",
+        "Mevzuat değişikliğini dernek üzerinden takip edin."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı.",
+      "kaynak": {
+        "url": "https://www.tgdf.org.tr/",
+        "ad": "TGDF resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "taysad",
+      "ad": "TAYSAD Taşıt Araçları Tedarik Sanayicileri Derneği",
+      "tur": "dernek",
+      "kapsam": {
+        "duzey": "sektör",
+        "ornek": "Otomotiv tedarik sanayi. Üyelerin çoğu Marmara bölgesindedir."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Otomotiv tedarik sanayinde çalışan firmalar üye olur. Derneğin 540'tan fazla üyesi vardır.",
+        "sourceUrl": "https://www.taysad.org.tr/tr/hakkimizda",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.taysad.org.tr/tr/hakkimizda",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Eğitim ve etkinlik",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Dernek kalite, bakım ve devlet yardımları gibi konularda eğitim ve etkinlik düzenler.",
+            "sourceUrl": "https://www.taysad.org.tr/tr/egitim-etkinlikler/3",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Alıcılar için referans kurum",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Yurt içi ve yurt dışı alıcılar parça alımında derneği referans alır.",
+            "sourceUrl": "https://www.taysad.org.tr/tr/hakkimizda",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "Otomotiv parçası üreten işletmeye TAYSAD üyeliğini anlatın.",
+        "Derneğin eğitim takvimini birlikte inceleyin.",
+        "Devlet yardımları etkinliklerine işletmenin katılmasını önerin."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı.",
+      "kaynak": {
+        "url": "https://www.taysad.org.tr/",
+        "ad": "TAYSAD resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "osd",
+      "ad": "Otomotiv Sanayii Derneği (OSD)",
+      "tur": "dernek",
+      "kapsam": {
+        "duzey": "sektör",
+        "ornek": "Otomotiv ana sanayi. Üyeleri 13 araç üreticisidir."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "OSD'nin üyeleri büyük araç üreticileridir. Küçük işletme için tedarikçi derneği TAYSAD daha uygundur.",
+        "sourceUrl": "https://www.osd.org.tr/kurumsal/hakkimizda",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.osd.org.tr/kurumsal/hakkimizda",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Sektör politikası ve uluslararası temsil",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "OSD otomotiv sanayini uluslararası kuruluşlarda temsil eder. Dernek sektör politikası da önerir.",
+            "sourceUrl": "https://www.osd.org.tr/kurumsal/hakkimizda",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "Ana sanayiye parça satan işletmede OSD'nin yayınlarını izleyin.",
+        "İşletmenin üyelik ihtiyacı için TAYSAD kaydına bakın."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı.",
+      "kaynak": {
+        "url": "https://www.osd.org.tr/",
+        "ad": "OSD resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "teskomb",
+      "ad": "Esnaf ve sanatkârlar kredi ve kefalet kooperatifleri (TESKOMB)",
+      "tur": "kooperatif birliği",
+      "kapsam": {
+        "duzey": "ilçe",
+        "ornek": "Kooperatif ilçede çalışır. Bölge birlikleri ve TESKOMB merkez birliği üst kademedir."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Esnaf iş ya da ev adresi kooperatifin çalışma bölgesindeyse ortak olabilir. Kişi başka bir esnaf kredi kooperatifine ortak olmamalıdır.",
+        "sourceUrl": "https://www.teskomb.org.tr/kredikullanim.aspx",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.teskomb.org.tr/kredikullanim.aspx",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "Ortaklık krediye erişim için gereklidir. Kaynakta ortaklığın genel bir zorunluluk olduğu yazmıyor.",
+      "hizmetler": [
+        {
+          "ad": "Hazine destekli Halkbank kredisine kefalet",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Kooperatif ortağı için Halkbank'a kefil olur. Faiz farkını devlet karşılar.",
+            "sourceUrl": "https://www.teskomb.org.tr/kredikullanim.aspx",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "İşletme kredisi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "İşletme kredisinde vade en çok 48 aydır. Üst sınır kooperatifin risk grubuna göre en çok 1.500.000 TL'dir.",
+            "sourceUrl": "https://www.teskomb.org.tr/krediturleri.aspx",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "İşyeri, taşıt ve makine kredisi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "İşyeri, taşıt ve makine alımında üst sınır 3.500.000 TL'dir. İşyeri kredisinde vade en çok 72 aydır.",
+            "sourceUrl": "https://www.teskomb.org.tr/krediturleri.aspx",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Ustalık belgeli yeni girişimciye faiz indirimi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "En az 1 yıllık ustalık belgesi olan ve son 1 yılda işletme kuran esnafa %100 faiz indirimi uygulanır.",
+            "sourceUrl": "https://www.teskomb.org.tr/krediturleri.aspx",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "KOSGEB eğitimi alan genç girişimciye faiz indirimi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "KOSGEB Uygulamalı Girişimcilik Eğitimini bitiren ve 35 yaşından küçük esnafa 300.000 TL'ye kadar %100 faiz indirimi uygulanabilir. KOSGEB hibe ya da faizsiz kredi alanlar yararlanamaz.",
+            "sourceUrl": "https://www.teskomb.org.tr/krediturleri.aspx",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin esnaf odasına kayıtlı olduğunu doğrulayın.",
+        "İlçedeki esnaf kredi kooperatifini bulun.",
+        "İşletme ortak değilse ortaklık başvurusu yaptırın.",
+        "Ustalık belgesi ve KOSGEB eğitimi gibi faiz indirimi koşullarını kontrol edin.",
+        "Kredi teklifini kooperatif üzerinden Halkbank'a iletin."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "kosgebIsKurma",
+          "iliski": "dislayici_olabilir",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "KOSGEB hibe ya da faizsiz kredi desteği alan genç girişimci bu faiz indiriminden yararlanamaz.",
+            "sourceUrl": "https://www.teskomb.org.tr/krediturleri.aspx",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "bagNotu": "Kaynak KOSGEB'in hangi programını kastettiğini adıyla yazmıyor. kosgebIsKurma bağı bu yüzden doğrulanmalı.",
+      "kaynak": {
+        "url": "https://www.teskomb.org.tr/",
+        "ad": "TESKOMB resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "tarimKrediKooperatifleri",
+      "ad": "Tarım Kredi Kooperatifleri",
+      "tur": "kooperatif birliği",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "Merkez Birliği, 18 bölge birliği ve ülke geneline yayılmış kooperatiflerden oluşur."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Üreticiler kooperatife ortak olur. Kooperatifin 900 binden fazla üretici ortağı vardır.",
+        "sourceUrl": "https://tarimkredi.org.tr/tr/biz-kimiz",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://tarimkredi.org.tr/tr/biz-kimiz",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "Tarım girdisi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Kooperatif gübre, yem, tohum, ilaç ve akaryakıtı uygun fiyat ve vadeyle üreticiye ulaştırır.",
+            "sourceUrl": "https://tarimkredi.org.tr/tr/biz-kimiz",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Finansman ve danışmanlık",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Kooperatif üreticiye finansman desteği ve danışmanlık verir.",
+            "sourceUrl": "https://tarimkredi.org.tr/tr/biz-kimiz",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "Tarım işletmesinin kooperatif ortağı olup olmadığını sorun.",
+        "Girdi alımında kooperatifin fiyatını ve vadesini karşılaştırın.",
+        "Finansman ihtiyacını kooperatifle görüşün."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogda tarım programı henüz yok. Tarım programları eklenince bağ yeniden araştırılmalı.",
+      "kaynak": {
+        "url": "https://www.tarimkredi.org.tr/",
+        "ad": "Tarım Kredi resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "kooperatifBirlikleriKgf",
+      "ad": "Kooperatif ve kooperatif birlikleri için KGF kefaleti",
+      "tur": "kooperatif birliği",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "Tarım satış kooperatifleri birlikleri ve küçük sanat kooperatifleri gibi kooperatifler."
+      },
+      "kimlerUyeOlur": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-kooperatif-destek-paketi",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-kooperatif-destek-paketi",
+        "asOf": "2026-11-21"
+      },
+      "hizmetler": [
+        {
+          "ad": "KGF Kooperatif Destek Paketi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "KGF kooperatif ve kooperatif birliklerinin banka kredisine kefil olur. Vade en çok 24 aydır. Ödemesiz dönem en çok 12 aydır.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-kooperatif-destek-paketi",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin bir kooperatif olup olmadığını öğrenin.",
+        "Kooperatifse KGF Kooperatif Destek Paketini bankaya sorun.",
+        "Paketi veren bankaları KGF sayfasından kontrol edin."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "kgf",
+          "iliski": "program",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "KGF Kooperatif Destek Paketini Ziraat Bankası, Vakıfbank ve Halkbank kullandırır.",
+            "sourceUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-kooperatif-destek-paketi",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "programId": null,
+          "katalogdaYok": "KOOP-DES",
+          "iliski": "bilinmiyor",
+          "bilgi": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/kooperatifcilik",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "kaynak": {
+        "url": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-kooperatif-destek-paketi",
+        "ad": "KGF Kooperatif Destek Paketi sayfası",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "makinaMuhendisleriOdasi",
+      "ad": "TMMOB Makina Mühendisleri Odası (MMO)",
+      "tur": "oda",
+      "turNotu": "TMMOB çatısında başka mühendis ve mimar odaları da vardır. Bu kayıt işletmeye en çok hizmet veren odayı örnek alır.",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "Oda 18 şube ve il temsilcilikleriyle ülke genelinde çalışır."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Mühendis ve mimarlar mesleklerine uygun odaya kaydolur. İşletme odaya üye olmaz. İşletme odadan hizmet alır.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6235&MevzuatTur=1&MevzuatTertip=3",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "kaynakli",
+        "value": true,
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6235&MevzuatTur=1&MevzuatTertip=3",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "Zorunluluk mühendis ve mimar için geçerlidir. İşletme için üyelik yoktur.",
+      "hizmetler": [
+        {
+          "ad": "Periyodik kontrol ve muayene",
+          "bilgi": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://www.mmo.org.tr/",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Kalibrasyon",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Odanın kalibrasyon laboratuvarı sanayi kuruluşlarına ölçüm ve kalibrasyon hizmeti verir.",
+            "sourceUrl": "https://kalmem.org/",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Kalibrasyon eğitimi",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Oda isteyen firmaya göre eğitim programı hazırlar.",
+            "sourceUrl": "https://kalmem.org/",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmedeki basınçlı kap, vinç ve asansörleri listeleyin.",
+        "Her makinenin son periyodik kontrol tarihini kontrol edin.",
+        "Süresi geçen kontrol için odanın muayene birimine başvurun.",
+        "Ölçüm cihazlarının kalibrasyon tarihini kontrol edin."
+      ],
+      "destekProgramlariylaBag": [],
+      "bagNotu": "Katalogdaki programlarla kaynaklı bir bağ bulunamadı.",
+      "kaynak": {
+        "url": "https://www.mmo.org.tr/",
+        "ad": "MMO resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    },
+    {
+      "id": "turmob",
+      "ad": "TÜRMOB ve serbest muhasebeci mali müşavirler odaları",
+      "tur": "birlik",
+      "kapsam": {
+        "duzey": "ulusal",
+        "ornek": "TÜRMOB ulusal birliktir. İllerde SMMM ve YMM odaları vardır."
+      },
+      "kimlerUyeOlur": {
+        "state": "kaynakli",
+        "value": "Odaya serbest muhasebeci mali müşavirler ve yeminli mali müşavirler üye olur. İşletme üye olmaz.",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3568&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikZorunluMu": {
+        "state": "bilinmiyor",
+        "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3568&MevzuatTur=1&MevzuatTertip=5",
+        "asOf": "2026-11-21"
+      },
+      "uyelikNotu": "İşletme için üyelik yoktur. Meslek mensubu için üyelik kuralı bu araştırmada alıntılanmadı.",
+      "hizmetler": [
+        {
+          "ad": "Meslek mensubu sorgulama",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "İşletme TÜRMOB sitesinde mali müşavirinin kayıtlı olup olmadığını sorgulayabilir.",
+            "sourceUrl": "https://www.turmob.org.tr/MeslekMensubu/sorgulama",
+            "asOf": "2026-11-21"
+          }
+        },
+        {
+          "ad": "Mali müşavirin işletmeye verdiği hizmet",
+          "bilgi": {
+            "state": "kaynakli",
+            "value": "Mali müşavir işletmenin defterini tutar, bilançosunu ve beyannamesini hazırlar.",
+            "sourceUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3568&MevzuatTur=1&MevzuatTertip=5",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "danismanNasilKullanir": [
+        "İşletmenin mali müşavirini TÜRMOB sitesinde sorgulayın.",
+        "Destek başvurusundaki mali belgeleri mali müşavirle birlikte hazırlayın.",
+        "Raporu kimin imzalayacağını programın belge listesinden kontrol edin."
+      ],
+      "destekProgramlariylaBag": [
+        {
+          "programId": "tb10962Atilim",
+          "iliski": "belge",
+          "bilgi": {
+            "state": "bilinmiyor",
+            "sourceUrl": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+            "asOf": "2026-11-21"
+          }
+        }
+      ],
+      "bagNotu": "Katalog tb10962Atilim için \"mali müşavir raporu\" yazıyor. Bu belge 10962 sayılı Karar metninde bulunamadı. Belge genelgede olabilir.",
+      "kaynak": {
+        "url": "https://www.turmob.org.tr/",
+        "ad": "TÜRMOB resmî sitesi",
+        "asOf": "2026-11-21"
+      }
+    }
+  ]
+}

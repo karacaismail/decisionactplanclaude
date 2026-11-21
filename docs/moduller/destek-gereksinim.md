@@ -593,3 +593,88 @@ Durum satırı süzmeye uyan program sayısını yazar. Örneğin "157 programda
 1. Alacak sigortası için katalogda uygun bir kategori yok. Kayıt şimdilik "Hizmet desteği" kategorisindedir. Yeni kategori gerekip gerekmediğine karar verin.
 2. "İşyeri kirası" gideri yurt dışı birim kirasına bağlanmadı. Bu bağın kurulup kurulmayacağına karar verin.
 3. 2018/12 ihracat iadesinin 2026 durumu bilinmiyor. Durum öğrenilince kayıt eklenebilir.
+
+
+## Meslek örgütleri ve birlikler ekranı
+
+Ürün sahibi 20 Kasım 2026 Cuma günü bir karar verdi. "Meslek örgütleri" kaydı katalogda kalır. Danışman işletmenin hangi kuruluştan nasıl yararlanacağını uygulamada görür.
+
+Bu ekran 21 Kasım 2026 Cumartesi günü eklendi.
+
+### Ekran nerede?
+
+Ekranın adresi `/destek/orgutler` olur. Ekran menüde "Destek ve teşvik" grubundadır. Menüdeki adı "Meslek örgütleri ve birlikler" olur. Bu ekran için plan gerekmez.
+
+"Meslek örgütleri ve sektörel birlikler" programının sayfası da bu ekrana bağlantı verir.
+
+### Veri
+
+Veri `src/modules/destek/data/orgutler.json` dosyasındadır. Dosyada 19 kuruluş vardır.
+
+- Dosya JavaScript paketine girmez.
+- Uygulama dosyayı yalnız bu ekran açılınca indirir.
+- Dosya bir kez iner. Kişi başka ekrana geçip dönerse dosya yeniden inmez.
+
+Veri araştırma dosyasından gelir. Araştırma dosyası `docs/moduller/arastirma/meslek-orgutleri.json` dosyasıdır.
+
+Uygulama dosyası araştırma dosyasından iki yerde ayrılır:
+
+1. Kaynaktaki sözler uygulama dosyasında yoktur. Ekran bu sözleri göstermez. Sözler araştırma dosyasında durur.
+2. Uygulama yalnız `https` ile başlayan kaynak adresini kabul eder. Araştırmada üç adres `http` ile başlıyordu.
+
+Bu üç adres 21 Kasım 2026 Cumartesi günü yeniden denendi:
+
+- Kalibrasyon sitesi `https://kalmem.org/` adresinde açıldı. Kaynaktaki iki söz bu sayfada da bulundu. İki adres bu yüzden düzeltildi.
+- Muayene sitesi `https` ile açılmadı. Bu yüzden "Periyodik kontrol ve muayene" bilgisi "Bilinmiyor" oldu. Kart bu bilgi için Makina Mühendisleri Odasının sayfasını gösterir.
+
+### Kart neleri gösterir?
+
+Ekran kuruluşları türlerine göre gruplar. Her tür ayrı bir başlık altında durur. Örneğin "Odalar" ve "Dernekler" ayrı gruplardır.
+
+Her kart şu bölümleri gösterir:
+
+1. Kuruluşun adı, türü ve kapsamı. Kapsam ulusal, bölge, il, ilçe ya da sektör olur.
+2. "Kimler üye olur?" bölümü. Bu bölüm üyeliğin zorunlu olup olmadığını da yazar.
+3. "İşletme neler alabilir?" bölümü. Her maddede bir hizmet bulunur.
+4. "Danışman ne yapar?" bölümü. Adımlar numaralı liste olur.
+5. "Bağlı destek programları" bölümü. Katalogdaki program kendi sayfasına bağlantı verir. Bazı programlar katalogda yoktur. Kart bu programlar için "Bu program katalogda henüz yok." yazar.
+6. Resmî kaynağın bağlantısı ve son kontrol günü.
+
+Kaynağı olmayan bilgi için kart "Bilinmiyor." yazar. Kart bakılacak resmî sayfanın bağlantısını da verir.
+
+Araştırma notlarında bazen program kimliği geçer. Örneğin `tb10962Atilim` yazar. Ekran bu kimliğin yerine programın adını yazar.
+
+### Süzgeç
+
+Danışman kuruluşları iki süzgeçle süzebilir:
+
+- kuruluş türü,
+- kapsam.
+
+Süzgeçler Ant Design seçim kutusudur. Ekran sonuç sayısını yazar. Örneğin "19 kuruluştan 3 tanesi görünüyor." yazar.
+
+### Uygulamanın yapmadıkları
+
+- Uygulama kuruluş için puan vermez.
+- Uygulama tutar hesaplamaz.
+- Bu ekran plana bir şey yazmaz.
+
+### Denetim
+
+Birim testi şu kuralları denetler:
+
+- Her kaynaklı bilginin değeri, `https` adresi ve ISO tarihi olmalı.
+- Bilinmeyen bilgi değer taşımamalı.
+- Üyelik zorunluluğu yalnız evet ya da hayır olabilir.
+- Bağdaki program kimliği katalogda bulunmalı.
+- Ekran metninde noktalı virgül ve uzun çizgi olmamalı.
+- Ekran metninde ok ve kelime arası eğik çizgi de olmamalı.
+- Her kuruluşta en az bir danışman adımı olmalı.
+- Araştırmadaki her kaynaklı bilgi kaynaktaki sözü taşımalı.
+
+Tarayıcı testi `tests/orgutler.spec.ts` dosyasındadır. Test ağ isteğini, kartları, süzgeci ve klavye odağını denetler. Test 320 pikselde yana kayma olmadığını da denetler. Kelimelerin ortasından bölünmediğini de denetler.
+
+### Açık sorular
+
+1. Muayene sitesinin `https` adresi var mı? Varsa "Periyodik kontrol ve muayene" bilgisi yeniden kaynaklı olabilir.
+2. Araştırmanın açık soruları `docs/moduller/arastirma/meslek-orgutleri.md` dosyasındadır. Bu sorular hâlâ açıktır.
