@@ -22,16 +22,30 @@ async function drawerToggle(page: Page) {
   return null
 }
 
-type Motion = { prop: string; easing: string; duration: number; running: boolean }
+type Motion = { prop: string; easing: string; duration: number }
+
+/**
+ * Çekmece geçişlerini başladıkları anda kaydeder. Yavaş makinede kısa geçiş
+ * yoklama başlamadan bitebilir. Bu yüzden `transitionrun` olayı dinlenir.
+ */
+async function recordDrawerMotion(page: Page) {
+  await page.evaluate(() => {
+    const w = window as unknown as { __cekmeceHareketi?: Record<string, { prop: string; easing: string; duration: number }> }
+    const ilkKez = w.__cekmeceHareketi === undefined
+    w.__cekmeceHareketi = {}
+    if (!ilkKez) return
+    document.addEventListener('transitionrun', (e) => {
+      const el = e.target
+      if (!(el instanceof Element) || !el.matches('.shell-drawer .ant-drawer-content-wrapper, .shell-drawer .ant-drawer-mask')) return
+      const anim = el.getAnimations().find((a) => a instanceof CSSTransition && a.transitionProperty === e.propertyName)
+      const t = anim?.effect?.getComputedTiming()
+      w.__cekmeceHareketi![`${el.matches(".ant-drawer-mask") ? "mask" : "wrapper"}|${e.propertyName}`] = { prop: e.propertyName, easing: String(t?.easing ?? ''), duration: Number(t?.duration ?? 0) }
+    }, true)
+  })
+}
 
 function drawerMotion(page: Page): Promise<Motion[]> {
-  return page.evaluate(() => document.getAnimations()
-    .filter((a) => a instanceof CSSTransition && (a.effect as KeyframeEffect).target instanceof Element
-      && ((a.effect as KeyframeEffect).target as Element).matches('.shell-drawer .ant-drawer-content-wrapper, .shell-drawer .ant-drawer-mask'))
-    .map((a) => {
-      const t = a.effect!.getComputedTiming()
-      return { prop: (a as CSSTransition).transitionProperty, easing: String(t.easing), duration: Number(t.duration), running: a.playState === 'running' }
-    }))
+  return page.evaluate(() => Object.values((window as unknown as { __cekmeceHareketi: Record<string, Motion> }).__cekmeceHareketi ?? {}))
 }
 
 test('menü çekmecesi iki yönde aynı eğri ve süreyle hareket eder', async ({ page }) => {
@@ -40,6 +54,7 @@ test('menü çekmecesi iki yönde aynı eğri ve süreyle hareket eder', async (
   test.skip(!toggle, 'Bu genişlikte çekmece düğmesi yok')
   if (!toggle) return
 
+  await recordDrawerMotion(page)
   await toggle.click()
   // Anlamsal durum hemen güncellenir. Hareket o sırada sürer.
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
@@ -52,6 +67,7 @@ test('menü çekmecesi iki yönde aynı eğri ve süreyle hareket eder', async (
   await expect(page.locator('.shell-drawer .ant-drawer-content-wrapper')).toBeVisible()
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || !(a instanceof CSSTransition)))
 
+  await recordDrawerMotion(page)
   await page.keyboard.press('Escape')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   let closing: Motion[] = []
