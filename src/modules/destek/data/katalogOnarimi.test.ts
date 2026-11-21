@@ -6,21 +6,23 @@ import { SOZLUK } from './sozluk'
 import { sozlukAra } from '../metinler'
 
 it('her program en az bir fayda taşır, süre yalnız resmî kaynakla bilinir', () => {
-  expect(PROGRAMLAR).toHaveLength(46)
+  // 46 eski kayıt, 2 bölünen kayıt ve araştırmanın 109 yeni kaydı.
+  expect(PROGRAMLAR).toHaveLength(157)
   for (const p of PROGRAMLAR) {
     expect(p.faydalar.length, p.id).toBeGreaterThan(0)
     for (const fact of [p.sure.degerlendirme, p.sure.ilkOdeme, p.odemeBicimi]) {
       if (fact.state !== 'kaynakli') continue
-      // 20 Kasım 2026 doğrulamasından gelir. Kaynak adresi ve alıntı taşır.
+      // 20 Kasım 2026 doğrulamasından ya da 21 Kasım 2026 araştırmasından gelir. Kaynak adresi taşır.
       expect(fact.sourceUrl, p.id).toMatch(/^https:\/\//)
-      expect(fact.asOf, p.id).toBe('2026-11-20')
+      expect(['2026-11-20', '2026-11-21'], p.id).toContain(fact.asOf)
     }
     // Resmî metinlerin hiçbiri ilk ödeme süresini yazmıyor.
     expect(p.sure.ilkOdeme.state, p.id).toBe('bilinmiyor')
   }
-  expect(PROGRAMLAR.filter((p) => p.sure.degerlendirme.state === 'kaynakli').map((p) => p.id).sort()).toEqual(['bigg1812', 'eic', 'eureka1709', 'hit30', 'istka', 'kosgebGirisimciA', 'turcorn'])
-  // Kaynağı bulunamayan programın süresi ve ödeme biçimi bilinmiyor kalır.
-  for (const id of ['eximbank', 'meslekOrgutleri']) expect(PROGRAMLAR.find((p) => p.id === id)!.odemeBicimi.state).toBe('bilinmiyor')
+  // Eski 7 kayıt ve araştırmanın 3 kaydı değerlendirme süresini kaynağından bilir.
+  expect(PROGRAMLAR.filter((p) => p.sure.degerlendirme.state === 'kaynakli').map((p) => p.id).sort()).toEqual(['bigg1812', 'dikaFizibilite2026', 'eic', 'eureka1709', 'hit30', 'istka', 'izkaYesilDonusumTD', 'kosgebGirisimciA', 'tbIgeKefalet', 'turcorn'])
+  // 21 Kasım 2026 araştırması Eximbank ve meslek örgütleri kayıtlarının ödeme biçimini kaynağından buldu.
+  for (const id of ['eximbank', 'meslekOrgutleri']) expect(PROGRAMLAR.find((p) => p.id === id)!.odemeBicimi.asOf).toBe('2026-11-21')
 })
 
 it('katalog kaynaksız süreyi reddeder', () => {

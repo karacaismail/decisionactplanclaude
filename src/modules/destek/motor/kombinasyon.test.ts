@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { katalogHatalari } from '../data/denetim'
 import { PROGRAMLAR } from '../data/programlar'
 import { KOMBINASYONLAR, type KombinasyonKurali } from '../data/tipler'
-import { KOMBINASYON_METNI } from '../metinler'
+import { AYNI_PROJE_METNI, KOMBINASYON_METNI, kombinasyonMetni } from '../metinler'
 import { basvuruCiftleri, iliskiBul } from './kombinasyon'
 
 const bul = (id: string) => PROGRAMLAR.find((p) => p.id === id)!
@@ -15,11 +15,15 @@ const kural: KombinasyonKurali = {
   yonlu: false,
 }
 
-/** 20 Kasım 2026 doğrulamasında resmî alıntısı olan çiftler. Sıra önemsizdir. */
+/**
+ * 20 Kasım 2026 doğrulamasında resmî alıntısı olan 11 çift ve tarım, turizm araştırmasının 3 çifti. Sıra önemsizdir.
+ * Turizm araştırmasının dördüncü çiftinde ilişki bilinmiyor. Bu çift katalogda kural olmaz.
+ */
 const KAYNAKLI_CIFTLER = [
   'kanun4691|kanun5746', 'argeMerkezi|kanun4691', 'tubitak1501|tubitak1507', 'kosgebGirisimciA|kosgebIsKurma', 'kosgebGirisimciB|kosgebIsKurma',
   'kosgebGirisimciA|kosgebGirisimciB', 'kgf|kosgebGirisimciA', 'kgf|kosgebKapasite', 'kgf|kosgebKuresel',
   'tb10962Atilim|tb10962Marka', 'tb10962Atilim|tb10962Surdurulebilirlik',
+  'turizmKamuTasinmaziTahsisi|yatirimTesvik', 'turizmBelgesiTesvikleri|yesilYildizElektrikDestegi', 'sinemaYabanciFilmDestegi|sinemaYapimDestekleri',
 ].map((c) => c.split('|').sort().join('|')).sort()
 
 describe('birlikte kullanma', () => {
@@ -28,6 +32,23 @@ describe('birlikte kullanma', () => {
       expect(KOMBINASYON_METNI[t].baslik.length).toBeGreaterThan(0)
       expect(KOMBINASYON_METNI[t].aciklama).toMatch(/\.$/)
     }
+  })
+
+  it('5746 ve 4691 çifti kesin yasağı yalnız aynı proje için gösterir', () => {
+    const kural = iliskiBul(bul('kanun5746'), bul('kanun4691'))!
+    expect(kural.iliski.state).toBe('kaynakli')
+    const metin = kombinasyonMetni(kural.iliski.state === 'kaynakli' ? kural.iliski.value : 'uyumlu', kural.kapsam)
+    expect(metin).toBe(AYNI_PROJE_METNI)
+    expect(metin.baslik).toBe('Aynı proje için birlikte kullanılamaz')
+    expect(metin.aciklama).toMatch(/^Aynı proje için bu iki teşviki birlikte kullanamazsınız\./)
+    expect(metin.aciklama).toMatch(/Gelir İdaresinden yazılı görüş isteyin\. Mali müşavirinize de danışın\.$/)
+    // Genel "birlikte kullanılamaz" metni bütün şirket için yasak der. Bu çift bu metni almaz.
+    expect(metin.aciklama).not.toMatch(/Birini seçmeniz gerekir/)
+    expect(kombinasyonMetni('dislayici')).toBe(KOMBINASYON_METNI.dislayici)
+    // Kapsam yalnız "birlikte kullanılamaz" kuralında anlam taşır.
+    expect(kombinasyonMetni('uyumlu', 'ayni_proje')).toBe(KOMBINASYON_METNI.uyumlu)
+    // Her cümle kısa kalır. Okur metni telefonda okur.
+    for (const c of metin.aciklama.split(/(?<=\.)\s+/)) expect(c.split(/\s+/).length, c).toBeLessThanOrEqual(15)
   })
 
   it('katalogda yalnız resmî alıntısı olan çiftler bilinir, öteki çiftler bilinmiyor', () => {

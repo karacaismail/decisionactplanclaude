@@ -24,6 +24,11 @@
 
 .dt-programlar .dt-programlar-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
 
+/* Liste sonundaki sayı ve "Daha fazla program gösterin" düğmesi. Düğme dar ekranda tam satır olur. */
+.dt-programlar .dt-programlar-devam { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); justify-items: start; min-inline-size: 0; }
+
+.dt-programlar .dt-programlar-devam p { margin: 0; font-size: var(--font-body); color: var(--color-text-secondary); }
+
 @media (min-width: 720px) {
   .dt-programlar .dt-programlar-alanlar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dt-programlar .dt-programlar-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }

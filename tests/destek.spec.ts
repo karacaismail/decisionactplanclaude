@@ -5,14 +5,19 @@ import { activate, openDemo, ready } from './uyarlanir/audit'
 
 /*
  * Destek ve teşvik modülü. Bugün 20 Kasım 2026 Cuma günü olarak sabitlenir.
- * 44 program bu gün resmî kaynaklardan yeniden doğrulandı. İki programın kaynağı bulunamadı.
- * Bu iki programın son kontrolü 12 Ağustos 2026 Çarşamba günüdür. Bu yüzden bilgileri eskidir.
- * Koşul, gider ve belge metinleri alan alan doğrulanmadı. Bu metinler de 12 Ağustos 2026 gününe göre eskir.
+ * Katalogda 157 program var. 117 programın son kontrolü 20 Kasım 2026 Cuma günüdür.
+ * 39 programın son kontrolü 21 Kasım 2026 Cumartesi günüdür. Bu programlar araştırmadan geldi.
+ * Yalnız meslek örgütleri kaydının kaynağı bulunamadı. Son kontrolü 12 Ağustos 2026 Çarşamba günüdür. Bu yüzden bilgisi eskidir.
+ * Eski kayıtların koşul, gider ve belge metinleri alan alan doğrulanmadı. Bu metinler 12 Ağustos 2026 gününe göre eskir.
  */
 
 const BUGUN = new Date('2026-11-20T10:00:00')
 const SON_KONTROL = 'Son kontrol: 20 Kasım 2026 Cuma'
+const ARASTIRMA_KONTROL = 'Son kontrol: 21 Kasım 2026 Cumartesi'
 const ESKI_KONTROL = 'Son kontrol: 12 Ağustos 2026 Çarşamba'
+/** Katalogdaki program sayısı ve listenin ilk açılışta gösterdiği kart sayısı. */
+const PROGRAM_SAYISI = 157
+const SAYFA_BOYU = 24
 /** Katalog JSON dosyasını indiren istek. Geliştirme sunucusundaki "?url" modülü bu istek değildir. */
 const katalogIstegi = (r: { url: () => string; resourceType: () => string }) => r.resourceType() === 'fetch' && /\/katalog[^/]*\.json(?:$|\?)/.test(r.url())
 const UYARI = 'Bu bilgi resmî kaynak değildir. Tutar ve tarih değişebilir. Başvurmadan önce kurumun sayfasını okuyun. Bu uygulama destek vermez ve söz vermez.'
@@ -97,13 +102,24 @@ test('program listesi plan olmadan açılır, katalog JSON dosyası yalnız dest
   const main = page.getByRole('main')
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Destek ve teşvik programları')
   await expect(main.getByText(UYARI)).toBeVisible()
-  await expect(main.getByRole('status')).toHaveText('46 programdan 46 tanesi görünüyor.')
-  await expect(main.locator('.dt-program-karti')).toHaveCount(46)
-  await expect(main.locator('.dt-program-karti').first()).toContainText('Üst sınır: 20.000.000 TL')
-  await expect(main.getByText(SON_KONTROL)).toHaveCount(44)
-  await expect(main.getByText(ESKI_KONTROL)).toHaveCount(2)
-  await expect(main.locator('.dt-program-karti', { hasText: ESKI_KONTROL }).filter({ hasText: 'Eski bilgi' })).toHaveCount(2)
+  await expect(main.getByRole('status')).toHaveText(`${PROGRAM_SAYISI} programdan ${PROGRAM_SAYISI} tanesi süzmeye uyuyor.`)
+  // Katalog büyüdü. Liste ilk açılışta 24 kart gösterir. Böylece 320 piksel ekranda sayfa akıcı kalır.
+  await expect(main.locator('.dt-program-karti')).toHaveCount(SAYFA_BOYU)
+  await expect(main.getByText(`Listede ${SAYFA_BOYU} program var. ${PROGRAM_SAYISI - SAYFA_BOYU} program daha var.`)).toBeVisible()
+  await expect(main.locator('.dt-program-karti').first()).toContainText('Üst sınır: ₺20.000.000 (Türk lirası)')
   await expect(main.getByRole('heading', { name: 'Eski bilgi' })).toBeVisible()
+  // Düğme 24 kart daha ekler. Odak ilk yeni kartın bağlantısına geçer.
+  const dahaFazla = main.getByRole('button', { name: 'Daha fazla program gösterin' })
+  await dahaFazla.click()
+  await expect(main.locator('.dt-program-karti')).toHaveCount(2 * SAYFA_BOYU)
+  await expect(main.locator('.dt-programlar-liste > li').nth(SAYFA_BOYU).locator('a[href]').first()).toBeFocused()
+  while (await dahaFazla.count()) await dahaFazla.click()
+  await expect(main.locator('.dt-program-karti')).toHaveCount(PROGRAM_SAYISI)
+  await expect(main.getByText(`Listede ${PROGRAM_SAYISI} program var.`, { exact: true })).toBeVisible()
+  await expect(main.getByText(SON_KONTROL)).toHaveCount(117)
+  await expect(main.getByText(ARASTIRMA_KONTROL)).toHaveCount(39)
+  await expect(main.getByText(ESKI_KONTROL)).toHaveCount(1)
+  await expect(main.locator('.dt-program-karti', { hasText: ESKI_KONTROL }).filter({ hasText: 'Eski bilgi' })).toHaveCount(1)
   // Katalog JavaScript parçası değildir. Aynı kökenden tek bir JSON isteğiyle iner.
   expect(katalog).toBe(1)
   expect(istekler.some((u) => u.includes('modules/destek/data/programlar'))).toBe(false)
@@ -124,14 +140,17 @@ test('arama ve süzme çalışır, seçim kutusu markalı bileşendir', async ({
   const main = page.getByRole('main')
   await expect(main.locator('select')).toHaveCount(0)
   await main.getByLabel('Programlarda arayın').fill('kosgeb')
-  await expect(main.getByRole('status')).toHaveText('46 programdan 9 tanesi görünüyor.')
+  // KOSGEB adı 10 programda geçer. TEKMER kaydı iki programa bölündüğü için sayı 9 değil 10 olur.
+  await expect(main.getByRole('status')).toHaveText(`${PROGRAM_SAYISI} programdan 10 tanesi süzmeye uyuyor.`)
+  await expect(main.getByRole('button', { name: 'Daha fazla program gösterin' })).toHaveCount(0)
   await main.getByLabel('Programlarda arayın').fill('')
   await main.locator('.dt-programlar-filtre .ant-select').filter({ has: page.locator('#dt-durum') }).click()
   await page.locator('.ant-select-dropdown:visible').getByText('Kapandı', { exact: true }).click()
   await expect(main.locator('.dt-program-karti', { hasText: '1501 Sanayi Ar-Ge Destek Programı' })).toBeVisible()
   await expect(main.locator('.dt-program-karti', { hasText: 'Kredi Garanti Fonu kefaleti' })).toHaveCount(0)
   await main.getByRole('button', { name: 'Süzmeyi temizleyin' }).click()
-  await expect(main.getByRole('status')).toHaveText('46 programdan 46 tanesi görünüyor.')
+  await expect(main.getByRole('status')).toHaveText(`${PROGRAM_SAYISI} programdan ${PROGRAM_SAYISI} tanesi süzmeye uyuyor.`)
+  await expect(main.locator('.dt-program-karti')).toHaveCount(SAYFA_BOYU)
 })
 
 test('program kartı numaralı bölümleri ve doğrulanan değerleri kaynağıyla gösterir, eski metin yerine bilgi verir', async ({ page }, info) => {
@@ -145,7 +164,7 @@ test('program kartı numaralı bölümleri ve doğrulanan değerleri kaynağıyl
   await expect(main.locator('.dt-program-kontrol')).toHaveText(SON_KONTROL)
   const tutar = main.locator('section', { has: page.getByRole('heading', { name: '3. Ne kadar?' }) })
   await expect(tutar.getByText('Proje başına TÜBİTAK katkısı en çok 20.000.000 TL olur.', { exact: true })).toBeVisible()
-  await expect(tutar.getByText('Hibe üst sınırı: 20.000.000 TL')).toBeVisible()
+  await expect(tutar.getByText('Hibe üst sınırı: ₺20.000.000 (Türk lirası)')).toBeVisible()
   await expect(tutar.getByText(/^Oran: İlk 5 projede oran %75 olur\./)).toBeVisible()
   const tutarKaynagi = tutar.getByRole('link', { name: /^Tutar bilgisinin kaynağını açın/ })
   await expect(tutarKaynagi).toHaveAttribute('href', /^https:\/\/tubitak\.gov\.tr\/sites\/default\/files\/2026-07\/1501_/)
@@ -170,6 +189,26 @@ test('program kartı numaralı bölümleri ve doğrulanan değerleri kaynağıyl
   await kanit(page, info, 'program-karti')
 })
 
+test('EIC ve Eurostars tutarı avro olarak görünür, uygulama liraya çevirmez', async ({ page }, info) => {
+  // Ürün kararı 3: para birimi ISO 4217 koduyla durur. Ekran tutarı tr-TR biçimiyle ve para biriminin adıyla yazar.
+  const main = page.getByRole('main')
+  for (const [id, satir] of [['eic', 'Hibe üst sınırı: €2.499.999 (avro)'], ['eureka1709', 'Proje bütçesinin üst sınırı: €600.000 (avro)']] as const) {
+    await page.goto(`/#/destek/${id}`)
+    await ready(page)
+    const tutar = main.locator('section', { has: page.getByRole('heading', { name: '3. Ne kadar?' }) })
+    await expect(tutar.getByText(satir, { exact: true })).toBeVisible()
+    await expect(tutar.getByText('Bu programın tutarları avro (EUR) olarak yazılır. Uygulama tutarı Türk lirasına çevirmez.')).toBeVisible()
+    await expect(tutar).not.toContainText('₺')
+    await expect(tutar).not.toContainText('Türk lirası)')
+    await denetle(page, `/destek/${id}`)
+  }
+  await kanit(page, info, 'para-birimi')
+  // Bölge programı "Yalnız belli il veya bölge" etiketini taşır.
+  await page.goto('/#/destek/ckaTd2026')
+  await ready(page)
+  await expect(main.getByText('Yalnız belli il veya bölge: Adana, Mersin')).toBeVisible()
+})
+
 test('sihirbazda hep Bilmiyorum diyen kişi Uygun sonucu almaz', async ({ page }, info) => {
   await page.goto('/#/destek/eslesme')
   await ready(page)
@@ -185,13 +224,13 @@ test('sihirbazda hep Bilmiyorum diyen kişi Uygun sonucu almaz', async ({ page }
     await main.getByRole('button', { name: 'Bilmiyorum', exact: true }).click()
   }
   await expect(main.getByRole('heading', { level: 2, name: 'Uygun (0)' })).toBeVisible()
-  // Kaldırılan program bilgiden bağımsız olarak "Uygun değil" olur. Öteki programlar "Belki" olur.
-  await expect(main.getByRole('heading', { level: 2, name: 'Belki (45)' })).toBeVisible()
-  await expect(main.getByRole('heading', { level: 2, name: 'Uygun değil (1)' })).toBeVisible()
+  // Kaldırılan üç program bilgiden bağımsız olarak "Uygun değil" olur. Öteki 154 program "Belki" olur.
+  await expect(main.getByRole('heading', { level: 2, name: 'Belki (154)' })).toBeVisible()
+  await expect(main.getByRole('heading', { level: 2, name: 'Uygun değil (3)' })).toBeVisible()
   await expect(main.locator('section.dt-sonuc-uygun-degil li', { hasText: 'KOSGEB İşletme Geliştirme Destek Programı' })).toContainText('Bu program kaldırıldı. Yeni başvuru alınmaz.')
   // Son cevaptan sonra odak sonuç başlığına geçer. Durum satırı sayıları söyler.
   await expect(main.getByRole('heading', { level: 2, name: 'Sonuçlar' })).toBeFocused()
-  await expect(main.getByRole('status')).toHaveText('Uygun: 0. Belki: 45. Uygun değil: 1.')
+  await expect(main.getByRole('status')).toHaveText('Uygun: 0. Belki: 154. Uygun değil: 3.')
   // İş kolu seçilmedi. Bu yüzden "işe özel program yok" notu görünmez.
   await expect(main.getByText('Katalogda işinize özel program yok.', { exact: false })).toHaveCount(0)
   await denetle(page, 'sonuç')
@@ -477,13 +516,18 @@ test('program kartı yalnız resmî alıntısı olan çifti gösterir, öteki ç
   const main = page.getByRole('main')
   const bolum = main.locator('section', { has: page.getByRole('heading', { name: '7. Bu programla birlikte kullanma' }) })
   await bolum.locator('summary').click()
-  await expect(bolum.locator('li')).toHaveCount(45)
-  await expect(bolum.getByText('Bilinmiyor. Kuruma sorun.', { exact: true })).toHaveCount(44)
+  // Program kendini listelemez. Öteki 156 programdan yalnız 4691 çiftinin kaynaklı kuralı var.
+  await expect(bolum.locator('li')).toHaveCount(PROGRAM_SAYISI - 1)
+  await expect(bolum.getByText('Bilinmiyor. Kuruma sorun.', { exact: true })).toHaveCount(PROGRAM_SAYISI - 2)
   await expect(bolum.getByRole('link', { name: 'Bireysel Katılım Sermayesi', exact: true })).toBeVisible()
-  // 5746 sayılı Kanunun 3. maddesi 4691 sayılı Kanunun geçici 2. maddesiyle birlikte kullanmayı yasaklar.
+  // 5746 sayılı Kanunun 4. maddesinin 5. fıkrası 4691 sayılı Kanunun geçici 2. maddesiyle birlikte kullanmayı sınırlar.
+  // Ürün kararı 5: kesin yasak yalnız aynı proje içindir. Farklı projeler için kişi Gelir İdaresine ve mali müşavirine danışır.
   const cift = bolum.locator('li', { has: page.getByRole('link', { name: /4691/ }) })
-  await expect(cift).toContainText('Kaynağa göre bu programlar birlikte kullanılamaz. Birini seçmeniz gerekir.')
-  await expect(cift.getByRole('link', { name: 'İlişkinin kaynağını açın' })).toHaveAttribute('href', 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5746.pdf')
+  await expect(cift).toContainText('Aynı proje için bu iki teşviki birlikte kullanamazsınız.')
+  await expect(cift).toContainText('Farklı projeler için Gelir İdaresinden yazılı görüş isteyin. Mali müşavirinize de danışın.')
+  await expect(cift).toContainText('Dayanak: 5746 sayılı Kanunun 4. maddesinin 5. fıkrası.')
+  await expect(cift).not.toContainText('Birini seçmeniz gerekir.')
+  await expect(cift.getByRole('link', { name: 'İlişkinin kaynağını açın' })).toHaveAttribute('href', 'https://gib.gov.tr/mevzuat/kanun/485/madde/9874')
   await denetle(page, 'birlikte kullanma')
   await kanit(page, info, 'program-birlikte')
 })
@@ -505,22 +549,36 @@ test('kapanan, kaldırılan ve doğrulanmayan program ekranda açıkça görün�
   await expect(main.locator('.dt-program-etiketler')).toContainText('Kapandı')
   await expect(main.getByText('Çağrının kapandığı gün: 2 Ekim 2026 Cuma')).toBeVisible()
 
-  // Eximbank kaydının kaynağı bulunamadı. Kart eski kalır ve eski tutarı göstermez.
-  await page.goto('/#/destek/eximbank')
+  // Meslek örgütleri kaydının kaynağı bulunamadı. Kart eski kalır ve eski tutar metnini göstermez.
+  await page.goto('/#/destek/meslekOrgutleri')
   await ready(page)
   await expect(main.getByText(ESKI_KONTROL)).toBeVisible()
   await expect(main.getByRole('heading', { name: 'Eski bilgi' })).toBeVisible()
   await expect(main.locator('section', { has: page.getByRole('heading', { name: '3. Ne kadar?' }) })).toContainText('Bilinmiyor. Bilgi eski.')
 
+  // Eximbank kaydı 21 Kasım 2026 araştırmasında doğru adını ve kaynağını buldu. Kimlik aynı kaldı.
+  await page.goto('/#/destek/eximbank')
+  await ready(page)
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Türk Eximbank Reeskont Kredisi')
+  await expect(main.locator('.dt-program-kontrol')).toHaveText(ARASTIRMA_KONTROL)
+  await expect(main.getByRole('heading', { name: 'Eski bilgi' })).toHaveCount(0)
+
+  // Araştırma kapanan çağrıyı "kapali" yazar. Son günü geçen çağrı "Kapandı" görünür.
+  await page.goto('/#/destek/tkdkIpardM1')
+  await ready(page)
+  await expect(main.locator('.dt-program-etiketler')).toContainText('Kapandı')
+
   // Liste "Kaldırıldı" süzgeciyle yalnız kaldırılan programı gösterir.
   await page.goto('/#/destek')
   await ready(page)
   await secenekSec(page, main.locator('.dt-programlar-filtre .ant-select').filter({ has: page.locator('#dt-durum') }), 'Kaldırıldı')
-  await expect(main.locator('.dt-program-karti')).toHaveCount(1)
-  await expect(main.locator('.dt-program-karti')).toContainText('KOSGEB İşletme Geliştirme Destek Programı')
-  // TEKMER programının yerine Teknoloji Merkezi Destek Programı geldi.
+  // Kaldırılan üç program var. Biri KOSGEB kaydıdır. İkisi 5973 sayılı Kararın maddeleridir.
+  await expect(main.locator('.dt-program-karti')).toHaveCount(3)
+  await expect(main.locator('.dt-program-karti').first()).toContainText('KOSGEB İşletme Geliştirme Destek Programı')
+  // TEKMER kaydı ikiye bölündü. Teknoloji Merkezi ve SEGEM programları ayrı kartta görünür.
   await main.getByRole('button', { name: 'Süzmeyi temizleyin' }).click()
-  await expect(main.locator('.dt-program-karti', { hasText: 'KOSGEB Teknoloji Merkezi Destek Programı' })).toHaveCount(1)
+  await expect(main.getByRole('link', { name: 'Teknoloji Merkezi Destek Programı', exact: true })).toHaveCount(1)
+  await expect(main.getByRole('link', { name: 'Sektörel Gelişim Merkezi (SEGEM) Destek Programı', exact: true })).toHaveCount(1)
 })
 
 test('doğrulanmış kaynak adı ve aynı adlı son günler doğru görünür', async ({ page }) => {
@@ -547,15 +605,17 @@ test('fayda süzgeci ve karttaki sözlük tanımı dokunma ve klavyeyle çalış
   await ready(page)
   const main = page.getByRole('main')
   await secenekSec(page, main.locator('.ant-select').filter({ has: page.locator('#dt-fayda') }), 'Kefalet')
-  await expect(main.locator('.dt-program-karti')).toHaveCount(1)
-  const terim = main.locator('.dt-program-karti summary')
+  // Kefalet veren üç program var: KGF, Prefinansman Sistemi ve İGE kefaleti.
+  await expect(main.locator('.dt-program-karti')).toHaveCount(3)
+  const kart = main.locator('.dt-program-karti', { hasText: 'Kredi Garanti Fonu kefaleti' })
+  const terim = kart.locator('summary')
   if (hasTouch) await terim.tap()
   else {
     await terim.focus()
     await page.keyboard.press('Enter')
   }
-  const tanim = await main.locator('.dt-fayda-terim p').innerText()
-  await expect(main.locator('.dt-fayda-terim').getByText(tanim, { exact: true })).toBeVisible()
+  const tanim = await kart.locator('.dt-fayda-terim p').innerText()
+  await expect(kart.locator('.dt-fayda-terim').getByText(tanim, { exact: true })).toBeVisible()
   await page.goto('/#/destek/sozluk')
   await ready(page)
   await expect(main.locator('dd').filter({ hasText: tanim })).toBeVisible()

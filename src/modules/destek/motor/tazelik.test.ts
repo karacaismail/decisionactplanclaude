@@ -13,11 +13,15 @@ describe('bilginin eskimesi', () => {
 
   it('20 Kasım 2026 günü doğrulanan kart güncel, doğrulanmayan kart ve serbest metin eskidir', () => {
     for (const p of PROGRAMLAR) {
-      const dogrulandi = !['eximbank', 'meslekOrgutleri'].includes(p.id)
+      // Yalnız meslek örgütleri kaydının kaynağı bulunamadı. Eximbank kaydı 21 Kasım 2026 günü kaynağını buldu.
+      const dogrulandi = p.id !== 'meslekOrgutleri'
       expect(tazelik(p.kaynak.asOf, '2026-11-20').eski, p.id).toBe(!dogrulandi)
-      expect(tazelik(p.metinKontrol, '2026-11-20').eski, p.id).toBe(true)
+      // Eski 44 kaydın serbest metni 12 Ağustos 2026 gününe göre eskir. Yeni ve yeniden yazılan kayıtların metni günceldir.
+      const eskiMetin = p.metinKontrol === '2026-08-12'
+      expect(tazelik(p.metinKontrol, '2026-11-20').eski, p.id).toBe(eskiMetin)
       expect(tazelik(p.metinKontrol, '2026-09-01').eski, p.id).toBe(false)
     }
+    expect(PROGRAMLAR.filter((p) => p.metinKontrol === '2026-08-12')).toHaveLength(44)
   })
 
   it('tarihi gün adıyla yazar', () => {
@@ -54,6 +58,15 @@ describe('program durumu', () => {
   it('tarihi olmayan program kaynaktaki durumu korur', () => {
     expect(gecerliDurum(program('kosgebGirisimciB'), '2026-11-20')).toBe('cagri_bekleniyor')
     expect(gecerliDurum({ durum: 'kapali', tarihler: [] }, '2026-11-20')).toBe('kapali')
+  })
+
+  it('son günü geçen kapalı çağrı "Kapandı" olur', () => {
+    // Ürün kararı 7: araştırma kapanan çağrıyı "kapali" yazar. Son gün geçtiyse ekran "Kapandı" der.
+    expect(gecerliDurum(program('tkdkIpardM1'), '2026-11-21')).toBe('kapandi')
+    expect(gecerliDurum(program('tbKoopDes2026'), '2026-11-21')).toBe('kapandi')
+    // Son günü bilinmeyen ya da gelmeyen kapalı program kaynaktaki gibi "Kapalı" kalır.
+    expect(gecerliDurum(program('tkdkIpardM1'), '2026-09-07')).toBe('kapali')
+    for (const p of PROGRAMLAR.filter((x) => x.durum === 'kapali')) expect(gecerliDurum(p, '2026-11-21'), p.id).toBe('kapandi')
   })
 
   it('kaldırılan program tarihten bağımsız olarak kaldırılmış kalır', () => {

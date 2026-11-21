@@ -444,7 +444,7 @@ Resmî kaynak süreyi yazıyorsa katalog süreyi kaydeder. Süre kaydı sürenin
 
 Katalog yalnız resmî alıntısı olan çifti kural yapar. On bir çiftin resmî alıntısı vardır. Öteki çiftlerde "Bilinmiyor. Kuruma sorun." yazar.
 
-5746 sayılı Kanun ile 4691 sayılı Kanun geçici 2. madde "Birlikte kullanılamaz" olur. Dayanak 5746 sayılı Kanunun 3. maddesinin 5. fıkrasıdır. Kanun bu yasağın yalnız aynı iş için mi geçerli olduğunu söylemiyor. Bu soruyu kuruma sorun.
+5746 sayılı Kanun ile 4691 sayılı Kanun geçici 2. madde için ayrı bir kural vardır. Dayanak 5746 sayılı Kanunun 4. maddesinin 5. fıkrasıdır. Ayrıntı aşağıdaki "Araştırma sonuçlarının kataloğa işlenmesi" bölümündedir.
 
 Katalog alıntısız kuralı denetimde reddeder.
 
@@ -482,3 +482,105 @@ Programın bütün faydaları istenmeyen türdeyse program tercihe uymaz. Örne�
 5. 5746 ile 4691 yasağının kapsamına karar verin. Yasak yalnız aynı iş için mi geçerli, kanun bunu söylemiyor.
 6. Programlara ortak belge kimliği bağlanmadı. Bu bağı kurmaya karar verin.
 
+Bu kararların sonucu aşağıdaki bölümdedir. Ürün sahibi kararları 20 Kasım 2026 Cuma günü verdi.
+
+## Araştırma sonuçlarının kataloğa işlenmesi
+
+Araştırma sonuçları 21 Kasım 2026 Cumartesi günü kataloğa işlendi. Araştırma dosyaları `docs/moduller/arastirma` klasöründedir.
+
+### Katalog sayısı
+
+Katalogda artık 157 program var. Sayılar şöyledir:
+
+- 46 program önceki katalogdan gelir.
+- 2 program eski kayıtların bölünmesinden gelir.
+- 35 program Ticaret Bakanlığı araştırmasından gelir.
+- 74 program tarım, turizm ve il araştırmasından gelir.
+
+Katalog dosyası yalnız katalog kaydının alanlarını taşır. Araştırmaya özgü ek alanlar kataloğa girmedi.
+
+### Para birimi
+
+Ürün kararı 3 uygulandı.
+
+Tutarın para birimi `paraBirimi` alanında durur. Alan ISO 4217 kodunu taşır. Kodlar TRY, EUR ve USD'dir. Eski `tavanTL` alanının adı `tavan` oldu. Tavanın değeri `paraBirimi` birimindedir.
+
+Ekran tutarı kendi para biriminde yazar. Örneğin EIC hibe üst sınırı "€2.499.999 (avro)" olarak görünür. Para biriminin adı simgenin yanında durur. Tutar Türk lirası değilse ekran bunu ayrı bir cümleyle söyler.
+
+Uygulama bir para birimini öbürüne çevirmez. Farklı para birimindeki iki tavan karşılaştırılmaz. Bilinmeyen tavan da karşılaştırılmaz.
+
+Katalog denetimi şu durumlarda hata verir:
+
+1. Kaynaklı bir tutarın para birimi yoksa hata verir.
+2. Para birimi ISO 4217 kodu değilse hata verir. Örneğin "TL" kabul edilmez.
+3. Alıntı başka bir para birimini anıyorsa hata verir.
+
+Tavan türlerine "Proje bütçesinin üst sınırı" eklendi. Bu sınır hibe tavanı değildir. Hibe, bütçenin destek oranı kadardır. Uygulama hibeyi hesaplamaz.
+
+### Eksik veriler
+
+Araştırma kaynağını bulduğu alanları kataloğa işledi. Örneğin dört TÜBİTAK programının proje bütçesi sınırı eklendi. Kaynağı bulunamayan alanlar "Bilinmiyor" kaldı.
+
+### Eximbank
+
+Ürün kararı 2 uygulandı.
+
+- `eximbank` kaydının adı "Türk Eximbank Reeskont Kredisi" oldu. Kimlik aynı kaldı. Böylece eski başvurular kaybolmaz.
+- "Kısa Vadeli Alacak Sigortası" ayrı kayıt oldu. Bu ürün ihracatçının yurt dışı alacağını sigortalar.
+- Ürün dizinindeki öteki 12 ürünün yalnız adı ve adresi kaynaklıdır. Bu ürünler kayıt olmadı.
+
+### TEKMER
+
+Ürün kararı 4 uygulandı. `kosgebTekmer` kaydı ikiye bölündü.
+
+1. Teknoloji Merkezi Destek Programı `kosgebTekmer` kimliğini korur.
+2. Sektörel Gelişim Merkezi (SEGEM) Destek Programı `kosgebSegem` kimliğini alır.
+
+İki kaydın adı, kapsamı, başvuranı ve üst sınırı KOSGEB sayfasından gelir. İki kayıt da işletmenin doğrudan başvuramadığını yazar. Başvuruyu merkezi işleten kuruluş yapar.
+
+### 5746 ve 4691
+
+Ürün kararı 5 uygulandı.
+
+Kuralın dayanağı 5746 sayılı Kanunun 4. maddesinin 5. fıkrasıdır. Eski atıf 3. maddeyi gösteriyordu. Atıf düzeltildi. Kaynak bağlantısı Gelir İdaresinin madde sayfasıdır.
+
+Kesin yasak yalnız aynı proje için gösterilir. Ekran şu metni yazar:
+
+> Aynı proje için bu iki teşviki birlikte kullanamazsınız. Aynı gideri iki teşvike birden yazmayın. Aynı çalışanın aynı süreye ait ücretini de iki teşvike yazmayın. Farklı projelerin işyerini, giderini ve çalışma süresini ayrı gösterin. Farklı projeler için Gelir İdaresinden yazılı görüş isteyin. Mali müşavirinize de danışın.
+
+Bu metin yalnız bu çifte çıkar. Öteki "Birlikte kullanılamaz" çiftleri eski metni korur.
+
+### Ticaret Bakanlığı
+
+Ürün kararı 8 uygulandı.
+
+- 35 kayıt eklendi. Kayıtların çoğu 5973 sayılı Kararın destekleridir.
+- `tbEIhracat` kaydının adı "E-ihracat destekleri (5986 sayılı Karar)" oldu.
+- 2018/12 ihracat iadesi kaydının durumu bilinmiyor. Bu kayıt eklenmedi.
+- Destek Yönetim Sistemi formları belge listesine başka bir görevde eklenecek.
+
+### Tarım, turizm ve iller
+
+Ürün kararı 7 uygulandı.
+
+- 74 kayıt eklendi. Kayıtlar TKDK, Tarım ve Orman Bakanlığı, Kültür ve Turizm Bakanlığı ve kalkınma ajanslarından gelir.
+- İl ya da bölge programı "Yalnız belli il veya bölge" etiketini alır. Etiket ilin adını yazar. Örneğin "Yalnız belli il veya bölge: Adana, Mersin".
+- Son günü geçen kapalı çağrı "Kapandı" görünür.
+
+### Fayda türleri
+
+Her yeni kayıt en az bir fayda türü taşır. Fayda türü araştırmanın önerisinden gelir.
+
+Alacak sigortası "Hizmet ya da ayni destek" türünü aldı. Sigorta kasaya para getirmez.
+
+### Program listesi
+
+Program listesi ilk açılışta 24 kart gösterir. Liste sonunda "Daha fazla program gösterin" düğmesi vardır. Düğme her basışta 24 kart daha ekler. Odak ilk yeni kartın bağlantısına geçer. Kişi süzmeyi değiştirince liste ilk 24 karta döner.
+
+Durum satırı süzmeye uyan program sayısını yazar. Örneğin "157 programdan 10 tanesi süzmeye uyuyor."
+
+### Açık sorular
+
+1. Alacak sigortası için katalogda uygun bir kategori yok. Kayıt şimdilik "Hizmet desteği" kategorisindedir. Yeni kategori gerekip gerekmediğine karar verin.
+2. "İşyeri kirası" gideri yurt dışı birim kirasına bağlanmadı. Bu bağın kurulup kurulmayacağına karar verin.
+3. 2018/12 ihracat iadesinin 2026 durumu bilinmiyor. Durum öğrenilince kayıt eklenebilir.

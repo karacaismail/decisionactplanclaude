@@ -134,7 +134,8 @@ describe('bilinmeyen cevap kuralı', () => {
       const g = eslestirHepsi(PROGRAMLAR, profil, BUGUN)
       expect(g.uygun).toEqual([])
       // Kaldırılan program bilgiden bağımsız olarak "Uygun değil" olur.
-      expect(g.uygunDegil.map((e) => e.programId)).toEqual(['kosgebIsletmeGelistirme'])
+      // Katalogda kaldırılan üç program var. Kosgeb kaydı ve 5973 sayılı Kararın iki maddesi böyledir.
+      expect(g.uygunDegil.map((e) => e.programId)).toEqual(['kosgebIsletmeGelistirme', 'tb5973SanalFuarKatilim', 'tb5973TasarimUrunGecis'])
     }
   })
 

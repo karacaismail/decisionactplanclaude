@@ -2,7 +2,7 @@
  * Destek ekranlarının ortak metinleri. Metinler okurken desteğe ihtiyaç duyan kişinin anlayacağı kadar yalındır.
  * Saf TypeScript kodudur.
  */
-import type { Kategori, Kombinasyon, TavanTuru, Terim } from './data/tipler'
+import type { Kategori, Kombinasyon, KombinasyonKapsami, TavanTuru, Terim } from './data/tipler'
 import type { BasvuruDurumu, DesteksizCevap } from './motor/basvuru'
 import type { EslesmeSonucu } from './motor/eslestir'
 import type { Alan, IhracatDurumu, IsletmeTuru, KurucuDurumu, KurulusDurumu, Olcek } from './motor/profil'
@@ -38,6 +38,7 @@ export const TAVAN_TURU_ADI: Record<TavanTuru, string> = {
   yok: 'Sabit tutar yok',
   kredi_anaparasi: 'Kredi üst sınırı',
   program_butcesi: 'Programın toplam bütçesi',
+  proje_butcesi: 'Proje bütçesinin üst sınırı',
 }
 
 export const BASVURU_DURUM_ADI: Record<BasvuruDurumu, string> = {
@@ -116,6 +117,22 @@ export const KOMBINASYON_METNI: Record<Kombinasyon, { baslik: string; kisa: stri
   onkosul: { baslik: 'Biri ötekine bağlı', kisa: 'Programlardan biri ötekine bağlı.', aciklama: 'Bu programlardan birine girmek için ötekinden bir adım gerekebilir. Sırayı kurumun sayfasında okuyun.' },
   red_alternatifi: { baslik: 'Ret alırsanız seçenek', kisa: 'Biri ret alırsa öteki seçenek olabilir.', aciklama: 'Bir programdan ret alırsanız öteki program seçenek olabilir.' },
   uyumlu: { baslik: 'Birlikte kullanılabilir', kisa: 'Bu iki program birlikte kullanılabilir.', aciklama: 'Kaynağa göre bu programlar birlikte kullanılabilir. Yine de aynı faturayı iki programa yazmayın.' },
+}
+
+/**
+ * Ürün kararı 5: yasak yalnız aynı proje için kesindir. Metin 5746 ve 4691 araştırmasının önerisidir.
+ * Kaynak: docs/moduller/arastirma/5746-4691.md. Farklı projeler için kesin bir resmî cevap yoktur.
+ */
+export const AYNI_PROJE_METNI = {
+  baslik: 'Aynı proje için birlikte kullanılamaz',
+  kisa: 'Aynı proje için bu iki teşvik birlikte kullanılamaz.',
+  aciklama: 'Aynı proje için bu iki teşviki birlikte kullanamazsınız. Aynı gideri iki teşvike birden yazmayın. Aynı çalışanın aynı süreye ait ücretini de iki teşvike yazmayın. Farklı projelerin işyerini, giderini ve çalışma süresini ayrı gösterin. Farklı projeler için Gelir İdaresinden yazılı görüş isteyin. Mali müşavirinize de danışın.',
+} as const
+
+/** Kuralın ekran metni. Kapsamı "ayni_proje" olan kural kendi metnini taşır. */
+export function kombinasyonMetni(iliski: Kombinasyon, kapsam?: KombinasyonKapsami): { baslik: string; kisa: string; aciklama: string } {
+  if (kapsam === 'ayni_proje' && iliski === 'dislayici') return AYNI_PROJE_METNI
+  return KOMBINASYON_METNI[iliski]
 }
 
 export function sozlukAra(sozluk: readonly Terim[], arama: string): readonly Terim[] {

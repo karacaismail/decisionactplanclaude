@@ -40,10 +40,17 @@ function scanSource(file: string, source: string): Hit[] {
   return hits
 }
 
+/**
+ * JSON içindeki "alinti" alanı kaynağın kendi sözüdür. Söz birebir korunur ve ekranda gösterilmez.
+ * Resmî metinde noktalı virgül olabilir. Bu yüzden test bu alana bakmaz. Öteki bütün alanlar taranır.
+ */
+const KAYNAK_SOZU = /\.alinti$/
+
 function scanJson(file: string, source: string): Hit[] {
   const hits: Hit[] = []
   const visit = (value: unknown, path: string) => {
     if (typeof value === 'string') {
+      if (KAYNAK_SOZU.test(path)) return
       if (EM_DASH.test(value) || PROSE_SEMICOLON.test(` ${value} `)) hits.push({ where: `${relative(ROOT, file)} ${path}`, text: value.slice(0, 100) })
     } else if (Array.isArray(value)) value.forEach((v, i) => visit(v, `${path}[${i}]`))
     else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) visit(v, `${path}.${k}`)
@@ -59,6 +66,8 @@ describe('görünen metnin noktalaması', () => {
     expect(scanSource('a.ts', "const css = 'a;b'").length).toBe(0)
     expect(scanSource('a.ts', '// Yorumda; işaret serbesttir — test bakmaz.\nconst a = 1').length).toBe(0)
     expect(scanJson('a.json', '{"t": "Bir; iki"}').length).toBe(1)
+    expect(scanJson('a.json', '{"f": {"value": "Bir; iki", "alinti": "Bir; iki"}}').length).toBe(1)
+    expect(scanJson('a.json', '{"f": {"alinti": "Resmî söz; birebir"}}').length).toBe(0)
   })
 
   it('src altındaki metinlerde noktalı virgül ve uzun çizgi yok', () => {

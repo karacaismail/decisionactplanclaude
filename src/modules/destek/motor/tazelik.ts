@@ -82,9 +82,10 @@ export type GecerliDurum = Durum | 'kapandi'
 /**
  * Programın bugünkü durumu. Bütün kritik tarihleri geçen program "kapandi" olur.
  * Tarihi bilinmeyen kritik gün programı kapatmaz. Kaldırılan program her zaman "kaldirildi" olur.
+ * Kaynakta "kapali" yazan çağrının son günü geçtiyse durum "kapandi" olur. Son gün yoksa "kapali" kalır.
  */
 export function gecerliDurum(program: Pick<Program, 'durum' | 'tarihler'>, bugun: IsoTarih): GecerliDurum {
-  if (program.durum === 'kapali' || program.durum === 'kaldirildi') return program.durum
+  if (program.durum === 'kaldirildi') return program.durum
   const kritik = program.tarihler.filter((t) => t.kritik && t.tarih.state === 'kaynakli')
   if (kritik.length && kritik.every((t) => gunFarki(t.tarih.value as IsoTarih, bugun) > 0)) return 'kapandi'
   return program.durum
@@ -99,7 +100,7 @@ export function tarihGectiMi(iso: IsoTarih, bugun: IsoTarih): boolean {
  * Metindeki para tutarları. Örneğin "20.000.000 TL", "2 milyar TL", "1.500.000 ABD doları".
  * Tutarın ardındaki ek de alınır. Örneğin "100.000.000 TL'dir".
  */
-export const PARA_TUTARI = /\d[\d.,]*\s*(?:milyar\s+|milyon\s+|bin\s+)?(?:TL|ABD doları|dolar|avro|euro|EUR|USD)(?!\p{L})(?:'[a-zçğıöşü]+)?/giu
+export const PARA_TUTARI = /\d[\d.,]*\s*(?:milyar\s+|milyon\s+|bin\s+)?(?:TL|TRY|ABD doları|dolar|avro|euro|EUR|USD)(?!\p{L})(?:'[a-zçğıöşü]+)?/giu
 
 /** Metinde para tutarı var mı? */
 export function tutarVarMi(metin: string): boolean {

@@ -14,17 +14,18 @@ function hatalar(bozan: (p: Program) => void, ek: Program[] = []): string {
 }
 
 describe('katalog denetimi', () => {
-  it('katalog temizdir ve 46 program taşır', () => {
+  it('katalog temizdir ve 157 program taşır', () => {
     expect(katalogHatalari(PROGRAMLAR)).toEqual([])
-    expect(PROGRAMLAR).toHaveLength(46)
+    // 46 eski kayıt, TEKMER ve Eximbank bölünmesinden 2 kayıt, Ticaret Bakanlığından 35 kayıt, tarım, turizm ve illerden 74 kayıt.
+    expect(PROGRAMLAR).toHaveLength(157)
   })
 
   it('kaynaksız sayıyı reddeder', () => {
     expect(hatalar((p) => {
-      ;(p.tutar as { tavanTL: unknown }).tavanTL = { state: 'kaynakli', value: 5, sourceUrl: '', asOf: '2026-08-12' }
+      ;(p.tutar as { tavan: unknown }).tavan = { state: 'kaynakli', value: 5, sourceUrl: '', asOf: '2026-08-12' }
     })).toMatch(/kaynak/i)
     expect(hatalar((p) => {
-      ;(p.tutar as { tavanTL: unknown }).tavanTL = { state: 'kaynakli', value: 5, sourceUrl: 'https://ornek.gov.tr' }
+      ;(p.tutar as { tavan: unknown }).tavan = { state: 'kaynakli', value: 5, sourceUrl: 'https://ornek.gov.tr' }
     })).toMatch(/tarih/i)
     expect(hatalar((p) => {
       ;(p as unknown as Record<string, unknown>).puan = 7
@@ -33,7 +34,7 @@ describe('katalog denetimi', () => {
 
   it('kaynaklı sayının değeri gerçek bir sayı olmalı', () => {
     expect(hatalar((p) => {
-      ;(p.tutar as { tavanTL: unknown }).tavanTL = { state: 'kaynakli', value: Number.NaN, sourceUrl: 'https://ornek.gov.tr', asOf: '2026-08-12' }
+      ;(p.tutar as { tavan: unknown }).tavan = { state: 'kaynakli', value: Number.NaN, sourceUrl: 'https://ornek.gov.tr', asOf: '2026-08-12' }
     })).toMatch(/değer/i)
   })
 
@@ -42,7 +43,7 @@ describe('katalog denetimi', () => {
     expect(hatalar((p) => { (p as { durum: string }).durum = 'belki' })).toMatch(/durum/)
     expect(hatalar((p) => { (p.tutar as { tavanTuru: string }).tavanTuru = 'cok' })).toMatch(/tavanTuru/)
     expect(hatalar((p) => { (p as { kombinasyon: unknown }).kombinasyon = [{ digerProgramId: 'tubitak1507', yonlu: false, iliski: { ...p.tutar.metin, value: 'iyi' } }] })).toMatch(/kombinasyon/)
-    expect(hatalar((p) => { (p as { tutar: { tavanTL: { state: string } } }).tutar.tavanTL.state = 'tahmin' })).toMatch(/state/)
+    expect(hatalar((p) => { (p as { tutar: { tavan: { state: string } } }).tutar.tavan.state = 'tahmin' })).toMatch(/state/)
   })
 
   it('aynı kimliği reddeder', () => {
@@ -82,18 +83,21 @@ describe('katalog denetimi', () => {
   })
 
   it('eski tutar, oran, süre ve tarih yerine bilgi verir', () => {
-    for (const p of PROGRAMLAR) {
-      // Serbest metinler 12 Ağustos 2026 gününe göre eskir. Kart doğrulanmış olsa da eskir.
+    for (const p of PROGRAMLAR.filter((x) => x.metinKontrol === '2026-08-12')) {
+      // Eski serbest metinler 12 Ağustos 2026 gününe göre eskir. Kart doğrulanmış olsa da eskir.
+      // Araştırmanın yazdığı metinler kendi kontrol gününü taşır. Bu metinler bu testin konusu değildir.
       const metinler = [p.ad, p.ozet, p.destekTuru, p.kanal, ...p.kosullar, ...p.uygunGider, ...p.haricGider, ...p.belgeler]
       for (const m of metinler) expect(tutarVarMi(eskiMetniGoster(m, metinKaynagi(p), '2026-11-20')), `${p.id}: ${m}`).toBe(false)
       // Tutar metni kendi kontrol gününe göre eskir. Doğrulanmayan programın tutarı görünmez.
       const tutar = alanMetni(p.tutar.metin, '2026-11-20', (v) => v)
-      if (p.tutar.metin.asOf !== '2026-11-20') expect(tutarVarMi(tutar), p.id).toBe(false)
+      if (p.tutar.metin.asOf < '2026-11-20') expect(tutarVarMi(tutar), p.id).toBe(false)
     }
     for (const metin of ["Sınır 100.000.000 TL'dir.", 'Eşik 2 milyar TL dolayındadır.', 'Oran %75 olur.', 'Proje 24 ay sürer.', 'İki tam yıl sürer.', 'İki yılın sonunda biter.', 'Gider 24 ayda ödenir.', 'Başvuru 1 Ocak 2027 günü başlar.']) {
       expect(eskiMetniGoster(metin, metinKaynagi(temiz()), '2026-11-19')).toBe('Bilinmiyor. Bilgi eski.')
       expect(eskiMetniGoster(metin, metinKaynagi(temiz()), '2026-09-01')).toBe(metin)
     }
     expect(tutarVarMi('1709 EUREKA ve Eurostars-3')).toBe(false)
+    // Araştırma bazı tutarları ISO koduyla yazar. Örneğin "19.728.672 TRY". Bu da tutar sayılır.
+    expect(tutarVarMi('Üst sınır 19.728.672 TRY olur.')).toBe(true)
   })
 })
