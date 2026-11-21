@@ -124,6 +124,7 @@ export interface KanitMaddesi {
   neden: string
   /** Sözlükteki terimin kimliği. Ekran terimin anlamına bağlantı verir. */
   terim?: string
+  indirmeAdresi?: string
 }
 
 export interface KanitGrubu {

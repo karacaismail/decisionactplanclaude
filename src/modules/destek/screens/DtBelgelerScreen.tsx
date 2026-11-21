@@ -2,11 +2,12 @@ import '@/styles/ekran/DtBelgelerScreen.css'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/PageHeader'
+import { DtBelgeIndirme } from '../components/DtKaynak'
 import { DtHavuzBelgesi } from '../components/DtHavuzBelgesi'
 import { DtKontrolTarihi } from '../components/DtKontrolTarihi'
 import { DtTerimBaglantisi } from '../components/DtTerimBaglantisi'
 import { DtUyari } from '../components/DtUyari'
-import { KANIT_GRUPLARI, KANIT_SON_KONTROL } from '../data/kanitlar'
+import { DYS_SON_KONTROL, KANIT_GRUPLARI, KANIT_SON_KONTROL } from '../data/kanitlar'
 import { ORTAK_BELGELER } from '../data/ortakBelgeler'
 import { OKUMA_HATASI, useBugun, useHavuz, usePlanYeri } from '../kancalar'
 
@@ -57,11 +58,13 @@ export default function DtBelgelerScreen() {
         {KANIT_GRUPLARI.map((g, i) => (
           <section key={g.id} className="dt-belgeler-grup" aria-labelledby={`dt-grup-${g.id}`}>
             <h2 id={`dt-grup-${g.id}`}>{i + 1}. {g.ad}</h2>
+            {g.id === 'dys' ? <DtKontrolTarihi asOf={DYS_SON_KONTROL} bugun={bugun} /> : null}
             <ul className="dt-belgeler-liste">
               {g.maddeler.map((m) => (
                 <li key={m.id}>
                   <p className="dt-belgeler-ad">{m.ad}</p>
                   <p>{m.neden}</p>
+                  {m.indirmeAdresi ? <DtBelgeIndirme ad={m.ad} adres={m.indirmeAdresi} /> : null}
                   <DtTerimBaglantisi terim={m.terim} />
                   {havuz ? <DtHavuzBelgesi belge={ORTAK.get(m.id)!} kayit={havuz.belgeler[m.id]} yer={yer} bugun={bugun} hataGoster={setHata} /> : null}
                 </li>

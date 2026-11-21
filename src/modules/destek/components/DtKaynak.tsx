@@ -19,3 +19,13 @@ export function DtKaynak({ fact, ad }: { fact: Fact<unknown>; ad: string }) {
     </div>
   )
 }
+
+export function DtBelgeIndirme({ ad, adres }: { ad: string; adres: string }) {
+  return (
+    <div className="dt-kaynak">
+      <a className="dt-kaynak-baglanti" href={adres} target="_blank" rel="noopener noreferrer">
+        {ad} belgesini açın<span className="dt-gizli"> Yeni sekmede açılır.</span>
+      </a>
+    </div>
+  )
+}

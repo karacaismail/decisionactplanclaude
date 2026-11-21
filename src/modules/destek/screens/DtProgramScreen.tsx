@@ -9,6 +9,7 @@ import { DtBasvuruEkle } from '../components/DtBasvuruEkle'
 import { DtEskiBilgi } from '../components/DtEskiBilgi'
 import { DtEtiket } from '../components/DtEtiket'
 import { DtFaydalar } from '../components/DtFaydalar'
+import { DtDysBelgeleri } from '../components/DtDysBelgeleri'
 import { DtKaynak } from '../components/DtKaynak'
 import { DtKurumSorulari } from '../components/DtKurumSorulari'
 import { DtTerimler } from '../components/DtTerimler'
@@ -241,6 +242,7 @@ export default function DtProgramScreen() {
         </Bolum>
         <Bolum no={6} baslik="Hangi belgeler gerekir?">
           <Liste maddeler={program.belgeler} metin={metin} bos="Kaynakta belge listesi yok. Kurumun sayfasını okuyun." />
+          <DtDysBelgeleri programId={program.id} />
           <Link className="dt-program-baglanti" to="/destek/belgeler">Belge ve kanıt listesini açın</Link>
         </Bolum>
         <Bolum no={7} baslik="Bu programla birlikte kullanma">
