@@ -26,17 +26,32 @@ export type Kategori = (typeof KATEGORILER)[number]
 export const DURUMLAR = ['acik', 'cagri_bekleniyor', 'surekli', 'kapali', 'yururlukte', 'kaldirildi'] as const
 export type Durum = (typeof DURUMLAR)[number]
 
-export const TAVAN_TURLERI = ['hibe_tavani', 'oransal', 'yok', 'kredi_anaparasi', 'program_butcesi'] as const
+/** proje_butcesi, projenin toplam bütçesinin üst sınırıdır. Hibe bu bütçenin destek oranı kadarıdır. */
+export const TAVAN_TURLERI = ['hibe_tavani', 'oransal', 'yok', 'kredi_anaparasi', 'program_butcesi', 'proje_butcesi'] as const
 export type TavanTuru = (typeof TAVAN_TURLERI)[number]
+
+/** ISO 4217 para birimi kodu. Uygulama bir para birimini öbürüne çevirmez. */
+export const PARA_BIRIMLERI = ['TRY', 'EUR', 'USD'] as const
+export type ParaBirimi = (typeof PARA_BIRIMLERI)[number]
 
 /** İki programın birlikte kullanımı. Ekrandaki yalın açıklamalar metinler.ts dosyasındadır. */
 export const KOMBINASYONLAR = ['ayri_gider', 'uyumlu', 'onkosul', 'red_alternatifi', 'dislayici'] as const
 export type Kombinasyon = (typeof KOMBINASYONLAR)[number]
 
+/**
+ * ayni_proje: yasak yalnız aynı proje için kesindir. Farklı projeler için kişi Gelir İdaresine ve mali müşavirine danışır.
+ * Bu kapsam yalnız "dislayici" ilişkide durur.
+ */
+export const KOMBINASYON_KAPSAMLARI = ['ayni_proje'] as const
+export type KombinasyonKapsami = (typeof KOMBINASYON_KAPSAMLARI)[number]
+
 export interface KombinasyonKurali {
   digerProgramId: string
   iliski: Fact<Kombinasyon>
   yonlu: boolean
+  /** Kuralın resmî dayanağı. Örneğin "5746 sayılı Kanunun 4. maddesinin 5. fıkrası". */
+  dayanak?: string
+  kapsam?: KombinasyonKapsami
 }
 
 export type FaydaTuru = 'hibe' | 'vergi_sgk' | 'faiz' | 'kredi' | 'ortaklik' | 'kefalet' | 'hizmet' | 'destek_degil'
@@ -67,8 +82,13 @@ export interface Program {
   tutar: {
     /** Tutarı ve oranı anlatan kaynaklı metin. */
     metin: Fact<string>
-    /** Türk lirası olarak üst sınır. */
-    tavanTL: Fact<number>
+    /** Üst sınır. Değer paraBirimi birimindedir. */
+    tavan: Fact<number>
+    /**
+     * tavan ve faydaTavanlari değerlerinin para birimi. Kaynaklı bir tutar varsa alan zorunludur.
+     * Tutar bilinmiyorsa ve kaynak para birimini söylemiyorsa alan yoktur.
+     */
+    paraBirimi?: ParaBirimi
     tavanTuru: TavanTuru
     /** Destek oranını anlatan kaynaklı metin. Kaynakta oran yoksa alan yoktur. */
     oran?: Fact<string>
@@ -91,6 +111,7 @@ export interface Program {
   metinKontrol: IsoTarih
   kombinasyon: readonly KombinasyonKurali[]
   faydalar: readonly FaydaTuru[]
+  /** Değerler tutar.paraBirimi birimindedir. */
   faydaTavanlari?: Readonly<Partial<Record<FaydaTuru, Fact<number>>>>
   sure: { degerlendirme: Fact<string>; ilkOdeme: Fact<string> }
   odemeBicimi: Fact<string>

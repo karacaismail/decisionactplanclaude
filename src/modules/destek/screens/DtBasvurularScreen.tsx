@@ -15,7 +15,7 @@ import { KANIT_GRUPLARI } from '../data/kanitlar'
 import type { Program } from '../data/tipler'
 import { basvuruGuncelle, basvuruSil, PLANSIZ } from '../depo'
 import { OKUMA_HATASI, useBasvurular, useBugun, useHavuz, useKatalog, usePlanYeri } from '../kancalar'
-import { BASVURU_DURUM_ADI, DESTEKSIZ_ADI, KOMBINASYON_METNI } from '../metinler'
+import { BASVURU_DURUM_ADI, DESTEKSIZ_ADI, kombinasyonMetni } from '../metinler'
 import { BASVURU_DURUMLARI, belgeAnahtari, type Basvuru, type BasvuruDegisikligi, type BasvuruDurumu } from '../motor/basvuru'
 import { basvuruBelgeOnerisi, type BelgeHavuzu } from '../motor/belgeHavuzu'
 import { basvuruCiftleri, BILINMEYEN_ILISKI } from '../motor/kombinasyon'
@@ -95,7 +95,7 @@ function BirlikteKullanma({ basvurular, programlar }: { basvurular: readonly Bas
               <p className="dt-cift-durum">
                 {c.iliski?.iliski.state === 'kaynakli' ? (
                   <a className="dt-basvuru-baglanti" href={c.iliski.iliski.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    {KOMBINASYON_METNI[c.iliski.iliski.value].kisa}
+                    {kombinasyonMetni(c.iliski.iliski.value, c.iliski.kapsam).kisa}
                   </a>
                 ) : BILINMEYEN_ILISKI}
               </p>

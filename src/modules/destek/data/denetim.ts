@@ -5,7 +5,7 @@
  */
 import { KANIT_KIMLIGI } from '../motor/basvuru'
 import { gecerliIsoTarih, httpsAdresMi, tutarVarMi } from '../motor/tazelik'
-import { DURUMLAR, KATEGORILER, KOMBINASYONLAR, TAVAN_TURLERI, type GiderKalemi, type KurumSorusu, type KanitGrubu, type Program, type Terim } from './tipler'
+import { DURUMLAR, KATEGORILER, KOMBINASYON_KAPSAMLARI, KOMBINASYONLAR, PARA_BIRIMLERI, TAVAN_TURLERI, type ParaBirimi, type GiderKalemi, type KurumSorusu, type KanitGrubu, type Program, type Terim } from './tipler'
 
 const KIMLIK = /^[a-zA-Z][a-zA-Z0-9]*$/
 /** Fikirleri birleştiren işaretler. Yalın yazım kuralı bunları yasaklar. */
@@ -17,6 +17,27 @@ const SEKTOR_SOZU = /taşınmaz|gayrimenkul|emlak|parsel|kadastro|arazi|\bTTBS\b
 /** Ek verideki bir cümlenin en çok kelime sayısı. */
 export const CUMLE_EN_COK_KELIME = 16
 export const OZET_EN_COK_KELIME = 16
+
+/** Alıntıdaki para birimi sözleri. Alıntı tek bir para birimini anıyorsa kayıttaki kod onunla aynı olmalı. */
+const ALINTI_PARA: readonly [ParaBirimi, RegExp][] = [
+  ['TRY', /\bTL\b|Türk lirası|₺/iu],
+  ['EUR', /\bEUR\b|avro|euro|€/iu],
+  ['USD', /\bUSD\b|dolar|\$/iu],
+]
+
+function paraBirimiHatalari(p: Program, yer: (alan: string) => string): string[] {
+  const e: string[] = []
+  const kod = p.tutar?.paraBirimi
+  const tutarlar = [['tutar.tavan', p.tutar?.tavan] as const, ...Object.entries(p.faydaTavanlari ?? {}).map(([f, t]) => [`faydaTavanlari.${f}`, t] as const)]
+  const kaynakli = tutarlar.filter(([, t]) => t?.state === 'kaynakli')
+  if (kod !== undefined && !PARA_BIRIMLERI.includes(kod)) e.push(`${yer('tutar.paraBirimi')}: "${String(kod)}" tanınmıyor. Para birimi ISO 4217 koduyla yazılır. Örneğin TRY, EUR ya da USD.`)
+  else if (kod === undefined && kaynakli.length) e.push(`${yer('tutar.paraBirimi')}: kaynaklı tutarın para birimi yok.`)
+  for (const [alan, t] of kaynakli) {
+    const anilan = ALINTI_PARA.filter(([, re]) => typeof t?.alinti === 'string' && re.test(t.alinti)).map(([k]) => k)
+    if (kod && anilan.length === 1 && anilan[0] !== kod) e.push(`${yer(alan)}: alıntı ${anilan[0]} diyor. Kayıttaki para birimi ${kod}.`)
+  }
+  return e
+}
 
 function adresHatasi(value: unknown): string | undefined {
   if (typeof value !== 'string' || !value) return 'kaynak adresi yok'
@@ -79,7 +100,8 @@ export function katalogHatalari(programlar: readonly Program[]): string[] {
     if (!DURUMLAR.includes(p.durum)) hatalar.push(`${yer('durum')}: "${p.durum}" tanınmıyor.`)
     if (!TAVAN_TURLERI.includes(p.tutar?.tavanTuru)) hatalar.push(`${yer('tutar.tavanTuru')}: "${String(p.tutar?.tavanTuru)}" tanınmıyor.`)
     hatalar.push(...factHatalari(p.tutar?.metin, 'string', yer('tutar.metin')))
-    hatalar.push(...factHatalari(p.tutar?.tavanTL, 'number', yer('tutar.tavanTL')))
+    hatalar.push(...factHatalari(p.tutar?.tavan, 'number', yer('tutar.tavan')))
+    hatalar.push(...paraBirimiHatalari(p, yer))
     if (!p.faydalar?.length) hatalar.push(`${yer('faydalar')}: en az bir fayda gerekir.`)
     for (const [fayda, tavan] of Object.entries(p.faydaTavanlari ?? {})) {
       const yol = yer(`faydaTavanlari.${fayda}`)
@@ -132,6 +154,11 @@ export function katalogHatalari(programlar: readonly Program[]): string[] {
           hatalar.push(`${yol}: kaynaklı ilişki türü gerekir.`)
         } else if (!kural.iliski.alinti) hatalar.push(`${yol}: kombinasyon kuralı resmî metinden alıntı ister.`)
         if (typeof kural.yonlu !== 'boolean') hatalar.push(`${yol}: yön bilgisi gerekir.`)
+        if (kural.dayanak !== undefined) hatalar.push(...metinHatalari(kural.dayanak, `${yol}.dayanak`))
+        if (kural.kapsam !== undefined) {
+          if (!KOMBINASYON_KAPSAMLARI.includes(kural.kapsam)) hatalar.push(`${yol}.kapsam: "${String(kural.kapsam)}" tanınmıyor.`)
+          else if (kural.iliski?.value !== 'dislayici') hatalar.push(`${yol}.kapsam: kapsam yalnız "birlikte kullanılamaz" kuralında durur.`)
+        }
       }
     }
     sayiHatalari(p, p.id, undefined, '', hatalar)

@@ -51,10 +51,15 @@ describe('gider eşleşmesi verisi', () => {
     expect(hatalar((e) => { e.push({ giderId: uygun.giderId, programId: p.id, tur: 'haric', kanitMetni: p.haricGider[0] }) })).toMatch(/hem uygun hem hariç/)
   })
 
-  it('kira ve hammadde gider listesinde durur ama katalogda geçmez', () => {
+  it('kira ve hammadde gider listesinde durur, işyeri kirası hiçbir programa bağlanmaz', () => {
     expect(GIDER_KALEMLERI.map((g) => g.id)).toEqual(expect.arrayContaining(['kira', 'hammadde']))
-    const katalog = PROGRAMLAR.flatMap((p) => [...p.uygunGider, ...p.haricGider]).join(' ').toLocaleLowerCase('tr-TR')
-    expect(katalog).not.toMatch(/kira|hammadde/u)
+    const metin = (p: (typeof PROGRAMLAR)[number]) => [...p.uygunGider, ...p.haricGider].join(' ').toLocaleLowerCase('tr-TR')
+    expect(PROGRAMLAR.map(metin).join(' ')).not.toMatch(/hammadde/u)
+    // Kira yalnız Ticaret Bakanlığının yurt dışı programlarında geçer. Bu kira yurt dışındaki birimin kirasıdır.
+    // "İşyeri kirası" yurt içindeki işyerini anlatır. Bu yüzden bu programlara bağ kurulmadı.
+    const kiraGecen = PROGRAMLAR.filter((p) => /kira/u.test(metin(p))).map((p) => p.id)
+    expect(kiraGecen).toEqual(['tb5973SirketMarkaAlim', 'tb5973KureselTedarik', 'tb5973BirimKira', 'tb5973Tasarimci', 'tb5973MarkaTurquality', 'tb5973ZincirMagaza', 'tb5973Konsorsiyum', 'tb10962Ylda'])
+    for (const id of kiraGecen) expect(PROGRAMLAR.find((p) => p.id === id)!.kurum, id).toBe('Ticaret Bakanlığı')
     expect(GIDER_ESLESMELERI.filter((e) => e.giderId === 'kira' || e.giderId === 'hammadde')).toEqual([])
   })
 

@@ -1,5 +1,5 @@
 import '@/styles/ekran/DtProgramlarScreen.css'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { InputRef } from 'antd'
 import { useNavigate } from 'react-router'
 import { Button, Input, Select } from 'antd'
@@ -13,6 +13,9 @@ import { KATEGORILER, type FaydaTuru, type Kategori } from '../data/tipler'
 import { useBugun, useKatalog, usePlanYeri } from '../kancalar'
 import { aramaMetni, DURUM_ADI, KATEGORI_ADI } from '../metinler'
 import { gecerliDurum, tazelik, type GecerliDurum } from '../motor/tazelik'
+
+/** Liste ilk açılışta bu kadar kart gösterir. Düğme her basışta bu kadar kart ekler. Katalog büyüdükçe 320 piksel ekranda liste akıcı kalır. */
+export const SAYFA_BOYU = 24
 
 const DURUM_SIRASI: readonly GecerliDurum[] = ['acik', 'surekli', 'yururlukte', 'cagri_bekleniyor', 'kapandi', 'kapali', 'kaldirildi']
 
@@ -41,6 +44,25 @@ export default function DtProgramlarScreen() {
       return aramaMetni([p.ad, p.kurum, p.ozet, p.destekTuru].join(' ')).includes(aranan)
     })
   }, [programlar, arama, kurum, tur, fayda, durum, bugun])
+  /* Süzme değişince liste yeniden ilk kartlardan başlar. */
+  const suzgecAnahtari = JSON.stringify([arama.trim(), kurum, tur, fayda, durum])
+  const [sinir, setSinir] = useState({ anahtar: suzgecAnahtari, sayi: SAYFA_BOYU })
+  const gosterilecek = sinir.anahtar === suzgecAnahtari ? sinir.sayi : SAYFA_BOYU
+  const listede = gorunen.slice(0, gosterilecek)
+  const kalan = gorunen.length - listede.length
+  const liste = useRef<HTMLUListElement>(null)
+  const odaklanacak = useRef<number | undefined>(undefined)
+  useEffect(() => {
+    /* Yeni kartlar gelince odak ilk yeni kartın bağlantısına geçer. Klavye kullanan kişi yerini kaybetmez. */
+    const sira = odaklanacak.current
+    if (sira === undefined) return
+    odaklanacak.current = undefined
+    liste.current?.children[sira]?.querySelector<HTMLAnchorElement>('a[href]')?.focus()
+  }, [gosterilecek])
+  const dahaFazla = () => {
+    odaklanacak.current = listede.length
+    setSinir({ anahtar: suzgecAnahtari, sayi: gosterilecek + SAYFA_BOYU })
+  }
   const enEskiKontrol = programlar.filter((p) => tazelik(p.kaynak.asOf, bugun).eski).map((p) => p.kaynak.asOf).sort()[0]
   const suzuldu = Boolean(arama || kurum || tur || fayda || durum)
   const temizle = () => {
@@ -101,15 +123,21 @@ export default function DtProgramlarScreen() {
 
       <section className="dt-programlar-sonuc" aria-labelledby="dt-liste-baslik">
         <h2 id="dt-liste-baslik">Programlar</h2>
-        <p role="status" className="dt-programlar-sayi">{programlar.length} programdan {gorunen.length} tanesi görünüyor.</p>
+        <p role="status" className="dt-programlar-sayi">{programlar.length} programdan {gorunen.length} tanesi süzmeye uyuyor.</p>
         {gorunen.length ? (
-          <ul className="dt-programlar-liste">
-            {gorunen.map((p) => (
-              <li key={p.id}>
-                <DtProgramKarti program={p} bugun={bugun} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul ref={liste} className="dt-programlar-liste">
+              {listede.map((p) => (
+                <li key={p.id}>
+                  <DtProgramKarti program={p} bugun={bugun} />
+                </li>
+              ))}
+            </ul>
+            <div className="dt-programlar-devam">
+              <p>Listede {listede.length} program var.{kalan ? ` ${kalan} program daha var.` : ''}</p>
+              {kalan ? <Button onClick={dahaFazla}>Daha fazla program gösterin</Button> : null}
+            </div>
+          </>
         ) : (
           <p className="dt-programlar-bos">Bu süzmeye uyan program yok. Süzmeyi temizleyip yeniden deneyin.</p>
         )}

@@ -4,6 +4,9 @@ import { eslestir, eslestirHepsi, sonrakiSorular } from './eslestir'
 import { KURALLAR } from './kurallar'
 import { BILMIYORUM, SORU_SIRASI, type DestekProfili } from './profil'
 
+/** Kaynakta yürürlükten kalkan programlar. Kosgeb kaydı ve 5973 sayılı Kararın iki maddesi böyledir. */
+const KALDIRILANLAR = ['kosgebIsletmeGelistirme', 'tb5973SanalFuarKatilim', 'tb5973TasarimUrunGecis']
+
 const BUGUN = '2026-11-19'
 const program = (id: string) => {
   const p = PROGRAMLAR.find((x) => x.id === id)
@@ -38,9 +41,9 @@ describe('ön eşleşme', () => {
     for (const profil of [{}, HEPSI_BILMIYORUM]) {
       const gruplar = eslestirHepsi(PROGRAMLAR, profil, BUGUN)
       expect(gruplar.uygun).toEqual([])
-      // Kaldırılan program bilgiden bağımsız olarak "Uygun değil" olur.
-      expect(gruplar.uygunDegil.map((e) => e.programId)).toEqual(['kosgebIsletmeGelistirme'])
-      expect(gruplar.belki).toHaveLength(PROGRAMLAR.length - 1)
+      // Kaldırılan program bilgiden bağımsız olarak "Uygun değil" olur. Katalogda kaldırılan üç program var.
+      expect(gruplar.uygunDegil.map((e) => e.programId)).toEqual(KALDIRILANLAR)
+      expect(gruplar.belki).toHaveLength(PROGRAMLAR.length - KALDIRILANLAR.length)
     }
   })
 

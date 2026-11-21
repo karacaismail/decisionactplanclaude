@@ -15,13 +15,12 @@ import { DtTerimler } from '../components/DtTerimler'
 import { DtUyari } from '../components/DtUyari'
 import type { Program } from '../data/tipler'
 import { useBugun, useKatalog, useProfil, usePlanYeri } from '../kancalar'
-import { DURUM_ADI, KATEGORI_ADI, KOMBINASYON_METNI, SONUC_ADI, TAVAN_TURU_ADI } from '../metinler'
+import { DURUM_ADI, KATEGORI_ADI, kombinasyonMetni, SONUC_ADI, TAVAN_TURU_ADI } from '../metinler'
 import { eslestir, KALDIRILDI_NEDENI } from '../motor/eslestir'
 import { BILINMEYEN_ILISKI, iliskiBul } from '../motor/kombinasyon'
+import { PARA_BIRIMI_ADI, tutarYaz } from '../motor/para'
 import { profilDoluMu } from '../motor/profil'
 import { alanDurumu, alanMetni, eskiMetniGoster, gecerliDurum, metinKaynagi, tarihGectiMi, tarihYaz, tazelik } from '../motor/tazelik'
-
-const TL = new Intl.NumberFormat('tr-TR')
 
 function Bolum({ no, baslik, children }: { no: number; baslik: string; children: ReactNode }) {
   const id = `dt-bolum-${no}`
@@ -43,7 +42,7 @@ function Liste({ maddeler, bos, metin = (m) => m }: { maddeler: readonly string[
 }
 
 function Tutar({ program, bugun }: { program: Program; bugun: string }) {
-  const { metin, tavanTL, tavanTuru, oran } = program.tutar
+  const { metin, tavan, paraBirimi, tavanTuru, oran } = program.tutar
   const oranVar = oran !== undefined && alanDurumu(oran, bugun) !== 'bilinmiyor'
   return (
     <>
@@ -51,8 +50,10 @@ function Tutar({ program, bugun }: { program: Program; bugun: string }) {
       {alanDurumu(metin, bugun) !== 'bilinmiyor' || !oranVar ? <p>{alanMetni(metin, bugun, (value) => value)}</p> : null}
       {alanDurumu(metin, bugun) === 'kaynakli' ? <DtKaynak fact={metin} ad="Tutar" /> : null}
       {tavanTuru !== 'yok' && tavanTuru !== 'oransal' ? (
-        <p>{TAVAN_TURU_ADI[tavanTuru]}: {alanMetni(tavanTL, bugun, (value) => `${TL.format(value)} TL`)}</p>
+        <p>{TAVAN_TURU_ADI[tavanTuru]}: {paraBirimi ? alanMetni(tavan, bugun, (value) => tutarYaz(value, paraBirimi)) : alanMetni(tavan, bugun, () => 'Bilinmiyor.')}</p>
       ) : null}
+      {/* Para birimi okur için ayrıca yazılır. Uygulama tutarı başka para birimine çevirmez. */}
+      {paraBirimi && paraBirimi !== 'TRY' ? <p>Bu programın tutarları {PARA_BIRIMI_ADI[paraBirimi]} ({paraBirimi}) olarak yazılır. Uygulama tutarı Türk lirasına çevirmez.</p> : null}
       {oran && oranVar ? (
         <>
           <p>Oran: {alanMetni(oran, bugun, (value) => value)}</p>
@@ -123,7 +124,8 @@ function BirlikteKullanma({ program, programlar }: { program: Program; programla
               <Link className="dt-program-baglanti" to={`/destek/${diger.id}`}>{diger.ad}</Link>
               {kural?.iliski.state === 'kaynakli' ? (
                 <>
-                  <p>{KOMBINASYON_METNI[kural.iliski.value].aciklama}</p>
+                  <p>{kombinasyonMetni(kural.iliski.value, kural.kapsam).aciklama}</p>
+                  {kural.dayanak ? <p>Dayanak: {kural.dayanak}.</p> : null}
                   <a className="dt-program-baglanti" href={kural.iliski.sourceUrl} target="_blank" rel="noopener noreferrer">İlişkinin kaynağını açın</a>
                 </>
               ) : <p>{BILINMEYEN_ILISKI}</p>}

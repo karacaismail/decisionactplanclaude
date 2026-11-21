@@ -4,7 +4,8 @@
  * Veri kod çalıştırılmadan aktarıldı. Notlar yalın Türkçeyle yeniden yazıldı.
  * Tek bir işletmeye ya da sektöre özel sözler çıkarıldı.
  * Programlar bu dosyada durmaz. Gideri ödeyen programlar giderEslesmeleri.ts dosyasından gelir.
- * Kira ve hammadde 20 Kasım 2026 Cuma günü eklendi. Bu iki gider katalogda hiç geçmez.
+ * Kira ve hammadde 20 Kasım 2026 Cuma günü eklendi. Hammadde katalogda hiç geçmez.
+ * Kira yalnız Ticaret Bakanlığının yurt dışı birim kirası olarak geçer. İşyeri kirası bu programlara bağlanmadı.
  * Liste ilk rehberdir, söz değildir. Kesin kararı kurum verir.
  * Katalog denetimi: ekVeri.test.ts
  */
