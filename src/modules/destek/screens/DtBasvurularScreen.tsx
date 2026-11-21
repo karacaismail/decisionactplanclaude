@@ -11,7 +11,9 @@ import { DtEtiket } from '../components/DtEtiket'
 import { SURESI_GECTI, TARIH_GEREKLI } from '../components/DtHavuzBelgesi'
 import { DtKurumSorulari } from '../components/DtKurumSorulari'
 import { DtUyari } from '../components/DtUyari'
-import { KANIT_GRUPLARI } from '../data/kanitlar'
+import { DtDysBelgeleri } from '../components/DtDysBelgeleri'
+import { programOrtakBelgeId, programOrtakBelgeIdleri } from '../data/programBelgeleri'
+import { KANIT_GRUPLARI, programDysBelgeleri } from '../data/kanitlar'
 import type { Program } from '../data/tipler'
 import { basvuruGuncelle, basvuruSil, PLANSIZ } from '../depo'
 import { OKUMA_HATASI, useBasvurular, useBugun, useHavuz, useKatalog, usePlanYeri } from '../kancalar'
@@ -21,7 +23,6 @@ import { basvuruBelgeOnerisi, type BelgeHavuzu } from '../motor/belgeHavuzu'
 import { basvuruCiftleri, BILINMEYEN_ILISKI } from '../motor/kombinasyon'
 import { alanDurumu, alanMetni, gecerliDurum, tarihGectiMi, tarihYaz } from '../motor/tazelik'
 
-const KANITLAR = KANIT_GRUPLARI.flatMap((g) => g.maddeler)
 /** Açılır listedeki uzun belge adları kesilmez, satıra sarılır. */
 const BELGE_ACILIR = { popup: { root: 'dt-basvurular-belge-acilir' } }
 
@@ -32,19 +33,21 @@ const BELGE_ACILIR = { popup: { root: 'dt-basvurular-belge-acilir' } }
 function BelgeEkle({ basvuru, id, degistir, bildir }: { basvuru: Basvuru; id: string; degistir: (d: BasvuruDegisikligi) => Promise<boolean>; bildir: (m: string) => void }) {
   const [secim, setSecim] = useState<string>()
   const [calisiyor, setCalisiyor] = useState(false)
+  const bagli = new Set(programOrtakBelgeIdleri(basvuru.programId, basvuru.belgeler.map((b) => b.ad)))
   const varolan = new Set(basvuru.belgeler.map((b) => belgeAnahtari(b.ad)))
-  const secenekler = KANIT_GRUPLARI.map((g, i) => ({
+  const gruplar = KANIT_GRUPLARI.filter((g) => g.id !== 'dys' || programDysBelgeleri(basvuru.programId).length > 0)
+  const secenekler = gruplar.map((g, i) => ({
     label: `${i + 1}. ${g.ad}`,
     title: g.ad,
     options: g.maddeler.map((m) => {
-      const var_ = varolan.has(belgeAnahtari(m.ad)) || basvuru.belgeler.some((b) => b.kanit === m.id)
+      const var_ = bagli.has(m.id) || varolan.has(belgeAnahtari(m.ad)) || basvuru.belgeler.some((b) => b.kanit === m.id)
       return { value: m.id, label: var_ ? `${m.ad} (listede var)` : m.ad, disabled: var_ }
     }),
   }))
   /* Düğme kapanmaz. Kapanan düğme odağı kaybettirir. Seçim yoksa ekran nedenini söyler. */
   const ekle = async () => {
     if (calisiyor) return
-    const madde = KANITLAR.find((m) => m.id === secim)
+    const madde = gruplar.flatMap((g) => g.maddeler).find((m) => m.id === secim)
     if (!madde) {
       bildir('Önce listeden bir belge seçin.')
       return
@@ -229,7 +232,8 @@ function BasvuruKarti({ basvuru, program, planId, bugun, havuz, hataGoster, sili
             <p>{belgeler.length} belgeden {hazir} tanesi hazır.</p>
             <ul className="dt-basvuru-belgeler">
               {belgeler.map((b, i) => {
-                const oneri = basvuruBelgeOnerisi(b, havuz, bugun)
+                const kanit = b.kanit ?? programOrtakBelgeId(basvuru.programId, b.ad)
+                const oneri = basvuruBelgeOnerisi({ ...b, kanit }, havuz, bugun)
                 const isaretle = (hazir: boolean) => {
                   setBekleyen((x) => ({ ...x, [belgeAnahtar(b)]: hazir }))
                   void degistir({ belge: { sira: i, hazir, ad: b.ad } })
@@ -285,6 +289,7 @@ function BasvuruKarti({ basvuru, program, planId, bugun, havuz, hataGoster, sili
         ) : (
           <p>Kaynakta belge listesi yok. Kurumun sayfasını okuyun.</p>
         )}
+        <DtDysBelgeleri programId={basvuru.programId} />
         <BelgeEkle basvuru={basvuru} id={id} degistir={degistir} bildir={setBelgeMesaji} />
         <p className="dt-basvuru-sonuc" aria-live="polite">{belgeMesaji}</p>
       </section>

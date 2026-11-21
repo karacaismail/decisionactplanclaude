@@ -188,8 +188,8 @@ Kaynak tek bir işletme için yazılmıştı. Bu yüzden o işletmeye ve sektör
 #### 1. Belge ve kanıt listesi
 
 - Ekranın adresi `/destek/belgeler` olur. Bu ekran plan istemez.
-- Listede 9 numaralı grup ve 36 belge var. Her belgenin yanında tek cümlelik nedeni yazar.
-- Kaynakta 45 belge vardı. 9 belge alınmadı. Bu belgeler tek işletmenin ürününe ya da emlak sektörüne aitti.
+- Listede 10 numaralı grup ve 42 belge var. Her belgenin yanında tek cümlelik nedeni yazar.
+- İlk kaynaktan 36 belge alındı. Ticaret Bakanlığının 6 Destek Yönetim Sistemi belgesi listeye eklendi.
 - Kişi "Başvurularım" ekranında listeden belge seçer. Belge başvurunun belge listesine eklenir.
 - Aynı adlı belge ikinci kez eklenmez. Büyük ve küçük harf, boşluk ve noktalama farkı sayılmaz.
 - Kişi yalnız listeden eklediği belgeyi çıkarabilir. Programın kendi belgeleri çıkarılmaz.
@@ -467,6 +467,16 @@ Her ortak belge şu bilgileri taşır:
 - belgenin kuruluştan sonra alınıp alınmadığı,
 - belgenin süreli olup olmadığı.
 
+### Program belgeleri ve Destek Yönetim Sistemi ekleri
+
+Programın belge listesi aynı belgeyi açıkça anlatıyorsa uygulama belgeyi havuza bağlar. Bağ, katalogdaki metni olduğu gibi kullanır. Denetim, katalogda olmayan metni ve tanınmayan kimlikleri yakalar.
+
+Başvuru ekranı programın belge listesini gösterir. Bağlı belge havuzda hazırsa ekran "Bu belgeyi kullanacağım" önerisini gösterir. Kişi düğmeye basınca yalnız açık başvurudaki belge hazır olur. Önceden açılan başvurularda da aynı öneri gösterilir.
+
+Belge ve kanıt listesi, Destek Yönetim Sistemi eklerini adlarıyla gösterir. Her ekin amacı ve resmî indirme bağlantısı vardır. Ekran okuyucu bağlantının yeni sekmede açıldığını söyler.
+
+Uygulama aynı ekleri mevcut Atılım, Marka, Sürdürülebilirlik ve e-ihracat kayıtlarının belge bölümünde gösterir. EK C-2 kurum personeli içindir. EK D kullanıcı yetkisini kaldırmak içindir. EK E başvuru merkezlerini gösterir.
+
 ### Tercih süzgeci
 
 Tercih süzgeci artık fayda türüne bakar. Eski süzgeç programın kategorisine bakıyordu.
@@ -480,7 +490,6 @@ Programın bütün faydaları istenmeyen türdeyse program tercihe uymaz. Örne�
 3. EIC ve Eurostars tavanları Avro ile yazılı. Katalogda para birimi alanı yok. Bu alanı eklemeye karar verin.
 4. TEKMER kaydını iki kayda bölmeye karar verin. Doğrulama bu bölmeyi öneriyor.
 5. 5746 ile 4691 yasağının kapsamına karar verin. Yasak yalnız aynı iş için mi geçerli, kanun bunu söylemiyor.
-6. Programlara ortak belge kimliği bağlanmadı. Bu bağı kurmaya karar verin.
 
 Bu kararların sonucu aşağıdaki bölümdedir. Ürün sahibi kararları 20 Kasım 2026 Cuma günü verdi.
 

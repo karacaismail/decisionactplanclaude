@@ -36,7 +36,7 @@ describe('ortak belgeler', () => {
   })
 
   it('belge metinlerinde sektör ve ülke adı yoktur', () => {
-    for (const b of ORTAK_BELGELER) expect(`${b.ad} ${b.aciklama}`, b.id).not.toMatch(/emlak|gayrimenkul|kaynak kodu|Almanya|Amerika|ABD|İngiltere|Çin/iu)
+    for (const b of ORTAK_BELGELER) expect(`${b.ad} ${b.aciklama}`, b.id).not.toMatch(/emlak|gayrimenkul|kaynak kodu|Almanya|Amerika|ABD|İngiltere|Çin|Türkiye/iu)
   })
 })
 

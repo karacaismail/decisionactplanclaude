@@ -6,9 +6,57 @@
  * Madde kimlikleri kaynaktaki kimliklerdir. Atlanan kimlikler alınmayan maddelerdir.
  * Katalog denetimi: ekVeri.test.ts
  */
-import type { IsoTarih, KanitGrubu } from './tipler'
+import type { IsoTarih, KanitGrubu, KanitMaddesi } from './tipler'
 
 export const KANIT_SON_KONTROL: IsoTarih = '2026-08-12'
+
+export const DYS_SON_KONTROL: IsoTarih = '2026-11-21'
+
+/** Kaynak: Ticaret Bakanlığının DYS sayfası ve genelgesi. */
+export const DYS_BELGELERI: readonly (KanitMaddesi & { indirmeAdresi: string })[] = [
+  {
+    id: 'dysEkA',
+    ad: 'EK A Sistem Kullanım Taahhütnamesi',
+    neden: 'Sisteme kaydolan kişinin kullanım sorumluluklarını bildirir.',
+    indirmeAdresi: 'https://ticaret.gov.tr/data/5e14838b13b876b9e08303fb/EK%20A_DYS.pdf',
+  },
+  {
+    id: 'dysEkB',
+    ad: 'EK B Yararlanıcı Bilgi Formu',
+    neden: 'Sisteme kaydolacak yararlanıcının bilgilerini bildirir.',
+    indirmeAdresi: 'https://ticaret.gov.tr/data/5e1483c613b876b9e0830403/EK%20B_DYS.docx',
+  },
+  {
+    id: 'dysEkC',
+    ad: 'EK C Kullanıcı Yetkilendirme Formu',
+    neden: 'Yararlanıcı adına işlem yapacak kişinin yetkisini belirler.',
+    indirmeAdresi: 'https://ticaret.gov.tr/data/5e1484b213b876b9e0830422/EK%20C%20Kullan%C4%B1c%C4%B1%20Yetkilendirme%20Formu.docx',
+  },
+  {
+    id: 'dysEkC2',
+    ad: 'EK C-2 İç Kullanıcı ve İncelemeci Yetki Talep Formu',
+    neden: 'Kurum personeli bu formla sistem yetkisi ister.',
+    indirmeAdresi: 'https://ticaret.gov.tr/data/6437d01213b8761ce490b214/EK_C2_DYS_IcKullanici_Incelemeci_Yetki_Talep_Formu.docx',
+  },
+  {
+    id: 'dysEkD',
+    ad: 'EK D Yetkilendirilmiş Kullanıcı Azil Formu',
+    neden: 'Daha önce verilmiş kullanıcı yetkisini kaldırır.',
+    indirmeAdresi: 'https://ticaret.gov.tr/data/5e1484cc13b876b9e083042a/EK%20D%20Yetkilendirilmi%C5%9F%20Kullan%C4%B1c%C4%B1%20Azil%20Formu.docx',
+  },
+  {
+    id: 'dysEkE',
+    ad: 'EK E Başvuru Merkezleri',
+    neden: 'Başvurunun hangi ihracatçı birliğine gönderileceğini gösterir.',
+    indirmeAdresi: 'https://ticaret.gov.tr/data/5e14851f13b876b9e0830435/DYS_EK_E_v07122021.pdf',
+  },
+]
+
+const DYS_PROGRAMLARI = new Set(['tb10962Atilim', 'tb10962Marka', 'tb10962Surdurulebilirlik', 'tbEIhracat'])
+
+export function programDysBelgeleri(programId: string) {
+  return DYS_PROGRAMLARI.has(programId) ? DYS_BELGELERI : []
+}
 
 export const KANIT_GRUPLARI: readonly KanitGrubu[] = [
   {
@@ -79,7 +127,7 @@ export const KANIT_GRUPLARI: readonly KanitGrubu[] = [
       { id: 'k32', ad: 'Kurumdan alınmış yazılı ön sınıflandırma görüşü', neden: 'Hizmet ihracatı desteğinde işinizin hangi sınıfa girdiğini gösterir.' },
       { id: 'k33', ad: 'Yabancı müşteri sözleşmesi, faturası ve tahsilat kaydı', neden: 'Yurt dışına hizmet sattığınızı ve parasını aldığınızı gösterir.' },
       { id: 'k34', ad: 'Hizmetin yurt dışında kullanıldığını gösteren belge', neden: 'Hizmetin yurt dışındaki müşteriye ulaştığını gösterir.' },
-      { id: 'k36', ad: 'Yurt içi marka tescil belgesi', neden: "Markanızın Türkiye'de resmî olarak kayıtlı olduğunu gösterir." },
+      { id: 'k36', ad: 'Yurt içi marka tescil belgesi', neden: "Markanın yurt içi tescilini gösterir." },
     ],
   },
   {
@@ -100,5 +148,10 @@ export const KANIT_GRUPLARI: readonly KanitGrubu[] = [
       { id: 'k43', ad: 'Elektronik ticaret bilgi sistemi kaydı', neden: 'Elektronik ticaret yapan işletmenin resmî kaydını gösterir.' },
       { id: 'k44', ad: 'Şirketle bağı olan tarafların listesi', neden: 'Siparişe dayalı çağrılarda müşteri sizinle bağı olan bir şirket olmamalıdır.' },
     ],
+  },
+  {
+    id: 'dys',
+    ad: 'Destek Yönetim Sistemi belgeleri',
+    maddeler: DYS_BELGELERI,
   },
 ]

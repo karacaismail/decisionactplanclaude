@@ -20,8 +20,8 @@ describe('ek veri denetimi', () => {
   })
 
   it('kaynaktan alınan madde sayıları belgedeki sayılarla aynıdır', () => {
-    expect(KANIT_GRUPLARI).toHaveLength(9)
-    expect(KANIT_GRUPLARI.flatMap((g) => g.maddeler)).toHaveLength(36)
+    expect(KANIT_GRUPLARI).toHaveLength(10)
+    expect(KANIT_GRUPLARI.flatMap((g) => g.maddeler)).toHaveLength(42)
     // Kaynaktaki 14 gidere kira ve hammadde eklendi. Bu ikisinin katalogda karşılığı yoktur.
     expect(GIDER_KALEMLERI).toHaveLength(16)
     expect(SOZLUK).toHaveLength(26)

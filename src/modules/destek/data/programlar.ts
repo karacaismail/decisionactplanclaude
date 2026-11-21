@@ -11,6 +11,6 @@
  */
 import KATALOG from './katalog.json'
 import { katalogOlustur } from './katalog'
-import type { KatalogKaydi, Program } from './tipler'
+import type { KatalogKaydi } from './tipler'
 
-export const PROGRAMLAR: readonly Program[] = katalogOlustur(KATALOG as unknown as readonly KatalogKaydi[])
+export const PROGRAMLAR = katalogOlustur(KATALOG as unknown as readonly KatalogKaydi[])
