@@ -444,7 +444,11 @@ Resmî kaynak süreyi yazıyorsa katalog süreyi kaydeder. Süre kaydı sürenin
 
 Katalog yalnız resmî alıntısı olan çifti kural yapar. On bir çiftin resmî alıntısı vardır. Öteki çiftlerde "Bilinmiyor. Kuruma sorun." yazar.
 
-5746 sayılı Kanun ile 4691 sayılı Kanun geçici 2. madde "Birlikte kullanılamaz" olur. Dayanak 5746 sayılı Kanunun 3. maddesinin 5. fıkrasıdır. Kanun bu yasağın yalnız aynı iş için mi geçerli olduğunu söylemiyor. Bu soruyu kuruma sorun.
+5746 sayılı Kanunun birlikte kullanım hükmü 4. maddenin 5. fıkrasındadır.
+Teknoloji Geliştirme Bölgeleri Uygulama Yönetmeliği aynı proje sınırını açıklar.
+Farklı projeler için otomatik izin sonucu çıkmaz.
+İşletme Gelir İdaresinden yazılı görüş ister ve mali müşavirine danışır.
+Dayanaklar [birlikte kullanım araştırmasında](arastirma/5746-4691.md) durur.
 
 Katalog alıntısız kuralı denetimde reddeder.
 
@@ -479,6 +483,92 @@ Programın bütün faydaları istenmeyen türdeyse program tercihe uymaz. Örne�
 2. Eximbank kaydının adı Eximbank listesinde yok. Kaydın adına karar verin.
 3. EIC ve Eurostars tavanları Avro ile yazılı. Katalogda para birimi alanı yok. Bu alanı eklemeye karar verin.
 4. TEKMER kaydını iki kayda bölmeye karar verin. Doğrulama bu bölmeyi öneriyor.
-5. 5746 ile 4691 yasağının kapsamına karar verin. Yasak yalnız aynı iş için mi geçerli, kanun bunu söylemiyor.
+5. Konsey planının G.5 kararı kapsam araştırmasını istedi. Seçim ekranı araştırmaya göre aynı proje kapsamını sorar. Ekran kişiyi Gelir İdaresine ve mali müşavire yönlendirir.
 6. Programlara ortak belge kimliği bağlanmadı. Bu bağı kurmaya karar verin.
+
+## Beş adımda destek seçimi
+
+Bu bölüm 21 Kasım 2026 Cumartesi günü eklendi.
+"Destek seçimi" ekranının adresi `/destek/secim` olur.
+Ekran "Destek ve teşvik" menüsünde durur. Ekran plan istemez.
+
+1. Kişi işletme bilgilerini yazar. Temel bölüm en çok beş soru sorar.
+2. Kişi giderlerini, aradığı faydaları ve tercihlerini seçer.
+3. Kişi sonuçları ve her koşulun nedenini inceler.
+4. Kişi programları seçer. Kaynaklı çakışmada son seçimi kişi yapar.
+5. Kişi özeti ve kuruma soracağı soruları okur.
+
+Motor mevcut profil, eşleşme, gider ve birlikte kullanım kodunu kullanır.
+Motor puan vermez. Motor tutar hesaplamaz veya para birimini çevirmez.
+Motor denetleyemediği koşula "Bilinmiyor" yazar. Bilinmeyen koşul "Uygun" sonucu vermez.
+Sonuçlar "Uygun", "Belki" ve "Uygun değil" gruplarında görünür.
+
+Kişinin seçtiği her gider programda ayrı denetlenir.
+Program seçilen gideri açıkça dışlıyorsa bu ihtiyaç için "Uygun değil" olur.
+Giderin katalogda karşılığı yoksa motor "Belki" sonucunu korur.
+Fayda, kredi ve ortaklık tercihleri yalnız programların sırasını değiştirir.
+Bu tercihler uygunluk koşulu sayılmaz.
+
+Kaynaklı dışlama ilişkisi iki programı seçim grubu yapar.
+Kişi bir programı seçince diğer seçenek bu seçim için kapanır.
+Ekran kapanma nedenini ve kaynağını gösterir.
+Kişi diğer programı seçerse önceki seçimi kaldırır.
+Motor iki ayrı ilişkiden yeni bir yasak çıkarmaz.
+Kaynak yoksa ekranda "Bilinmiyor. Kuruma sorun." yazar.
+
+5746 ve 4691 ilişkisi aynı proje kapsamında ele alınır.
+Kişi proje kapsamını söylemeden motor diğer programı kapatmaz.
+Farklı projeler için birlikte kullanım bilinmiyor olarak kalır.
+Ekran kişiyi Gelir İdaresine ve mali müşavire yönlendirir.
+Kişi kapsamı değiştirirse çelişen eski seçimler kendiliğinden silinmez.
+Kişi çakışmayı çözmeden başvuru ekleyemez.
+
+### Kayıt ve başvuru
+
+Adım, ihtiyaçlar ve seçimler destek deposunda `<yer>/secim` anahtarına yazılır.
+Profil mevcut `<yer>/profil` anahtarında kalır.
+Plan açıksa yer planın kimliğidir. Plan yoksa yer `_plansiz` olur.
+Plan açılması plansız seçimleri kendiliğinden taşımaz.
+Destek kaydı planın kararlarını, sürümünü ve bütçesini değiştirmez.
+Planın yedeği plan kapsamındaki seçim kaydını da taşır.
+
+Ekran kaydın başarısız olduğunu açıkça söyler.
+Kaydedilemeyen bilgi ekranda kalır. Kişi kaydı yeniden deneyebilir.
+Adım değişince odak yeni adımın başlığına gider.
+Geri dönüş ve sayfa yenileme kayıtlı cevapları korur.
+
+Plan açıksa özette "Başvuru listeme ekle" düğmesi görünür.
+Kişi birden fazla program seçtiyse ekleyeceği programı ayrıca seçer.
+Ekran mevcut başvuru bileşenini kullanır.
+Bu bileşen önce işin destek olmadan yapılıp yapılmayacağını sorar.
+Aynı program başvuru listesine iki kez eklenmez.
+
+### Arayüz ve kontrol komutları
+
+Ekran ortak Outfit yazı tipini ve tasarım tokenlarını kullanır.
+Gövde metni 16 CSS piksel olur. Okunabilir metin 14 CSS piksel altına inmez.
+Dokunma alanı en az 44 CSS piksel olur.
+Klavye odağı ortak, çevrelemeyen göstergeyi kullanır.
+Açılır menüler Ant Design bileşenidir. Hareket ortak tokenları kullanır.
+Hareket azaltma tercihi korunur. İlk kontrol 320 CSS pikselde yapılır.
+Katalog ayrı JSON dosyası olarak yüklenir. Yeni bağımlılık yoktur.
+Gider eşleşmeleri de ayrı JSON dosyasında durur.
+Bu tablo yalnız "Gider rehberi" veya "Destek seçimi" açılınca iner.
+Profil soruları mevcut eşleşme ekranıyla ortak bileşeni kullanır.
+
+Ana kontroller sırasıyla çalışır:
+
+```sh
+npm run lint
+npm run test:unit
+npm run build
+PW_PORT=5703 PLAYWRIGHT_PORT=5703 npx --no-install playwright test tests/secim.spec.ts --project=chromium-320 --project=chromium-1280 --project=webkit-390
+```
+
+Motor testleri `src/modules/destek/motor/secim.test.ts` dosyasındadır.
+Kayıt testleri `src/modules/destek/secimDeposu.test.ts` dosyasındadır.
+Tarayıcı testleri `tests/secim.spec.ts` dosyasındadır.
+Odak kontrolü `tests/uyarlanir/focus-audit.ts` dosyasını kullanır.
+Testler beş işletme profilini ve planın değişmediğini denetler.
+Gerçek okurla denenmedi. Kritik seçim metni için gerçek okur denemesi önerilir.
 

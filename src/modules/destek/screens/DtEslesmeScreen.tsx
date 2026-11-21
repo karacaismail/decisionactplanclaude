@@ -1,7 +1,8 @@
 import '@/styles/ekran/DtEslesmeScreen.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { Button, Checkbox, InputNumber, Radio, Select } from 'antd'
+import { Button, Checkbox } from 'antd'
+import { DtProfilAlani } from '../components/DtProfilAlani'
 import { PageHeader } from '@/components/PageHeader'
 import { DtTerimler } from '../components/DtTerimler'
 import { DtUyari } from '../components/DtUyari'
@@ -16,7 +17,7 @@ import {
 import { eslestirHepsi, netlestirmeSorulari, sonucNotu, tercihSirala, tercihUymuyor, type Eslesme, type EslesmeGruplari } from '../motor/eslestir'
 import { gecerliDurum } from '../motor/tazelik'
 import {
-  akisiGuncelle, BILMIYORUM, EN_ESKI_KURULUS_YILI, IHRACAT_DURUMLARI, ILLER, ISLETME_TURLERI, KURUCU_DURUMLARI, KURULUS_DURUMLARI, NACE_BOLUMLERI, OLCEKLER,
+  akisiGuncelle, BILMIYORUM, NACE_BOLUMLERI,
   profilDoluMu, sorulacaklar, SORU_SIRASI, tarihSorulur,
   type Alan, type DestekProfili, type DestekTercihi, type IhracatDurumu, type IsletmeTuru, type KurucuDurumu, type KurulusDurumu, type NaceHarfi, type Olcek,
 } from '../motor/profil'
@@ -66,79 +67,6 @@ function taslakGecerli(alan: Alan, t: Taslak): boolean {
   return true
 }
 
-/** Tek sorunun denetimi. Her soru ayrı ekranda gelir. */
-function SoruAlani({ alan, taslak, setTaslak, bugun }: { alan: Alan; taslak: Taslak; setTaslak: (t: Taslak) => void; bugun: string }) {
-  const [buYil, buAy] = bugun.split('-').map(Number)
-  const yillar = useMemo(() => Array.from({ length: buYil - EN_ESKI_KURULUS_YILI + 1 }, (_, i) => buYil - i), [buYil])
-  switch (alan) {
-    case 'kurulus': {
-      const k = (taslak && taslak !== BILMIYORUM ? taslak : {}) as { yil?: number; ay?: number }
-      return (
-        <div className="dt-eslesme-alanlar">
-          <div className="dt-eslesme-alan">
-            <label htmlFor="dt-soru-yil">Kuruluş yılı</label>
-            <Select<number> id="dt-soru-yil" value={k.yil} placeholder="Yıl seçin" showSearch optionFilterProp="label" notFoundContent="Eşleşen yıl yok." options={yillar.map((y) => ({ value: y, label: String(y) }))} onChange={(yil) => setTaslak(k.ay && (yil < buYil || k.ay <= buAy) ? { yil, ay: k.ay } : { yil })} />
-          </div>
-          <div className="dt-eslesme-alan">
-            <label htmlFor="dt-soru-ay">Kuruluş ayı</label>
-            <Select<number> id="dt-soru-ay" value={k.ay ?? 0} virtual={false} options={[{ value: 0, label: 'Ayı bilmiyorum' }, ...AYLAR.map((ad, i) => ({ value: i + 1, label: ad, disabled: k.yil === buYil && i + 1 > buAy }))]} onChange={(ay) => setTaslak(k.yil ? (ay ? { yil: k.yil, ay } : { yil: k.yil }) : undefined)} disabled={!k.yil} />
-          </div>
-        </div>
-      )
-    }
-    case 'calisan':
-      return (
-        <div className="dt-eslesme-alan">
-          <label htmlFor="dt-soru-calisan">Sigortalı çalışan sayısı</label>
-          <InputNumber<number> id="dt-soru-calisan" min={0} max={1_000_000} precision={0} inputMode="numeric" value={typeof taslak === 'number' ? taslak : null} onChange={(n) => setTaslak(n === null ? undefined : n)} />
-        </div>
-      )
-    case 'faaliyet':
-      return (
-        <div className="dt-eslesme-alan">
-          <label htmlFor="dt-soru-faaliyet">İş kolu</label>
-          <Select<NaceHarfi[]> id="dt-soru-faaliyet" mode="multiple" virtual={false} placeholder="İş kolu seçin" showSearch optionFilterProp="label" notFoundContent="Eşleşen iş kolu yok." value={Array.isArray(taslak) ? (taslak as NaceHarfi[]) : []} options={NACE_BOLUMLERI.map((n) => ({ value: n.harf, label: `${n.harf}. ${n.ad}` }))} onChange={(v) => setTaslak(v.length ? v : undefined)} />
-        </div>
-      )
-    case 'kurulusDurumu':
-      return (
-        <Radio.Group className="dt-eslesme-secenekler" aria-labelledby="dt-soru-baslik" value={taslak} onChange={(e) => setTaslak(e.target.value as KurulusDurumu)} options={KURULUS_DURUMLARI.map((d) => ({ value: d, label: KURULUS_DURUMU_ADI[d] }))} />
-      )
-    case 'olcek':
-      return (
-        <Radio.Group className="dt-eslesme-secenekler" aria-labelledby="dt-soru-baslik" value={taslak} onChange={(e) => setTaslak(e.target.value as Olcek)} options={OLCEKLER.map((o) => ({ value: o, label: OLCEK_ADI[o] }))} />
-      )
-    case 'isletmeTuru':
-      return (
-        <Radio.Group className="dt-eslesme-secenekler" aria-labelledby="dt-soru-baslik" value={taslak} onChange={(e) => setTaslak(e.target.value as IsletmeTuru)} options={ISLETME_TURLERI.map((t) => ({ value: t, label: ISLETME_TURU_ADI[t] }))} />
-      )
-    case 'ihracat':
-      return (
-        <Radio.Group className="dt-eslesme-secenekler" aria-labelledby="dt-soru-baslik" value={taslak} onChange={(e) => setTaslak(e.target.value as IhracatDurumu)} options={IHRACAT_DURUMLARI.map((d) => ({ value: d, label: IHRACAT_ADI[d] }))} />
-      )
-    case 'kosgeb':
-    case 'arge':
-      return (
-        <Radio.Group className="dt-eslesme-secenekler" aria-labelledby="dt-soru-baslik" value={taslak} onChange={(e) => setTaslak(e.target.value as 'evet' | 'hayir')} options={[{ value: 'evet', label: 'Evet' }, { value: 'hayir', label: 'Hayır' }]} />
-      )
-    case 'kurucu': {
-      const secili = Array.isArray(taslak) ? (taslak as KurucuDurumu[]) : []
-      return (
-        <div className="dt-eslesme-secenekler" role="group" aria-labelledby="dt-soru-baslik">
-          <Checkbox.Group className="dt-eslesme-secenekler" value={secili} onChange={(v) => setTaslak(v as KurucuDurumu[])} options={KURUCU_DURUMLARI.map((k) => ({ value: k, label: KURUCU_ADI[k] }))} />
-          <Checkbox checked={Array.isArray(taslak) && secili.length === 0} onChange={(e) => setTaslak(e.target.checked ? [] : undefined)}>Hiçbiri</Checkbox>
-        </div>
-      )
-    }
-    case 'il':
-      return (
-        <div className="dt-eslesme-alan">
-          <label htmlFor="dt-soru-il">İl</label>
-          <Select<string> id="dt-soru-il" value={typeof taslak === 'string' && taslak !== BILMIYORUM ? taslak : undefined} placeholder="İl seçin" showSearch optionFilterProp="label" notFoundContent="Eşleşen il yok." options={ILLER.map((il) => ({ value: il, label: il }))} onChange={(il) => setTaslak(il)} />
-        </div>
-      )
-  }
-}
 
 function Sihirbaz({ mod, profil, bugun, odakla, cevapla, geri }: { mod: Extract<Mod, { tur: 'soru' }>; profil: DestekProfili; bugun: string; odakla: boolean; cevapla: (alan: Alan, deger: DestekProfili[Alan]) => void; geri: () => void }) {
   const alan = mod.sorular[mod.i]
@@ -154,7 +82,7 @@ function Sihirbaz({ mod, profil, bugun, odakla, cevapla, geri }: { mod: Extract<
     <section className="dt-eslesme-sihirbaz" aria-labelledby="dt-soru-baslik">
       <h2 id="dt-soru-baslik" ref={baslik} tabIndex={-1}>{soru.baslik}</h2>
       <p>{soru.aciklama}</p>
-      <SoruAlani alan={alan} taslak={taslak} setTaslak={setTaslak} bugun={bugun} />
+      <DtProfilAlani alan={alan} taslak={taslak} setTaslak={setTaslak} bugun={bugun} />
       <div className="dt-eslesme-eylemler">
         <Button type="primary" disabled={!taslakGecerli(alan, taslak)} onClick={() => cevapla(alan, taslak)}>{son ? 'Sonucu gösterin' : 'Devam'}</Button>
         <Button onClick={() => cevapla(alan, BILMIYORUM)}>Bilmiyorum</Button>

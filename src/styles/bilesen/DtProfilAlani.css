@@ -1,0 +1,8 @@
+.dt-profil-alanlar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); min-inline-size: 0; }
+.dt-profil-alan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-label); min-inline-size: 0; max-inline-size: 32rem; }
+.dt-profil-alan label { font-size: var(--font-body); font-weight: var(--weight-strong); }
+.dt-profil-alan .ant-select, .dt-profil-alan .ant-input-number { inline-size: 100%; }
+.dt-profil-secenekler { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; }
+.dt-profil-secenekler .ant-radio-wrapper, .dt-profil-secenekler .ant-checkbox-wrapper { display: flex; align-items: center; min-block-size: var(--target-touch); margin-inline-end: 0; font-size: var(--font-body); }
+
+.dt-profil-alan .ant-select-dropdown { max-inline-size: 100%; }

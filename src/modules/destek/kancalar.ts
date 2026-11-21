@@ -8,8 +8,9 @@ import { use, useCallback, useEffect, useState } from 'react'
 import { subscribeModuleChanges } from '@/platform/broadcast'
 import { useCurrentPlanView } from '@/platform/planSource'
 import katalogAdresi from './data/katalog.json?url'
+import giderAdresi from './data/giderEslesmeleri.json?url'
 import { katalogOlustur } from './data/katalog'
-import type { KatalogKaydi, Program } from './data/tipler'
+import type { GiderEslesme, KatalogKaydi, Program } from './data/tipler'
 import { basvurulariYukle, giderBaglariYukle, havuzYukle, MODUL_ID, PLANSIZ, profilYukle } from './depo'
 import type { BelgeHavuzu } from './motor/belgeHavuzu'
 import type { Basvuru } from './motor/basvuru'
@@ -18,12 +19,26 @@ import type { DestekProfili } from './motor/profil'
 import { bugunIso } from './motor/tazelik'
 
 let katalog: Promise<readonly Program[]> | undefined
+let giderler: Promise<readonly GiderEslesme[]> | undefined
+
+async function jsonYukle(adres: string): Promise<unknown> {
+  const yanit = await fetch(adres)
+  if (!yanit.ok) throw new Error(`Veri indirilemedi. Durum: ${yanit.status}.`)
+  return yanit.json()
+}
+
+/** Büyük gider tablosu yalnız gider rehberi veya seçim ekranında iner. */
+export function useGiderEslesmeleri(): readonly GiderEslesme[] {
+  giderler ??= jsonYukle(giderAdresi).then((v) => {
+    if (!Array.isArray(v) || !v.every((e) => e && typeof e.giderId === 'string' && typeof e.programId === 'string' && typeof e.kanitMetni === 'string' && ['uygun', 'haric'].includes(e.tur))) throw new Error('Gider tablosu bozuk.')
+    return v as GiderEslesme[]
+  }).catch((error: unknown) => { giderler = undefined; throw error })
+  return use(giderler)
+}
 
 /** Kataloğu bir kez yükler. Yükleme hata verirse sonraki istek yeniden dener. */
 export function katalogYukle(): Promise<readonly Program[]> {
-  katalog ??= fetch(katalogAdresi).then(async (yanit) => {
-    if (!yanit.ok) throw new Error(`Katalog indirilemedi. Durum: ${yanit.status}.`)
-    const veri: unknown = await yanit.json()
+  katalog ??= jsonYukle(katalogAdresi).then((veri) => {
     if (!Array.isArray(veri)) throw new Error('Katalog dosyası bozuk.')
     return katalogOlustur(veri as KatalogKaydi[])
   }).catch((error: unknown) => {

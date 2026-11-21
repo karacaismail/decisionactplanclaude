@@ -6,9 +6,8 @@ import { PageHeader } from '@/components/PageHeader'
 import { DtKontrolTarihi } from '../components/DtKontrolTarihi'
 import { DtTerimBaglantisi } from '../components/DtTerimBaglantisi'
 import { DtUyari } from '../components/DtUyari'
-import { GIDER_ESLESMELERI } from '../data/giderEslesmeleri'
 import { GIDER_KALEMLERI, GIDER_SON_KONTROL } from '../data/giderler'
-import { useBugun, useKatalog } from '../kancalar'
+import { useBugun, useGiderEslesmeleri, useKatalog } from '../kancalar'
 import { GIDER_KARSILIK_YOK } from '../metinler'
 import { giderAdaylari, type GiderAdayi } from '../motor/gider'
 
@@ -37,10 +36,11 @@ function ProgramListesi({ liste }: { liste: GiderAdayi[] }) {
  */
 export default function DtGiderlerScreen() {
   const programlar = useKatalog()
+  const giderEslesmeleri = useGiderEslesmeleri()
   const bugun = useBugun()
   const [params, setParams] = useSearchParams()
   const secili = GIDER_KALEMLERI.find((g) => g.id === params.get('kalem'))
-  const { adaylar: bulunan, haric } = secili ? giderAdaylari(secili.id, GIDER_ESLESMELERI, programlar) : { adaylar: [], haric: [] }
+  const { adaylar: bulunan, haric } = secili ? giderAdaylari(secili.id, giderEslesmeleri, programlar) : { adaylar: [], haric: [] }
 
   return (
     <div className="page dt-giderler">
