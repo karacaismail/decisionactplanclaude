@@ -1,0 +1,29 @@
+/* Seçim akışı ortak marka, odak ve hareket tokenlarını kullanır. */
+.dt-secim { min-inline-size: 0; }
+.dt-secim h2, .dt-secim h3, .dt-secim h4 { margin: 0; font-weight: var(--weight-strong); line-height: var(--line-body); }
+.dt-secim h2 { font-size: var(--font-section-title); }
+.dt-secim h3, .dt-secim h4 { font-size: var(--font-subsection-title); }
+.dt-secim p, .dt-secim li, .dt-secim label { font-size: var(--font-body); line-height: var(--line-body); }
+.dt-secim p { margin: 0; }
+.dt-secim .dt-secim-ilerleme { font-weight: var(--weight-strong); }
+.dt-secim .dt-secim-kayit { color: var(--color-text-secondary); }
+.dt-secim .dt-secim-sorular, .dt-secim .dt-secim-kutular, .dt-secim .dt-secim-gruplar, .dt-secim .dt-secim-ozet, .dt-secim .dt-secim-kosullar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); min-inline-size: 0; }
+.dt-secim .dt-secim-alan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-label); min-inline-size: 0; }
+.dt-secim .dt-secim-alan label { font-weight: var(--weight-strong); }
+.dt-secim .dt-secim-alan .ant-select { inline-size: 100%; min-inline-size: 0; }
+.dt-secim .dt-secim-bolum { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); min-inline-size: 0; }
+.dt-secim .dt-secim-programlar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); padding: 0; margin: 0; list-style: none; }
+.dt-secim .dt-secim-programlar > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-label); padding: var(--padding-panel); background: var(--color-surface-work); border-radius: var(--radius-panel); min-inline-size: 0; }
+.dt-secim .ant-checkbox-wrapper { min-block-size: var(--target-touch); margin-inline-end: 0; display: flex; align-items: center; font-size: var(--font-body); }
+.dt-secim .ant-checkbox-wrapper > span:last-child { min-inline-size: 0; white-space: normal; }
+.dt-secim .ant-btn { min-block-size: var(--target-touch); block-size: auto; white-space: normal; }
+.dt-secim .ant-btn > span { white-space: normal; }
+.dt-secim .ant-collapse { min-inline-size: 0; }
+.dt-secim .ant-collapse-header { min-block-size: var(--target-touch); }
+.dt-secim .ant-collapse-header-text { min-inline-size: 0; }
+.dt-secim .dt-secim-kosullar a { display: inline-flex; align-items: center; min-block-size: var(--target-touch); min-inline-size: var(--target-touch); }
+.dt-secim .dt-secim-kosullar ul, .dt-secim .dt-secim-ozet ul { padding-inline-start: var(--space-6); margin: 0; }
+.dt-secim .dt-secim-kosullar li + li { margin-block-start: var(--gap-content); }
+.dt-secim .dt-secim-eylemler { display: flex; flex-wrap: wrap; gap: calc(var(--gap-control) + var(--focus-marker-width) + var(--focus-marker-inset)); }
+.dt-secim .dt-secim-eylemler .ant-btn { flex: 1; }
+.dt-secim-acilir .ant-select-item-option-content { white-space: normal; }

@@ -1,0 +1,380 @@
+[
+  {
+    "giderId": "argePersonel",
+    "programId": "tubitak1501",
+    "tur": "uygun",
+    "kanitMetni": "Ar-Ge personelinin aylık giderleri"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "tubitak1507",
+    "tur": "uygun",
+    "kanitMetni": "Ar-Ge personelinin aylık giderleri"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "tubitak1707",
+    "tur": "uygun",
+    "kanitMetni": "Müşteri için yapılan Ar-Ge işinin personel giderleri"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "tubitak1711",
+    "tur": "uygun",
+    "kanitMetni": "Yapay zekâ Ar-Ge personelinin aylık giderleri"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Personel"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "kanun5746",
+    "tur": "uygun",
+    "kanitMetni": "Uygun Ar-Ge, tasarım ve destek personelinin primleri"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "haric",
+    "kanitMetni": "Personel ve pazarlama giderleri"
+  },
+  {
+    "giderId": "argePersonel",
+    "programId": "yatirimTesvik",
+    "tur": "haric",
+    "kanitMetni": "Personel giderleri"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Personel"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "sgk4447",
+    "tur": "uygun",
+    "kanitMetni": "Yeni çalışanların işveren sigorta primi"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "asgariUcretDestegi",
+    "tur": "uygun",
+    "kanitMetni": "Bordrodaki prim gideri"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "tubitak1501",
+    "tur": "haric",
+    "kanitMetni": "Satış, pazarlama, çağrı merkezi ve genel yönetim personeli"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "haric",
+    "kanitMetni": "Personel ve pazarlama giderleri"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "yatirimTesvik",
+    "tur": "haric",
+    "kanitMetni": "Personel giderleri"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "argeMerkezi",
+    "tur": "haric",
+    "kanitMetni": "Satış, pazarlama, operasyon ve genel yönetim personeli"
+  },
+  {
+    "giderId": "argeDisiPersonel",
+    "programId": "kanun5746",
+    "tur": "haric",
+    "kanitMetni": "Ar-Ge dışı personel"
+  },
+  {
+    "giderId": "yurtIciPazarlama",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Pazarlama ve tasarım"
+  },
+  {
+    "giderId": "yurtIciPazarlama",
+    "programId": "tubitak1507",
+    "tur": "haric",
+    "kanitMetni": "Pazarlama ve satış giderleri"
+  },
+  {
+    "giderId": "yurtIciPazarlama",
+    "programId": "tubitak1707",
+    "tur": "haric",
+    "kanitMetni": "Satış ve pazarlama"
+  },
+  {
+    "giderId": "yurtIciPazarlama",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "haric",
+    "kanitMetni": "Personel ve pazarlama giderleri"
+  },
+  {
+    "giderId": "yurtIciPazarlama",
+    "programId": "tb10962Atilim",
+    "tur": "haric",
+    "kanitMetni": "Türkiye'deki pazarlama giderleri"
+  },
+  {
+    "giderId": "yurtIciPazarlama",
+    "programId": "yatirimTesvik",
+    "tur": "haric",
+    "kanitMetni": "Pazarlama giderleri"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Pazarlama ve tasarım"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "tb10962Atilim",
+    "tur": "uygun",
+    "kanitMetni": "Yurt dışına yönelik reklam, tanıtım ve pazarlama"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "tb10962Marka",
+    "tur": "uygun",
+    "kanitMetni": "Markayı yurt dışında tanıtma giderleri"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "tubitak1507",
+    "tur": "haric",
+    "kanitMetni": "Pazarlama ve satış giderleri"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "tubitak1707",
+    "tur": "haric",
+    "kanitMetni": "Satış ve pazarlama"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "haric",
+    "kanitMetni": "Personel ve pazarlama giderleri"
+  },
+  {
+    "giderId": "yurtDisiPazarlama",
+    "programId": "yatirimTesvik",
+    "tur": "haric",
+    "kanitMetni": "Pazarlama giderleri"
+  },
+  {
+    "giderId": "barindirma",
+    "programId": "tb10962Atilim",
+    "tur": "uygun",
+    "kanitMetni": "Sunucu barındırma"
+  },
+  {
+    "giderId": "yazilimLisansi",
+    "programId": "tubitak1501",
+    "tur": "uygun",
+    "kanitMetni": "Proje kapsamındaki alet, teçhizat, yazılım ve yayın alımları"
+  },
+  {
+    "giderId": "yazilimLisansi",
+    "programId": "tubitak1507",
+    "tur": "uygun",
+    "kanitMetni": "Proje ekipmanı ve yazılım"
+  },
+  {
+    "giderId": "yazilimLisansi",
+    "programId": "tubitak1707",
+    "tur": "uygun",
+    "kanitMetni": "Proje ekipmanı ve yazılım"
+  },
+  {
+    "giderId": "yazilimLisansi",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Yazılım"
+  },
+  {
+    "giderId": "yazilimLisansi",
+    "programId": "tb10962Atilim",
+    "tur": "uygun",
+    "kanitMetni": "Yazılım lisansı (hizmet sınıfına bağlıdır)"
+  },
+  {
+    "giderId": "capex",
+    "programId": "tubitak1501",
+    "tur": "uygun",
+    "kanitMetni": "Proje kapsamındaki alet, teçhizat, yazılım ve yayın alımları"
+  },
+  {
+    "giderId": "capex",
+    "programId": "tubitak1507",
+    "tur": "uygun",
+    "kanitMetni": "Proje ekipmanı ve yazılım"
+  },
+  {
+    "giderId": "capex",
+    "programId": "tubitak1707",
+    "tur": "uygun",
+    "kanitMetni": "Proje ekipmanı ve yazılım"
+  },
+  {
+    "giderId": "capex",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Makine, teçhizat ve kalıp"
+  },
+  {
+    "giderId": "capex",
+    "programId": "kosgebKapasite",
+    "tur": "uygun",
+    "kanitMetni": "Büyüme yatırımı ve altyapı"
+  },
+  {
+    "giderId": "capex",
+    "programId": "yatirimTesvik",
+    "tur": "uygun",
+    "kanitMetni": "Sabit yatırım giderleri"
+  },
+  {
+    "giderId": "capex",
+    "programId": "hit30",
+    "tur": "uygun",
+    "kanitMetni": "Büyük ölçekli sabit yatırım"
+  },
+  {
+    "giderId": "markaTescilGider",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Fikri mülkiyet"
+  },
+  {
+    "giderId": "markaTescilGider",
+    "programId": "kosgebIsletmeGelistirme",
+    "tur": "uygun",
+    "kanitMetni": "Marka ve patent tescil ücretleri"
+  },
+  {
+    "giderId": "yurtDisiTescil",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Fikri mülkiyet"
+  },
+  {
+    "giderId": "yurtDisiTescil",
+    "programId": "tb10962Atilim",
+    "tur": "uygun",
+    "kanitMetni": "Yurt dışında marka ve patent tescili ve koruması"
+  },
+  {
+    "giderId": "belgelendirme",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Belgelendirme ve test"
+  },
+  {
+    "giderId": "belgelendirme",
+    "programId": "kosgebIsletmeGelistirme",
+    "tur": "uygun",
+    "kanitMetni": "Belgelendirme ve sertifikasyon"
+  },
+  {
+    "giderId": "belgelendirme",
+    "programId": "tb10962Atilim",
+    "tur": "uygun",
+    "kanitMetni": "Belge, sertifika ve akreditasyon"
+  },
+  {
+    "giderId": "belgelendirme",
+    "programId": "tb10962Surdurulebilirlik",
+    "tur": "uygun",
+    "kanitMetni": "Belge, sertifika, akreditasyon"
+  },
+  {
+    "giderId": "testAnaliz",
+    "programId": "tubitak1501",
+    "tur": "uygun",
+    "kanitMetni": "Ar-Ge için test, analiz ve altyapı hizmetleri"
+  },
+  {
+    "giderId": "testAnaliz",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Belgelendirme ve test"
+  },
+  {
+    "giderId": "testAnaliz",
+    "programId": "kosgebIsletmeGelistirme",
+    "tur": "uygun",
+    "kanitMetni": "Test ve analiz"
+  },
+  {
+    "giderId": "danismanlik",
+    "programId": "tubitak1501",
+    "tur": "uygun",
+    "kanitMetni": "Ar-Ge için hizmet ve danışmanlık alımı. Bu gider sınırlıdır."
+  },
+  {
+    "giderId": "danismanlik",
+    "programId": "kosgebGirisimciA",
+    "tur": "uygun",
+    "kanitMetni": "Eğitim, danışmanlık ve rehberlik"
+  },
+  {
+    "giderId": "danismanlik",
+    "programId": "kosgebIsletmeGelistirme",
+    "tur": "uygun",
+    "kanitMetni": "Teknik ve dijital dönüşüm danışmanlığı"
+  },
+  {
+    "giderId": "danismanlik",
+    "programId": "tb10962Surdurulebilirlik",
+    "tur": "uygun",
+    "kanitMetni": "Danışmanlık ve denetim"
+  },
+  {
+    "giderId": "egitimDonemiUcret",
+    "programId": "iskurIep",
+    "tur": "uygun",
+    "kanitMetni": "Eğitim süresince katılımcının ücreti ve sigorta primi"
+  },
+  {
+    "giderId": "yapayZekaAltyapi",
+    "programId": "tubitak1711",
+    "tur": "uygun",
+    "kanitMetni": "Model geliştirme ve veri altyapısı"
+  },
+  {
+    "giderId": "yapayZekaAltyapi",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "uygun",
+    "kanitMetni": "Yüksek güçlü bilgi işlem hizmeti"
+  },
+  {
+    "giderId": "yapayZekaAltyapi",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "uygun",
+    "kanitMetni": "Güvenli veri depolama"
+  },
+  {
+    "giderId": "yapayZekaAltyapi",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "uygun",
+    "kanitMetni": "Yapay zekâ veri merkezi hizmetleri"
+  },
+  {
+    "giderId": "yapayZekaAltyapi",
+    "programId": "kosgebYapayZekaKredisi",
+    "tur": "uygun",
+    "kanitMetni": "Yapay zekâ araç ve platform hizmetleri"
+  }
+]

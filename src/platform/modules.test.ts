@@ -53,9 +53,9 @@ describe('kayıtlı modüller', () => {
 
   it('istenen yollar tanımlıdır', () => {
     const paths = MODULE_ROUTES.map((r) => r.path).sort()
-    expect(paths).toEqual(['/destek', '/destek/:programId', '/destek/basvurular', '/destek/belgeler', '/destek/eslesme', '/destek/finansman', '/destek/giderler', '/destek/orgutler', '/destek/sozluk', '/projeler', '/projeler/:pid', '/projeler/:pid/is/:iid'].sort())
+    expect(paths).toEqual(['/destek', '/destek/:programId', '/destek/basvurular', '/destek/belgeler', '/destek/eslesme', '/destek/finansman', '/destek/giderler', '/destek/orgutler', '/destek/secim', '/destek/sozluk', '/projeler', '/projeler/:pid', '/projeler/:pid/is/:iid'].sort())
     expect(MODULE_ROUTES.find((r) => r.path === '/destek')?.requiresPlan).toBe(false)
-    for (const path of ['/destek/belgeler', '/destek/giderler', '/destek/sozluk', '/destek/orgutler']) expect(MODULE_ROUTES.find((r) => r.path === path)?.requiresPlan).toBe(false)
+    for (const path of ['/destek/belgeler', '/destek/giderler', '/destek/secim', '/destek/sozluk', '/destek/orgutler']) expect(MODULE_ROUTES.find((r) => r.path === path)?.requiresPlan).toBe(false)
     expect(MODULE_ROUTES.find((r) => r.path === '/destek/finansman')?.requiresPlan).toBe(true)
     expect(MODULE_ROUTES.find((r) => r.path === '/projeler')?.requiresPlan).toBe(true)
   })
@@ -64,7 +64,7 @@ describe('kayıtlı modüller', () => {
     const projeler = MODULE_NAV.find((n) => n.to === '/projeler')
     expect(projeler).toMatchObject({ label: 'Projeler', bottom: true, requiresPlan: true })
     const destek = MODULE_NAV.filter((n) => n.group === 'Destek ve teşvik')
-    expect(destek.map((n) => n.to)).toEqual(['/destek', '/destek/eslesme', '/destek/basvurular', '/destek/belgeler', '/destek/giderler', '/destek/finansman', '/destek/sozluk', '/destek/orgutler'])
+    expect(destek.map((n) => n.to)).toEqual(['/destek', '/destek/eslesme', '/destek/secim', '/destek/basvurular', '/destek/belgeler', '/destek/giderler', '/destek/finansman', '/destek/sozluk', '/destek/orgutler'])
     expect(destek.find((n) => n.to === '/destek/finansman')?.requiresPlan).toBe(true)
     expect(new Set(destek.map((n) => n.icon)).size).toBe(destek.length)
     expect(destek.every((n) => !/^\d/.test(n.group ?? ''))).toBe(true)

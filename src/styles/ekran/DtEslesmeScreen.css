@@ -16,13 +16,13 @@
 
 .dt-eslesme .dt-eslesme-durum:empty { display: none; }
 
-.dt-eslesme .dt-eslesme-alanlar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); min-inline-size: 0; }
+.dt-eslesme .dt-profil-alanlar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-content); min-inline-size: 0; }
 
-.dt-eslesme .dt-eslesme-alan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-label); min-inline-size: 0; max-inline-size: 32rem; }
+.dt-eslesme .dt-profil-alan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-label); min-inline-size: 0; max-inline-size: 32rem; }
 
-.dt-eslesme .dt-eslesme-alan label { font-size: var(--font-body); font-weight: var(--weight-strong); }
+.dt-eslesme .dt-profil-alan label { font-size: var(--font-body); font-weight: var(--weight-strong); }
 
-.dt-eslesme .dt-eslesme-alan .ant-select, .dt-eslesme .dt-eslesme-alan .ant-input-number { inline-size: 100%; }
+.dt-eslesme .dt-profil-alan .ant-select, .dt-eslesme .dt-profil-alan .ant-input-number { inline-size: 100%; }
 
 .dt-eslesme .dt-eslesme-secenekler { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; }
 
@@ -72,5 +72,5 @@
 
 @media (min-width: 560px) {
   .dt-eslesme .dt-eslesme-eylemler { grid-template-columns: repeat(3, max-content); }
-  .dt-eslesme .dt-eslesme-alanlar { grid-template-columns: repeat(2, minmax(0, 16rem)); }
+  .dt-eslesme .dt-profil-alanlar { grid-template-columns: repeat(2, minmax(0, 16rem)); }
 }
