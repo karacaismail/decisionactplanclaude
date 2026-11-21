@@ -9,7 +9,7 @@ import { DURUMLAR, KATEGORILER, KOMBINASYONLAR, TAVAN_TURLERI, type GiderKalemi,
 
 const KIMLIK = /^[a-zA-Z][a-zA-Z0-9]*$/
 /** Fikirleri birleştiren işaretler. Yalın yazım kuralı bunları yasaklar. */
-const YASAK_ISARET = /[;—–→×]|\s\+\s|[\p{L}]\s?\/\s?[\p{L}]/u
+export const YASAK_ISARET = /[;—–→×]|\s\+\s|[\p{L}]\s?\/\s?[\p{L}]/u
 /** Tek bir işletmenin bakışıyla yazılmış sözler. */
 const TEK_ISLETME_SOZU = /bugün sağlanmıyor|kapsam dışıdır|\bbizim\b|şirketimiz|firmamız|\bbizde\b|bugünden|\bbiz\b|\bbize\b|\bbizi\b|elimizde|bildiğimiz|sormadığımız|yapılacaktır|yapılmayacaktır|ilk 24 ay/iu
 /** Kaynağın yazıldığı işletmenin sektörüne özel sözler. Ek veri bu sözleri taşımaz. */

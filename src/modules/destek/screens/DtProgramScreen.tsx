@@ -188,6 +188,7 @@ export default function DtProgramScreen() {
         <p className="dt-program-metin-eski">Koşul, gider ve belge metinleri en son {tarihYaz(program.metinKontrol)} günü kontrol edildi. Bu metinlerdeki sayıları kuruma sorun.</p>
       ) : null}
       {kaldirildi ? null : <OnEslesme program={program} bugun={bugun} />}
+      {program.id === 'meslekOrgutleri' ? <Link className="dt-program-baglanti" to="/destek/orgutler">Meslek örgütlerini ve birlikleri görün</Link> : null}
 
       <div className="dt-program-bolumler">
         <Bolum no={1} baslik="Kim alabilir?">
