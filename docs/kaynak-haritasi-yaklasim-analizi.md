@@ -1,6 +1,8 @@
 # Kaynak haritasındaki yaklaşımlar ürüne nasıl yarar?
 
-Bu belge bir öneridir. Ürün sahibinin onayını bekliyor. Belge 20 Kasım 2026 Cuma günü yazıldı.
+Bu belge sekiz öneriyi açıklar. Belge 20 Kasım 2026 Cuma günü yazıldı.
+Ürün sahibi aynı gün Öneri 8'i onayladı. Öneri 8 uygulandı.
+Öteki önerilerin durumu bu çalışmada değiştirilmedi.
 
 İncelenen metnin adı "Stratejik Yönetim Yazılımı İçin Akademik ve Kurumsal Kaynak Haritası"dır. Ürün sahibi bu metni 16 Kasım 2026 Pazartesi günü verdi. Metin 170 kaynak, 15 düşünce okulu ve bir veri modeli önerir.
 
@@ -152,7 +154,13 @@ Her satırda "Neden?" sorusu vardır.
 
 **İş büyüklüğü.** Küçük.
 
-### Öneri 8. Yöntem kökeni
+### Öneri 8. Yöntem kökeni (Uygulandı)
+
+Uygulama 20 Kasım 2026 Cuma günü çalışma klasöründe tamamlandı.
+128 yöntemin kaynak alanları, doğrulama durumu ve kart bölümü eklendi.
+33 kaynak kaydı doğrulandı. 95 kaydın doğrulaması tamamlanmadı.
+Belirsiz eser, yazar ve yıl bilgileri "belirsiz" olarak bırakıldı.
+Test sonuçları ve eksik doğrulamalar [teslim notundadır](qa/yontem-kokeni.md).
 
 **Ne yapılır?** Yöntem kataloğundaki 128 yöntemin her birine beş bilgi eklenir:
 

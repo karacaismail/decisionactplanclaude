@@ -5,6 +5,7 @@ import { ArrowSquareOut } from '@phosphor-icons/react'
 import { loadHowTo, type HowTo } from '@/data/howto'
 import { Callout } from './Callout'
 import { modelLink, type ModelEntry } from './ModelCard'
+import { ModelOrigin } from './ModelOrigin'
 type HelpState = { status: 'bekliyor' } | { status: 'hazir'; help: HowTo | null } | { status: 'hata' }
 
 /**
@@ -48,6 +49,7 @@ export function ModelDrawer({ model, onClose }: { model: ModelEntry | null; onCl
           <p className="helper mt-model-drawer-question">{model.question}</p>
           <Callout tone="sonuc" title="Kısaca">{model.simple ?? model.summary}</Callout>
           {model.example ? <Callout tone="ornek" title={model.example.title}>{model.example.text}</Callout> : null}
+          <ModelOrigin origin={model.origin} />
 
           {g !== null && state.status === 'bekliyor' ? (
             <div role="status" aria-live="polite" aria-busy="true">

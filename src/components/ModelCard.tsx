@@ -4,6 +4,8 @@ import { stepHeading } from '@/data/registry'
 import { Badge, Card, Popover, Typography } from 'antd'
 import { ArrowSquareOut, ListNumbers } from '@phosphor-icons/react'
 import type { StepDef } from '@/data/schema'
+import type { MethodOrigin } from '@/data/modelOrigin'
+import { ModelOrigin } from './ModelOrigin'
 export interface ModelEntry {
   g: number
   slug: string
@@ -17,6 +19,7 @@ export interface ModelEntry {
   example: { title: string; text: string } | null
   /** Bu yöntemin "Nasıl uygulanır" yardımı var mı? Yardım ayrı dosyadan gelir. */
   help?: boolean
+  origin: MethodOrigin
 }
 
 const KARAR_KITABI = 'https://karacaismail.github.io/karar/'
@@ -81,6 +84,7 @@ export function ModelCard({ model, steps, linkSteps, onHelp }: { model: ModelEnt
           Günlük hayattan örnek: {model.example.title}. {model.example.text}
         </Typography.Paragraph>
       ) : null}
+      <ModelOrigin origin={model.origin} />
     </Card>
   )
 }

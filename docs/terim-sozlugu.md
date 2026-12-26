@@ -94,6 +94,35 @@ Eski kayıtlarda eski sürüm adı kalabilir. Örneğin eski bir sürümün adı
 
 Belge haritasında "Tarihsel" yazan belgeler eski terimleri kullanır. Bu belgeler bir karar anını kaydeder. Bu yüzden değiştirilmez. Analiz raporları ve QA kanıtları da yazıldıkları günün terimlerini korur.
 
+## Yöntem kökeni terimleri
+
+Bu terimler yöntem kartında ve yöntem panelinde aynı anlamı taşır.
+
+| Terim | Anlamı |
+|---|---|
+| Bu yöntem nereden geliyor? | Kaynağı, kanıtı ve eleştiriyi gösteren bölümün adı |
+| Kaynak eser | Yöntemle ilişkisi belirlenen kitap, makale veya rehber |
+| Eserin yazarı | Yalnız yayımlanmış eserin yazarı |
+| Yayın yılı | Gösterilen kaynağın yılı. Yöntemin ilk ortaya çıktığı yıl olmayabilir. |
+| Akademik | Araştırma veya bilimsel kuram kaynağı |
+| Standart | Yetkili kuruluşun yayımladığı standart |
+| Uygulayıcı | İş kitabı, meslek yazısı veya uygulama rehberi |
+| Kanıt gücü | Yöntemin etkisini destekleyen araştırmanın gücü |
+| Güçlü | Rapor, rastgele deney veya araştırmaları birleştiren çalışma buldu. |
+| Orta | Rapor, sınırlamaları olan geniş bir çalışma buldu. |
+| Zayıf | Raporun desteği vaka ve deneyimle sınırlı kaldı. |
+| Belirsiz | Kanıt değerlendirilmedi, kaynak doğrulanmadı veya çalışmalar birbirini tutmadı. |
+| Ana eleştiri | Yöntemin sınırını anlatan tek kısa cümle |
+| Kaynak bilgisi doğrulandı. | Eser, yazar, yıl ve yöntemle ilişkisi kontrol edildi. |
+| Kaynak bilgisi doğrulanmadı. | Kaynak kaydının doğrulaması tamamlanmadı. |
+| Kaynak kaydını aç | Kontrol edilen yayına veya yayın kaydına giden bağlantı |
+
+"Doğrulandı" sözü yöntemin etkili olduğunu söylemez.
+Ekran bu ayrımı ayrıca açıklar.
+Doğrulanmayan kaynak türü "Belirsiz" görünür.
+Rapordaki "Karışık" düzeyinin açıklaması ekranda korunur.
+Açıklama şudur: "Araştırmaların sonuçları birbirini tutmuyor."
+
 ## Test
 
 `src/data/terimler.test.ts` testi eski terimleri arar. Test `src` klasörünü ve `index.html` dosyasını tarar. Yorumlara bakmaz. Görünen metinde eski terim kalırsa test başarısız olur.

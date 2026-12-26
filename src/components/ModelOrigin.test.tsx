@@ -1,0 +1,79 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { renderToStaticMarkup } from 'react-dom/server'
+import models from '@/data/models.json'
+import { ModelCard } from './ModelCard'
+import { ModelChips } from './ModelChip'
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+describe('yöntem kökeninin görünümü', () => {
+  let root: Root | null = null
+  let host: HTMLDivElement | null = null
+  afterEach(() => {
+    act(() => root?.unmount())
+    root = null
+    host?.remove()
+    host = null
+  })
+
+  it('kart kaynak bilgisini ve kanıt gücünü ayrı gösterir', () => {
+    const model = {
+      ...models[0],
+      origin: {
+        work: 'Deneme eseri', author: 'Deneme yazarı', year: 2000,
+        type: 'uygulayıcı' as const, evidence: 'zayıf' as const,
+        criticism: 'Bu yöntem her durumda aynı sonucu vermez.',
+        verified: true, typeVerified: true, referenceUrl: 'https://example.org/source',
+      },
+    }
+    host = document.createElement('div')
+    host.innerHTML = renderToStaticMarkup(<ModelCard model={model} steps={[]} linkSteps={false} />)
+    expect(host.textContent).toContain('Bu yöntem nereden geliyor?')
+    const section = host.querySelector('.model-origin')
+    expect(section?.textContent).toContain('Deneme eseri')
+    expect(section?.textContent).toContain('Deneme yazarı')
+    expect(section?.textContent).toContain('2000')
+    expect(section?.textContent).toContain('Uygulayıcı')
+    expect(section?.textContent).toContain('Zayıf')
+    expect(section?.textContent).toContain(model.origin.criticism)
+    expect(section?.textContent).toContain('Kaynak bilgisi doğrulandı.')
+    expect(section?.textContent).toContain('Bu doğrulama yöntemin etkisini kanıtlamaz.')
+    expect(section?.textContent).toContain('Yıl, gösterilen esere aittir.')
+    expect(section?.querySelector('a')?.textContent).toContain('yeni sekmede açılır')
+  })
+
+  it('doğrulanmamış kaydı açıkça belirtir', () => {
+    const model = {
+      ...models[0],
+      origin: {
+        work: 'belirsiz', author: 'belirsiz', year: 'belirsiz' as const,
+        type: 'uygulayıcı' as const, evidence: 'belirsiz' as const,
+        criticism: 'Bu yöntemin sınırları henüz doğrulanmadı.',
+        verified: false, typeVerified: false, referenceUrl: null,
+      },
+    }
+    host = document.createElement('div')
+    host.innerHTML = renderToStaticMarkup(<ModelCard model={model} steps={[]} linkSteps={false} />)
+    expect(host.textContent).toContain('Kaynak bilgisi doğrulanmadı.')
+    expect(host.textContent).toContain('Belirsiz')
+    expect(host.textContent).not.toContain('Kaynak bilgisi doğrulandı.')
+    expect(host.textContent).not.toContain('Uygulayıcı')
+  })
+
+  it('yöntem düğmesinden açılan panelde de kökeni gösterir', async () => {
+    host = document.createElement('div')
+    document.body.append(host)
+    root = createRoot(host)
+    await act(async () => root!.render(<ModelChips indexes={[1]} />))
+    await act(async () => host!.querySelector('button')!.click())
+    const dialog = document.querySelector('[role="dialog"]')
+    expect(dialog?.textContent).toContain('Bu yöntem nereden geliyor?')
+    expect(dialog?.querySelector('.model-origin')).not.toBeNull()
+    const card = document.createElement('div')
+    const model = models[0] as unknown as Parameters<typeof ModelCard>[0]['model']
+    card.innerHTML = renderToStaticMarkup(<ModelCard model={model} steps={[]} linkSteps={false} />)
+    expect(dialog?.querySelector('.model-origin')?.textContent).toBe(card.querySelector('.model-origin')?.textContent)
+  })
+})

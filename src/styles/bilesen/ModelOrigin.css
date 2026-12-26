@@ -1,0 +1,51 @@
+.model-origin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-control);
+  min-inline-size: 0;
+  margin-block-start: var(--gap-content);
+  color: var(--color-text-primary);
+  font-size: var(--font-body);
+  line-height: var(--line-body);
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.model-origin h3 {
+  margin: 0;
+  font-size: var(--font-subsection-title);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-control);
+}
+
+.model-origin dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-control);
+  margin: 0;
+}
+
+.model-origin dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-helper);
+}
+
+.model-origin dd,
+.model-origin p {
+  margin: 0;
+}
+
+.model-origin a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-inline-size: var(--hit-area-min);
+  min-block-size: var(--hit-area-min);
+  color: var(--color-action-text);
+  text-decoration: underline;
+  transition: color var(--motion-small) var(--motion-ease);
+}
+
+.model-origin a:hover {
+  color: var(--color-text-primary);
+}

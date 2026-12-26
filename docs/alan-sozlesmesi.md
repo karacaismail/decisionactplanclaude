@@ -161,3 +161,72 @@ Kurallar şunlardır:
 3. Anahtar kapanınca kayıt silinmez. Plan dosyası indirilince kayıt dosyaya girer.
 4. Bozuk kayıt açılışta atılır. Plan reddedilmez. Şema sürümü değişmez.
 
+## Yöntem kökeni
+
+Katalogdaki 128 yöntemin kökeni `src/data/models.json` dosyasındaki `origin` alanında durur.
+Bu bilgi plan cevaplarına yazılmaz. Planın veri sürümü değişmez.
+Tür tanımı `src/data/modelOrigin.ts` dosyasındadır.
+
+| Alan | İzinli değer | Anlamı |
+|---|---|---|
+| `work` | Metin ya da `belirsiz` | Atıf yapılan eserin adı |
+| `author` | Metin ya da `belirsiz` | Yayımlanmış eserin yazarı |
+| `year` | Pozitif tam sayı ya da `belirsiz` | Atıf yapılan yayının yılı |
+| `type` | `akademik`, `standart`, `uygulayıcı` | Kaynak yayının türü |
+| `typeVerified` | `true` ya da `false` | Kaynak türü doğrulandı mı? |
+| `evidence` | `güçlü`, `orta`, `zayıf`, `belirsiz` | Yöntemin etkisine ilişkin kanıt gücü |
+| `criticism` | Tek kısa cümle | Ana eleştiri ya da uygulama sınırı |
+| `verified` | `true` ya da `false` | Eser, yazar, yıl ve yöntemle ilişkisi doğrulandı mı? |
+| `referenceUrl` | HTTPS bağlantısı ya da `null` | Kontrol edilen kaynak kaydı |
+| `evidenceNote` | İsteğe bağlı metin | Kanıt değerlendirmesinin kaynağı ve sınırı |
+
+Yıl, yöntemin ilk ortaya çıktığı yıl olmak zorunda değildir.
+Örneğin Scrum kaydı, 2020 tarihli rehbere dayanır.
+Kaynak kaydı doğrulanmış olsa da yöntemin etkisi belirsiz olabilir.
+Doğrulama, başarı sözü değildir.
+
+Eser, yazar veya yıl belirsizse `verified` değeri `false` olur.
+Doğrulanmış kayıtta kaynak bağlantısı zorunludur.
+Kaynağı bulunamayan kayıtta `uygulayıcı` geçici bir türdür.
+Bu kaydın `typeVerified` değeri `false` olur. Tür ekranda "Belirsiz" görünür.
+Tüketiciler `typeVerified` değerini kontrol etmeden türü gerçek kaynak bilgisi sayamaz.
+Bu değer `false` ise tür sınıflamasına katılmaz.
+Kaynak bulunduğunda ekip bu geçici türü yeniden değerlendirir.
+Doğrulanmış kaynak kaydında `typeVerified` değeri de `true` olmalıdır.
+
+Kanıt değerlendirmesi [Güvenilir strateji yöntemleri raporunu](<../reports/Güvenilir strateji yöntemleri.md>) izler.
+Raporun "Karışık" düzeyi `belirsiz` olarak saklanır.
+Eşleştirme, raporun ayrıntılı "Tablo B" değerlendirmesini esas alır.
+Rapordaki sonraki özet tablo farklı düzeyler verir. Bu fark teslim notunda açıklanır.
+Porter için de fark vardır. Ayrıntılı tablo kanıtı incelenmemiş sayar. Sonraki açıklama vaka kanıtından söz eder.
+Ekran ayrıca "Araştırmaların sonuçları birbirini tutmuyor." açıklamasını gösterir.
+Raporda sonuç kanıtı incelenmeyen yöntemler de `belirsiz` kalır.
+Rapor dışındaki eleştiriler uygulama sınırı yorumudur. Bunlar araştırma sonucu olarak sunulmaz.
+Bu yöntemlerin kanıt gücü ayrıca değerlendirilene kadar `belirsiz` kalır.
+
+Popüler iş kitapları ve meslek rehberleri `uygulayıcı` türündedir.
+Hakemli araştırmalar ve akademik kuram eserleri `akademik` türündedir.
+Tür, yazarın mesleğine göre belirlenmez. Atıf yapılan yayının amacı ve biçimi esas alınır.
+Porter'ın iş kitabı uygulayıcı kaydıdır. Festinger'in kuram eseri akademik kayıttır.
+Bir rehberin resmî olması, rehberi kendiliğinden standart yapmaz.
+ISO kaydı eklenirse yalnız standardın adı ve numarası yazılır.
+Standart maddeleri kopyalanmaz.
+
+Kart ve panel aynı `ModelOrigin` bileşenini kullanır.
+`MethodsScreen` kartı, `ModelChips` ise paneli açar.
+Yeni bölüm mevcut tasarım tokenlarını kullanır. Renk ve boyut sabitlenmez.
+Kabul genişliği önce 320 CSS px olur. Okunabilir metin 14 CSS px altına inmez.
+Kaynak bağlantısı ortak klavye odağı ve hareket kurallarını kullanır.
+
+Bu komutlar veri sözleşmesini ve görünümü sınar:
+
+```bash
+npm run test -- src/data/modelOrigin.test.ts src/components/ModelOrigin.test.tsx
+npm run lint
+npm run test:unit
+PLAYWRIGHT_PORT=5198 npm run test:e2e -- tests/yontem-kokeni.spec.ts --project=chromium-320 --workers=1
+```
+
+Tarayıcı kontrolünün çalışmaması geçerli sonuç sayılmaz.
+Sonuçlar [Öneri 8 teslim notundadır](qa/yontem-kokeni.md).
+
