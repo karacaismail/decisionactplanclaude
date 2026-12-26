@@ -34,7 +34,7 @@ export function ModelDrawer({ model, onClose }: { model: ModelEntry | null; onCl
     <Drawer
       open={Boolean(model)}
       onClose={onClose}
-      title={model?.title}
+      title={model ? <h2 className="mt-model-drawer-title">{model.title}</h2> : null}
       size="default"
       rootClassName="mt-model-drawer"
       // Portal kökü klavye odağında da ekrana sabit kalır.
@@ -49,7 +49,6 @@ export function ModelDrawer({ model, onClose }: { model: ModelEntry | null; onCl
           <p className="helper mt-model-drawer-question">{model.question}</p>
           <Callout tone="sonuc" title="Kısaca">{model.simple ?? model.summary}</Callout>
           {model.example ? <Callout tone="ornek" title={model.example.title}>{model.example.text}</Callout> : null}
-          <ModelOrigin origin={model.origin} />
 
           {g !== null && state.status === 'bekliyor' ? (
             <div role="status" aria-live="polite" aria-busy="true">
@@ -77,6 +76,7 @@ export function ModelDrawer({ model, onClose }: { model: ModelEntry | null; onCl
           ) : null}
           {help?.warn.map((w, i) => <Callout key={`uyari-${i}`} tone="uyari" title="Dikkat">{w}</Callout>)}
           {help?.tip.map((t, i) => <Callout key={`ipucu-${i}`} tone="ipucu" title="İpucu">{t}</Callout>)}
+          <ModelOrigin origin={model.origin} />
 
           <Button type="link" className="mt-model-drawer-link" href={modelLink(model)} target="_blank" rel="noreferrer" icon={<ArrowSquareOut className="mt-icon-inline" aria-hidden />} iconPlacement="end">
             Karar Kitabı'nda aç

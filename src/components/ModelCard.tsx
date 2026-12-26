@@ -51,7 +51,7 @@ export function ModelCard({ model, steps, linkSteps, onHelp }: { model: ModelEnt
     <Card
       hoverable
       className="method-card mt-method-card"
-      title={<span id={titleId}>{model.title}</span>}
+      title={<h2 id={titleId} className="method-title">{model.title}</h2>}
       actions={[
         ...(model.help && onHelp
           ? [

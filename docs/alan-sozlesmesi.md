@@ -175,7 +175,7 @@ Tür tanımı `src/data/modelOrigin.ts` dosyasındadır.
 | `type` | `akademik`, `standart`, `uygulayıcı` | Kaynak yayının türü |
 | `typeVerified` | `true` ya da `false` | Kaynak türü doğrulandı mı? |
 | `evidence` | `güçlü`, `orta`, `zayıf`, `belirsiz` | Yöntemin etkisine ilişkin kanıt gücü |
-| `criticism` | Tek kısa cümle | Ana eleştiri ya da uygulama sınırı |
+| `criticism` | Tek kısa cümle ya da `null` | Ana eleştiri ya da uygulama sınırı |
 | `verified` | `true` ya da `false` | Eser, yazar, yıl ve yöntemle ilişkisi doğrulandı mı? |
 | `referenceUrl` | HTTPS bağlantısı ya da `null` | Kontrol edilen kaynak kaydı |
 | `evidenceNote` | İsteğe bağlı metin | Kanıt değerlendirmesinin kaynağı ve sınırı |
@@ -190,7 +190,8 @@ Doğrulanmış kayıtta kaynak bağlantısı zorunludur.
 Kaynağı bulunamayan kayıtta `uygulayıcı` geçici bir türdür.
 Bu kaydın `typeVerified` değeri `false` olur. Eseri belirsiz kayıtta ekran eser, yazar, yıl ve tür satırlarını göstermez.
 Bu kayıtta kanıt gücü de belirsizse kanıt satırı görünmez.
-Ekran yine de "Kaynak bilgisi doğrulanmadı." notunu gösterir.
+Ekran bu kayıtta "Bu yöntemin kaynağını henüz bulamadık." notunu gösterir.
+Ana eleştiri bulunamadıysa `criticism` değeri `null` olur. Ekran eleştiri satırını göstermez.
 Tüketiciler `typeVerified` değerini kontrol etmeden türü gerçek kaynak bilgisi sayamaz.
 Bu değer `false` ise tür sınıflamasına katılmaz.
 Kaynak bulunduğunda ekip bu geçici türü yeniden değerlendirir.

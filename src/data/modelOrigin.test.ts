@@ -8,7 +8,7 @@ describe('yöntem kökeni sözleşmesi', () => {
       const origin = (model as unknown as { origin?: Record<string, unknown> }).origin
       expect(origin, `${model.g}: ${model.title}`).toBeDefined()
       if (!origin) continue
-      for (const key of ['work', 'author', 'criticism']) {
+      for (const key of ['work', 'author', 'evidenceNote']) {
         expect(typeof origin[key], `${model.g}.${key}`).toBe('string')
         expect(String(origin[key]).trim().length, `${model.g}.${key}`).toBeGreaterThan(0)
       }
@@ -20,8 +20,15 @@ describe('yöntem kökeni sözleşmesi', () => {
       if (origin.verified) expect(origin.typeVerified).toBe(true)
       if (origin.work === 'belirsiz') expect(origin.typeVerified).toBe(false)
       expect(origin.referenceUrl === null || (typeof origin.referenceUrl === 'string' && /^https:\/\//.test(origin.referenceUrl))).toBe(true)
-      expect(origin.criticism).not.toMatch(/[;—]/)
-      expect(String(origin.criticism).trim().split(/\s+/).length).toBeLessThanOrEqual(15)
+      if (origin.criticism === null) {
+        expect(origin.evidenceNote, `${model.g}: olmayan eleştiri`).not.toContain('Eleştiri')
+      } else {
+        expect(typeof origin.criticism, `${model.g}.criticism`).toBe('string')
+        expect(origin.criticism).not.toMatch(/[;—]/)
+        expect(origin.criticism).not.toContain('doğrulanmadı')
+        expect(String(origin.criticism).trim().split(/\s+/).length).toBeLessThanOrEqual(15)
+      }
+      expect(`${origin.criticism} ${origin.evidenceNote}`, `${model.g}: açıklanmayan söz`).not.toMatch(/GZFT|[Rr]apordaki|bu çalışmada/)
       if ([origin.work, origin.author, origin.year].includes('belirsiz')) expect(origin.verified).toBe(false)
       if (origin.verified) expect(origin.referenceUrl).toMatch(/^https:\/\//)
     }
@@ -36,14 +43,14 @@ describe('yöntem kökeni sözleşmesi', () => {
     for (const [g, evidence] of Object.entries(expected)) {
       const model = models.find((m) => m.g === Number(g))!
       expect(model.origin.evidence, model.title).toBe(evidence)
-      expect(model.origin.evidenceNote).toContain('Güvenilir strateji yöntemleri raporuna')
+      expect(model.origin.evidenceNote).toContain('“Güvenilir strateji yöntemleri” raporumuza')
     }
     for (const g of [66, 126]) {
       expect(models.find((m) => m.g === g)!.origin.evidenceNote).toContain('Araştırmaların sonuçları birbirini tutmuyor.')
     }
     for (const model of models.filter((m) => !(m.g in expected))) {
       expect(model.origin.evidence, model.title).toBe('belirsiz')
-      expect(model.origin.evidenceNote).toContain('Kanıt gücü bu çalışmada değerlendirilmedi.')
+      expect(model.origin.evidenceNote).toContain('Kanıt gücünü henüz değerlendirmedik.')
     }
   })
 

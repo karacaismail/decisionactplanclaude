@@ -21,7 +21,7 @@ Eserlerin tamamı baştan sona okunmadı. Bu çalışma yeni bir etki araştırm
 Kart ve yöntem düğmesinin açtığı panel aynı köken bölümünü gösterir.
 Bölüm kaynak bilgisini, kanıt gücünü ve ana eleştiriyi ayırır.
 Kaynak eseri belirsiz kayıtta eser, yazar, yıl ve tür satırları görünmez.
-Bu kayıtlarda ana eleştiri ve "Kaynak bilgisi doğrulanmadı." notu görünür.
+Bu kayıtlarda "Bu yöntemin kaynağını henüz bulamadık." notu görünür. Ana eleştiri varsa o da görünür.
 Kaynağı belirsiz kaydın geçici türü `uygulayıcı` olarak tutulur.
 Bu kayıtların `typeVerified` değeri `false` olur.
 Tüketiciler bu geçici değeri gerçek kaynak türü sayamaz.
@@ -61,11 +61,11 @@ Sonraki açıklama vaka kanıtından söz eder. Bu fark 62, 78 ve 110 numaralı 
 Uygulama ayrıntılı "Tablo B" değerlendirmesini esas alır. Özet tablo bu ayrımı açıklamaz.
 Bu karar, rapordaki belirsizliği güçlü bir kanıt iddiasına dönüştürmez.
 Raporda kanıtı incelenmeyen yöntemlere güçlü veya zayıf düzeyi atanmadı.
-62, 63, 78 ve 110 numaralı kayıtlarda ana eleştiri doğrulanmadı.
+62, 63, 78 ve 110 numaralı kayıtlarda ana eleştiri bulunamadı.
 Yöneticilerin yöntemi değerli bulması eleştiri değildir. Kanıtın incelenmemesi de yöntemin kusuru sayılmaz.
-Bu yüzden eleştirinin doğrulanmadığı açıkça yazıldı. Raporun kapsam sınırı kanıt açıklamasında korundu.
+Bu yüzden bu kayıtlarda ana eleştiri satırı görünmez. Raporun kapsam sınırı kanıt açıklamasında korundu.
 Rapor dışındaki eleştiriler uygulama sınırı yorumudur.
-Bu yöntemlerde "Kanıt gücü bu çalışmada değerlendirilmedi." açıklaması görünür.
+Bu yöntemlerde "Kanıt gücünü henüz değerlendirmedik." açıklaması görünür.
 
 VRIO kaydı, 1995 tarihli "Looking Inside for Competitive Advantage" makalesine dayanır.
 Rapordaki 1991 tarihi kaynak temelli görüşün önceki çalışmasını anlatır.
@@ -247,3 +247,15 @@ Yukarıdaki tablo 20 Kasım 2026 Cuma günkü durumu anlatır. Yeni sonuçlar ş
 
 WebKit testi önce başarısız oldu. Test düğmeye yalnız Tab ile geçmeye çalışıyordu.
 Test artık öteki testler gibi WebKit'te Alt ile Tab tuşunu kullanır.
+
+### Bağımsız denetim sonrası düzeltmeler
+
+Bağımsız bir denetçi değişikliği okudu ve yedi bulgu yazdı. Yedi bulgu da düzeltildi.
+
+- Kaynağı bilinmeyen kart, başlığın hemen altında kaynağın bulunamadığını söyler.
+- Ana eleştirisi bulunamayan 11 kartta eleştiri satırı görünmez.
+- Yöntem adı artık gerçek bir başlıktır. Ekran okuyucu her bölümün hangi yönteme ait olduğunu söyler.
+- Kaynak bağlantısının erişilebilir adında eserin adı da vardır.
+- Kanıt açıklamaları yalın yazıldı. "GZFT" ve "Rapordaki çalışma" sözleri kaldırıldı.
+- Panelde önce uygulama adımları, sonra köken bölümü gelir.
+- Büyük yazı testi artık yazıyı gerçekten iki katına çıkarır.

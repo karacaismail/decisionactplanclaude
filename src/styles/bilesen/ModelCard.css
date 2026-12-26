@@ -42,6 +42,11 @@
   overflow-wrap: normal;
   word-break: normal; }
 
+.mt-method-card .method-title { margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit; }
+
 .mt-method-card .method-meta.ant-typography { font-size: var(--font-helper);
   line-height: var(--line-body); }
 

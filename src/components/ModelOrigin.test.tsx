@@ -42,6 +42,8 @@ describe('yöntem kökeninin görünümü', () => {
     expect(section?.textContent).toContain('Bu doğrulama yöntemin etkisini kanıtlamaz.')
     expect(section?.textContent).toContain('Yıl, gösterilen esere aittir.')
     expect(section?.querySelector('a')?.textContent).toContain('yeni sekmede açılır')
+    expect(section?.querySelector('a')?.getAttribute('aria-label')).toBe('Kaynak kaydını aç (yeni sekmede açılır): Deneme eseri')
+    expect(host.querySelector('h2')?.textContent).toBe(model.title)
   })
 
   it('doğrulanmamış kaydı açıkça belirtir', () => {
@@ -50,14 +52,17 @@ describe('yöntem kökeninin görünümü', () => {
       origin: {
         work: 'belirsiz', author: 'belirsiz', year: 'belirsiz' as const,
         type: 'uygulayıcı' as const, evidence: 'belirsiz' as const,
-        criticism: 'Bu yöntemin sınırları henüz doğrulanmadı.',
+        criticism: null,
         verified: false, typeVerified: false, referenceUrl: null,
       },
     }
     host = document.createElement('div')
     host.innerHTML = renderToStaticMarkup(<ModelCard model={model} steps={[]} linkSteps={false} />)
-    expect(host.textContent).toContain('Kaynak bilgisi doğrulanmadı.')
-    expect(host.textContent).toContain('Bu yöntemin sınırları henüz doğrulanmadı.')
+    const heading = host.querySelector('.model-origin h3')
+    expect(heading?.nextElementSibling?.textContent).toBe('Bu yöntemin kaynağını henüz bulamadık.')
+    expect(host.querySelector('.model-origin dl')).toBeNull()
+    expect(host.textContent).not.toContain('Ana eleştiri')
+    expect(host.textContent).not.toContain('Kaynak bilgisi doğrulanmadı.')
     for (const text of ['Belirsiz', 'Kaynak eser', 'Eserin yazarı', 'Yayın yılı', 'Kaynak türü', 'Kanıt gücü']) {
       expect(host.textContent, text).not.toContain(text)
     }
@@ -90,6 +95,7 @@ describe('yöntem kökeninin görünümü', () => {
     const dialog = document.querySelector('[role="dialog"]')
     expect(dialog?.textContent).toContain('Bu yöntem nereden geliyor?')
     expect(dialog?.querySelector('.model-origin')).not.toBeNull()
+    expect(dialog?.querySelector('h2')?.textContent).toBe(models[0].title)
     const card = document.createElement('div')
     const model = models[0] as unknown as Parameters<typeof ModelCard>[0]['model']
     card.innerHTML = renderToStaticMarkup(<ModelCard model={model} steps={[]} linkSteps={false} />)

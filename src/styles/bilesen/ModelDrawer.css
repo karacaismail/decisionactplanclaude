@@ -146,3 +146,8 @@ html[data-focus-mode='keyboard'] .ant-drawer.mt-model-drawer:focus-visible::befo
 .howto-step-title { font-size: var(--font-body); line-height: 1.4; font-weight: 600; color: var(--color-text-primary); overflow-wrap: break-word; }
 
 .howto-step-text { font-size: var(--font-body); line-height: 1.5; color: var(--color-text-primary); overflow-wrap: break-word; }
+
+.mt-model-drawer .mt-model-drawer-title { margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit; }
