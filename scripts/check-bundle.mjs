@@ -30,10 +30,12 @@ import { gzipSync } from 'node:zlib'
 // 19 Kasım 2026: Proje ve destek bağlantıları çekirdeğe eklendi. Toplam JS gzip 1.105.385 bayt oldu.
 // Ürün sahibi toplam JS gzip sınırının 1.125.000 bayta çıkmasını onayladı. Bu kod yalnız ilgili ekran açılınca iner.
 // İlk açılış JS sınırı değişmedi.
+// 27 Aralık 2026: Yöntem kartlarına köken bilgisi eklendi. Toplam JS gzip 1.127.118 bayt oldu.
+// Ürün sahibi toplam JS gzip sınırının 1.130.000 bayta çıkmasını onayladı. İlk açılış JS sınırı değişmedi.
 export const BUDGETS = {
   initialJs: { raw: 2_100_000, gzip: 660_000 },
   fileJs: { raw: 1_500_000, gzip: 450_000 },
-  totalJs: { raw: 3_500_000, gzip: 1_125_000 },
+  totalJs: { raw: 3_500_000, gzip: 1_130_000 },
   initialCss: { raw: 65_000, gzip: 12_300 },
   css: { raw: 310_000, gzip: 74_000 },
 }
