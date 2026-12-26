@@ -57,9 +57,28 @@ describe('yöntem kökeninin görünümü', () => {
     host = document.createElement('div')
     host.innerHTML = renderToStaticMarkup(<ModelCard model={model} steps={[]} linkSteps={false} />)
     expect(host.textContent).toContain('Kaynak bilgisi doğrulanmadı.')
-    expect(host.textContent).toContain('Belirsiz')
+    expect(host.textContent).toContain('Bu yöntemin sınırları henüz doğrulanmadı.')
+    for (const text of ['Belirsiz', 'Kaynak eser', 'Eserin yazarı', 'Yayın yılı', 'Kaynak türü', 'Kanıt gücü']) {
+      expect(host.textContent, text).not.toContain(text)
+    }
     expect(host.textContent).not.toContain('Kaynak bilgisi doğrulandı.')
     expect(host.textContent).not.toContain('Uygulayıcı')
+  })
+
+  it('kaynağı belirsiz kayıtta bilinen kanıt gücünü korur', () => {
+    const swot = models.find((m) => m.g === 2) as unknown as Parameters<typeof ModelCard>[0]['model']
+    host = document.createElement('div')
+    host.innerHTML = renderToStaticMarkup(<ModelCard model={swot} steps={[]} linkSteps={false} />)
+    const section = host.querySelector('.model-origin')
+    expect(section?.textContent).toContain('Kanıt gücüZayıf')
+    expect(section?.textContent).not.toContain('Belirsiz')
+  })
+
+  it('kaynağı doğrulanan kayıtta belirsiz kanıt gücünü gizlemez', () => {
+    const karne = models.find((m) => m.g === 66) as unknown as Parameters<typeof ModelCard>[0]['model']
+    host = document.createElement('div')
+    host.innerHTML = renderToStaticMarkup(<ModelCard model={karne} steps={[]} linkSteps={false} />)
+    expect(host.querySelector('.model-origin')?.textContent).toContain('Kanıt gücüBelirsiz')
   })
 
   it('yöntem düğmesinden açılan panelde de kökeni gösterir', async () => {

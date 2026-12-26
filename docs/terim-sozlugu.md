@@ -119,7 +119,7 @@ Bu terimler yöntem kartında ve yöntem panelinde aynı anlamı taşır.
 
 "Doğrulandı" sözü yöntemin etkili olduğunu söylemez.
 Ekran bu ayrımı ayrıca açıklar.
-Doğrulanmayan kaynak türü "Belirsiz" görünür.
+Eseri belirsiz kayıtta kaynak satırları görünmez. Ekran "Kaynak bilgisi doğrulanmadı." notunu gösterir.
 Rapordaki "Karışık" düzeyinin açıklaması ekranda korunur.
 Açıklama şudur: "Araştırmaların sonuçları birbirini tutmuyor."
 

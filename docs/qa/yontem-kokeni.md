@@ -2,7 +2,7 @@
 
 Bu çalışma 20 Kasım 2026 Cuma günü yapıldı.
 Ürün sahibi aynı gün Öneri 8'i onayladı.
-Değişiklikler `yontem-kokeni` çalışma klasöründe bırakıldı. Commit ve push yapılmadı.
+İş 27 Aralık 2026 Pazar günü `yontem-kokeni` dalında GitHub'a gönderildi. Dal ana dala birleştirilmedi.
 
 ## Sonuç
 
@@ -20,7 +20,8 @@ Eserlerin tamamı baştan sona okunmadı. Bu çalışma yeni bir etki araştırm
 
 Kart ve yöntem düğmesinin açtığı panel aynı köken bölümünü gösterir.
 Bölüm kaynak bilgisini, kanıt gücünü ve ana eleştiriyi ayırır.
-Doğrulanmamış kaynağın türü ekranda "Belirsiz" görünür.
+Kaynak eseri belirsiz kayıtta eser, yazar, yıl ve tür satırları görünmez.
+Bu kayıtlarda ana eleştiri ve "Kaynak bilgisi doğrulanmadı." notu görünür.
 Kaynağı belirsiz kaydın geçici türü `uygulayıcı` olarak tutulur.
 Bu kayıtların `typeVerified` değeri `false` olur.
 Tüketiciler bu geçici değeri gerçek kaynak türü sayamaz.
@@ -229,3 +230,20 @@ Kod adları, kaynak başlıkları ve komutlar özgün biçimleriyle korunur.
 Bu teslim notu da sıfır hata ve iki uyarı grubu verdi.
 Kaynak açıklamaları talimat değildir. Açıklamalarda 15 kelime hedefi kullanıldı.
 Gerçek okurla denenmedi.
+
+## 27 Aralık 2026 Pazar günkü ek kontrol
+
+Kaynağı belirsiz kartlar sadeleştirildi. Bu kartlarda boş kaynak satırları artık görünmez.
+Yukarıdaki tablo 20 Kasım 2026 Cuma günkü durumu anlatır. Yeni sonuçlar şöyledir:
+
+| Kontrol | Durum | Sonuç |
+|---|---|---|
+| Birim testleri | `pass` | 1100 test geçti. |
+| Lint | `pass` | Bütün kapılar geçti. |
+| Chromium, 320 ile 1280 px arasında 7 görünüm | `pass` | 14 test geçti. |
+| WebKit, 320 ile 1280 px arasında 6 görünüm | `pass` | 12 test geçti. |
+| Gerçek Safari ve fiziksel cihaz | `not_run` | Denenmedi. |
+| CI ve canlı yayın | `not_run` | Dal ana dala birleştirilmedi. |
+
+WebKit testi önce başarısız oldu. Test düğmeye yalnız Tab ile geçmeye çalışıyordu.
+Test artık öteki testler gibi WebKit'te Alt ile Tab tuşunu kullanır.

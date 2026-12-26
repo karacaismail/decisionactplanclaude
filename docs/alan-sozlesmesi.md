@@ -188,7 +188,9 @@ Doğrulama, başarı sözü değildir.
 Eser, yazar veya yıl belirsizse `verified` değeri `false` olur.
 Doğrulanmış kayıtta kaynak bağlantısı zorunludur.
 Kaynağı bulunamayan kayıtta `uygulayıcı` geçici bir türdür.
-Bu kaydın `typeVerified` değeri `false` olur. Tür ekranda "Belirsiz" görünür.
+Bu kaydın `typeVerified` değeri `false` olur. Eseri belirsiz kayıtta ekran eser, yazar, yıl ve tür satırlarını göstermez.
+Bu kayıtta kanıt gücü de belirsizse kanıt satırı görünmez.
+Ekran yine de "Kaynak bilgisi doğrulanmadı." notunu gösterir.
 Tüketiciler `typeVerified` değerini kontrol etmeden türü gerçek kaynak bilgisi sayamaz.
 Bu değer `false` ise tür sınıflamasına katılmaz.
 Kaynak bulunduğunda ekip bu geçici türü yeniden değerlendirir.
