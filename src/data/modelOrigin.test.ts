@@ -43,7 +43,11 @@ describe('yöntem kökeni sözleşmesi', () => {
     for (const [g, evidence] of Object.entries(expected)) {
       const model = models.find((m) => m.g === Number(g))!
       expect(model.origin.evidence, model.title).toBe(evidence)
-      expect(model.origin.evidenceNote).toContain('“Güvenilir strateji yöntemleri” raporumuza')
+      expect(model.origin.evidenceNote).toContain('“Güvenilir strateji yöntemleri” raporumuz')
+    }
+    // Kanıt satırı gizlenen kart, kanıt gücü yazıldığını söylemez.
+    for (const { origin, title } of models) {
+      if (origin.work === 'belirsiz' && origin.evidence === 'belirsiz') expect(origin.evidenceNote, title).not.toContain('yazdık')
     }
     for (const g of [66, 126]) {
       expect(models.find((m) => m.g === g)!.origin.evidenceNote).toContain('Araştırmaların sonuçları birbirini tutmuyor.')

@@ -191,7 +191,7 @@ Kaynağı bulunamayan kayıtta `uygulayıcı` geçici bir türdür.
 Bu kaydın `typeVerified` değeri `false` olur. Eseri belirsiz kayıtta ekran eser, yazar, yıl ve tür satırlarını göstermez.
 Bu kayıtta kanıt gücü de belirsizse kanıt satırı görünmez.
 Ekran bu kayıtta "Bu yöntemin kaynağını henüz bulamadık." notunu gösterir.
-Ana eleştiri bulunamadıysa `criticism` değeri `null` olur. Ekran eleştiri satırını göstermez.
+Ana eleştiri bulunamadıysa `criticism` değeri `null` olur. Ekran "Ana eleştiriyi henüz bulamadık." notunu gösterir.
 Tüketiciler `typeVerified` değerini kontrol etmeden türü gerçek kaynak bilgisi sayamaz.
 Bu değer `false` ise tür sınıflamasına katılmaz.
 Kaynak bulunduğunda ekip bu geçici türü yeniden değerlendirir.
@@ -199,10 +199,10 @@ Doğrulanmış kaynak kaydında `typeVerified` değeri de `true` olmalıdır.
 
 Kanıt değerlendirmesi [Güvenilir strateji yöntemleri raporunu](<../reports/Güvenilir strateji yöntemleri.md>) izler.
 Raporun "Karışık" düzeyi `belirsiz` olarak saklanır.
+Karışık düzeydeki yöntemlerde ekran "Araştırmaların sonuçları birbirini tutmuyor." açıklamasını gösterir.
 Eşleştirme, raporun ayrıntılı "Tablo B" değerlendirmesini esas alır.
 Rapordaki sonraki özet tablo farklı düzeyler verir. Bu fark teslim notunda açıklanır.
 Porter için de fark vardır. Ayrıntılı tablo kanıtı incelenmemiş sayar. Sonraki açıklama vaka kanıtından söz eder.
-Ekran ayrıca "Araştırmaların sonuçları birbirini tutmuyor." açıklamasını gösterir.
 Raporda sonuç kanıtı incelenmeyen yöntemler de `belirsiz` kalır.
 Rapor dışındaki eleştiriler uygulama sınırı yorumudur. Bunlar araştırma sonucu olarak sunulmaz.
 Bu yöntemlerin kanıt gücü ayrıca değerlendirilene kadar `belirsiz` kalır.

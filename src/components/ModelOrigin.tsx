@@ -27,10 +27,13 @@ export function ModelOrigin({ origin }: { origin: MethodOrigin }) {
           {origin.criticism ? <div><dt>Ana eleştiri</dt><dd>{origin.criticism}</dd></div> : null}
         </dl>
       ) : null}
-      {origin.year !== 'belirsiz' ? <p>Yıl, gösterilen esere aittir. Yöntemin ilk kullanım yılı olmayabilir.</p> : null}
-      {origin.evidenceNote ? <p>{origin.evidenceNote}</p> : null}
-      {unknownSource ? null : <p>{origin.verified ? 'Kaynak bilgisi doğrulandı.' : 'Kaynak bilgisi doğrulanmadı.'}</p>}
-      {origin.verified ? <p>Bu doğrulama yöntemin etkisini kanıtlamaz.</p> : null}
+      <div className="model-origin-notes">
+        {origin.criticism ? null : <p>Ana eleştiriyi henüz bulamadık.</p>}
+        {origin.year !== 'belirsiz' ? <p>Yıl, gösterilen esere aittir. Yöntemin ilk kullanım yılı olmayabilir.</p> : null}
+        {origin.evidenceNote ? <p>{origin.evidenceNote}</p> : null}
+        {unknownSource ? null : <p>{origin.verified ? 'Kaynak bilgisi doğrulandı.' : 'Kaynak bilgisi doğrulanmadı.'}</p>}
+        {origin.verified ? <p>Bu doğrulama yöntemin etkisini kanıtlamaz.</p> : null}
+      </div>
       {origin.referenceUrl ? (
         <a href={origin.referenceUrl} target="_blank" rel="noreferrer" aria-label={`Kaynak kaydını aç (yeni sekmede açılır): ${origin.work}`}>Kaynak kaydını aç (yeni sekmede açılır)</a>
       ) : null}

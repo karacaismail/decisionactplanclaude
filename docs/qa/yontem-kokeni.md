@@ -63,7 +63,7 @@ Bu karar, rapordaki belirsizliği güçlü bir kanıt iddiasına dönüştürmez
 Raporda kanıtı incelenmeyen yöntemlere güçlü veya zayıf düzeyi atanmadı.
 62, 63, 78 ve 110 numaralı kayıtlarda ana eleştiri bulunamadı.
 Yöneticilerin yöntemi değerli bulması eleştiri değildir. Kanıtın incelenmemesi de yöntemin kusuru sayılmaz.
-Bu yüzden bu kayıtlarda ana eleştiri satırı görünmez. Raporun kapsam sınırı kanıt açıklamasında korundu.
+Bu yüzden bu kayıtlarda "Ana eleştiriyi henüz bulamadık." notu görünür. Raporun kapsam sınırı kanıt açıklamasında korundu.
 Rapor dışındaki eleştiriler uygulama sınırı yorumudur.
 Bu yöntemlerde "Kanıt gücünü henüz değerlendirmedik." açıklaması görünür.
 
@@ -253,9 +253,12 @@ Test artık öteki testler gibi WebKit'te Alt ile Tab tuşunu kullanır.
 Bağımsız bir denetçi değişikliği okudu ve yedi bulgu yazdı. Yedi bulgu da düzeltildi.
 
 - Kaynağı bilinmeyen kart, başlığın hemen altında kaynağın bulunamadığını söyler.
-- Ana eleştirisi bulunamayan 11 kartta eleştiri satırı görünmez.
+- Ana eleştirisi bulunamayan 11 kart bunu kısa bir notla söyler.
 - Yöntem adı artık gerçek bir başlıktır. Ekran okuyucu her bölümün hangi yönteme ait olduğunu söyler.
 - Kaynak bağlantısının erişilebilir adında eserin adı da vardır.
 - Kanıt açıklamaları yalın yazıldı. "GZFT" ve "Rapordaki çalışma" sözleri kaldırıldı.
 - Panelde önce uygulama adımları, sonra köken bölümü gelir.
 - Büyük yazı testi artık yazıyı gerçekten iki katına çıkarır.
+
+İkinci bağımsız denetim yayını engelleyen bulgu yazmadı. Dört küçük önerisi de uygulandı.
+Notlar artık eleştiriden ayrı bir grup olarak görünür. İki kart, göstermediği kanıt gücünden söz etmez.

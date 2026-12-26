@@ -7,7 +7,7 @@ export interface MethodOrigin {
   /** false ise type geçici değerdir. Kaynak türü ekranda Belirsiz görünür. */
   typeVerified: boolean
   evidence: 'güçlü' | 'orta' | 'zayıf' | 'belirsiz'
-  /** null ise ana eleştiri bulunamadı. Ekran satırı göstermez. */
+  /** null ise ana eleştiri bulunamadı. Ekran bunu kısa bir notla söyler. */
   criticism: string | null
   verified: boolean
   referenceUrl: string | null

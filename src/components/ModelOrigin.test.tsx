@@ -61,7 +61,7 @@ describe('yöntem kökeninin görünümü', () => {
     const heading = host.querySelector('.model-origin h3')
     expect(heading?.nextElementSibling?.textContent).toBe('Bu yöntemin kaynağını henüz bulamadık.')
     expect(host.querySelector('.model-origin dl')).toBeNull()
-    expect(host.textContent).not.toContain('Ana eleştiri')
+    expect(host.textContent).toContain('Ana eleştiriyi henüz bulamadık.')
     expect(host.textContent).not.toContain('Kaynak bilgisi doğrulanmadı.')
     for (const text of ['Belirsiz', 'Kaynak eser', 'Eserin yazarı', 'Yayın yılı', 'Kaynak türü', 'Kanıt gücü']) {
       expect(host.textContent, text).not.toContain(text)

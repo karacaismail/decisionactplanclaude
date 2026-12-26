@@ -35,6 +35,17 @@
   margin: 0;
 }
 
+/* Notlar eleştirinin devamı değildir. Boşluk ve ikincil renk iki grubu ayırır. */
+.model-origin-notes {
+  display: grid;
+  gap: var(--gap-control);
+  color: var(--color-text-secondary);
+}
+
+.model-origin dl + .model-origin-notes {
+  margin-block-start: var(--gap-content);
+}
+
 .model-origin a {
   display: inline-flex;
   align-items: center;
