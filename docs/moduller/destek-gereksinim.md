@@ -49,7 +49,7 @@ Katalogdaki her program şu bilgileri taşır:
 9. Gereken belgeler ve sonraki yükümlülükler.
 10. Kaynak listesi ve son kontrol tarihi.
 
-Her sayı kaynağıyla birlikte saklanır. Kaynağı olmayan sayı derlemede reddedilir. Sayı bilinmiyorsa ekranda "Tutar bilinmiyor. Kurumun sayfasına bakın." yazar.
+Her sayı kaynağıyla birlikte saklanır. Kaynağı olmayan sayı derlemede reddedilir. Sayı bilinmiyorsa ekranda "Bilinmiyor." yazar.
 
 Katalog iki kaynaktan gelir:
 
@@ -76,7 +76,7 @@ Uygulama internetten veri çekmez. Katalog uygulamanın içinde gelir.
 
 - Her kartta "Son kontrol: 12 Ağustos 2026 Çarşamba" gibi bir satır vardır.
 - Bilgi 90 günden eskiyse kartta "Eski bilgi" uyarısı çıkar.
-- Eski bilgide tutarlar gizlenir. Kişi tutarı resmî sayfada okur.
+- Her alan kendi kontrol gününe göre eskir. Eski tutar, oran, süre ve tarih yerine “Bilinmiyor. Bilgi eski.” yazar.
 - Son başvuru tarihi geçen çağrı "Kapandı" diye görünür.
 - Kişi kendi bulduğu programı ekleyebilir. Bu program "Sizin eklediğiniz" diye görünür.
 
@@ -133,14 +133,14 @@ Program kartının bölümleri şunlardır:
 **Sonra eklenebilecekler:**
 
 - illere göre kalkınma ajansı çağrıları,
-- birlikte kullanılamayan desteklerin denetimi,
+- resmî kaynaklı birlikte kullanma kurallarının kataloğa eklenmesi,
 - uygulama dışında katalog güncelleme hattı.
 
 ## Kabul ölçütleri
 
 1. Kaynak adresi ve tarihi olmayan hiçbir tutar ekranda görünmez.
 2. Bilinmeyen bilgi "Belki" sonucunu verir. "Uygun" sonucunu vermez.
-3. 90 günden eski programda uyarı çıkar ve tutar gizlenir.
+3. Kaynaklı alan 90 günden eskiyse “Bilinmiyor. Bilgi eski.” yazar.
 4. Örnek profil 1 yaşında, 3 kişilik bir kafedir. Bu profilde KOSGEB Küresel Rekabetçilik "Belki" çıkar. Ekran tutmayan koşulu söyler.
 5. Destek eklenince temel bütçe toplamı değişmez.
 6. Destek profili yazılınca hiçbir karar eskimez.
@@ -179,6 +179,158 @@ KOSGEB Küresel Rekabetçilik için kurumun sayfası 19 Kasım 2026 Perşembe g�
 - Başvurular plana bağlıdır. Başvuru eklemek için bir plan açık olmalıdır.
 - Her başvuru değişikliğinden sonra plan özeti yeniden yazılır. Özet, başvuruları durumlarına göre sayar.
 
+### 20 Kasım 2026 eklemeleri
+
+Bu bölümü Claude 20 Kasım 2026 Cuma günü yazdı. Dört yeni özellik eklendi. Verinin kaynağı önceki destek teşvik çalışmasıdır. Bu verinin son kontrolü 12 Ağustos 2026 Çarşamba günüdür.
+
+Kaynak tek bir işletme için yazılmıştı. Bu yüzden o işletmeye ve sektörüne özel maddeler alınmadı. Öteki metinler yalın Türkçeyle yeniden yazıldı. Yeni tutar, kural ya da bilgi eklenmedi.
+
+#### 1. Belge ve kanıt listesi
+
+- Ekranın adresi `/destek/belgeler` olur. Bu ekran plan istemez.
+- Listede 9 numaralı grup ve 36 belge var. Her belgenin yanında tek cümlelik nedeni yazar.
+- Kaynakta 45 belge vardı. 9 belge alınmadı. Bu belgeler tek işletmenin ürününe ya da emlak sektörüne aitti.
+- Kişi "Başvurularım" ekranında listeden belge seçer. Belge başvurunun belge listesine eklenir.
+- Aynı adlı belge ikinci kez eklenmez. Büyük ve küçük harf, boşluk ve noktalama farkı sayılmaz.
+- Kişi yalnız listeden eklediği belgeyi çıkarabilir. Programın kendi belgeleri çıkarılmaz.
+- Eklenen belge başvuru kaydında durur. Bu yüzden dışa aktarma ve içe almada korunur.
+
+#### 2. Gider rehberi
+
+- Ekranın adresi `/destek/giderler` olur.
+- Kişi bir gider seçer. Ekran bu gideri ödeyebilecek programları gösterir. Her program kendi sayfasına bağlanır.
+- Listede 14 gider vardı. Kaynaktaki 14 giderin hepsi alındı. Notlardaki sektöre özel sözler çıkarıldı. Sonra kira ve hammadde eklendi.
+- Ekran bu listenin ilk rehber olduğunu söyler. Liste söz değildir.
+- Seçilen gider adreste durur. Sayfa yenilenince seçim kalır.
+
+#### 3. Birlikte kullanma
+
+Program sayfasındaki “Bu programla birlikte kullanma” bölümü açılır. Katalog her çift için kaynak arar. Kaynak yoksa “Bilinmiyor. Kuruma sorun.” yazar.
+
+Denetim kaynaksız kuralı reddeder. Yönlü kural kendi yönünde geçerlidir. Diğer kural iki yönde geçerlidir.
+
+#### 4. Destek sözlüğü
+
+- Ekranın adresi `/destek/sozluk` olur. Sözlükte 26 terim var. Terimler Türkçe abece sırasıyla dizilir.
+- Eski 12 terim aynı yerde durur. Program sayfalarındaki "Terimlerin anlamı" bölümü bu 12 terimi gösterir.
+- Kaynakta 23 terim vardı. 14 terim yeni eklendi. 5 terim eski terimlerle birleşti. 4 terim alınmadı. İki terim emlak sektörüne aitti. İki terim destek terimi değildi.
+- Belge listesi, gider rehberi ve program sayfası terimi ilk geçtiği yerde sözlüğe bağlar.
+- Yeni terimler yalnız destek bölümünde görünür. Bu yüzden `docs/terim-sozlugu.md` belgesi değişmedi.
+
+#### Denetim
+
+- `ekVeri.test.ts` testi yeni veriyi denetler. Kimlikler tektir. Program ve terim bağlantıları geçerlidir.
+- Metinde noktalı virgül, uzun çizgi ve eğik çizgi olmaz. Tek işletmenin bakışıyla yazılmış söz olmaz.
+- Bir cümle en çok 16 kelime olur. Belgenin nedeni tek cümledir.
+- Destek verisi plan dosyasına yazılmaz.
+
+### Profil, sorular ve gider eşleşmesi
+
+Bu bölümü Claude 20 Kasım 2026 Cuma günü yazdı. Bölüm konsey planının B.5 ve B.2 maddelerini uygular.
+
+#### Profilin yeni alanları
+
+Destek profiline üç yeni soru eklendi:
+
+- **Kuruluş durumu.** Seçenekler şunlardır: kuruldu, henüz kurulmadı, bilmiyorum.
+- **Ölçek.** Seçenekler şunlardır: mikro, küçük, orta, büyük, bilmiyorum.
+- **İşletme türü.** Yedi seçenek vardır:
+  - şahıs ya da esnaf işletmesi,
+  - limited şirket,
+  - anonim şirket,
+  - kooperatif,
+  - diğer,
+  - henüz seçilmedi,
+  - bilmiyorum.
+
+Ölçeği kişi kendisi seçer. Uygulama ölçeği çalışan sayısından hesaplamaz. Ölçek sorusu kurumun resmî KOBİ tanımına yönlendirir.
+
+Eski profiller açılır. Eski profilde yeni alanlar boştur. Uygulama boş alanı "Bilmiyorum" sayar. Eski profilde kuruluş tarihi varsa işletme kurulmuş sayılır.
+
+#### Soru katmanları
+
+1. **Temel akış** en çok 5 sorudur. Sorular şunlardır: kuruluş durumu, kuruluş tarihi, ölçek, işletme türü ve iş kolu.
+2. Kuruluş tarihi yalnız "Kuruldu" cevabından sonra sorulur. Kişi "Henüz kurulmadı" ya da "Bilmiyorum" derse akış 4 soruya iner.
+3. **İkinci katman** "Sonucu netleştirin" kartıdır. Kart yalnız "Belki" sonucunu netleştiren soruları ister. Cevaplanmış soru yeniden sorulmaz. "Bilmiyorum" da bir cevaptır.
+4. **Üçüncü katman** tercih süzgecidir. Süzgeçte iki kutu vardır:
+   - "Kredi ya da geri ödemeli destek istemiyorum",
+   - "Ortaklık payı vermek istemiyorum".
+
+Tercih süzgeci hiçbir programı "Uygun değil" yapmaz. Tercihe uymayan program kendi grubunda kalır. Program grubun sonuna geçer ve "Tercihinize uymuyor" etiketi alır. Uygulama bu ayrımı programın destek türüne göre yapar. Fayda türleri gelince süzgeç onlara bağlanabilir.
+
+E-imza ve kurum sistemi kaydı sorulmaz. Bu bilgiler belge listesine aittir.
+
+#### Yeni kurallar
+
+Kurallar yalnız katalogdaki açık koşullardan türetildi. Yeni kurallar şunlardır:
+
+| Program | Katalogdaki koşul | Kural |
+|---|---|---|
+| 1501 | Sermaye şirketi olmalı. | Limited ve anonim şirket tutar. Şahıs işletmesi tutmaz. |
+| 1507 | KOBİ olan bir sermaye şirketi olmalı. | Tür kuralı 1501 ile aynıdır. Büyük işletme tutmaz. |
+| KOSGEB Dijital Dönüşüm | Mikro işletmeler başvuramaz. | Mikro işletme tutmaz. |
+| KOSGEB Kapasite Geliştirme | Küçük ya da orta ölçekli işletmeler başvurabilir. | Büyük işletme tutmaz. Mikro işletme "Belki" olur. |
+| Teknogirişim Rozeti | Şahıs işletmesi ya da sermaye şirketi olmalı. KOBİ olmalı. | Büyük işletme tutmaz. |
+| Bireysel Katılım Sermayesi | Anonim şirket olmalı. | Yalnız anonim şirket tutar. |
+| Markalaşma Programı | En az üç yıl önce kurulmuş olmalı. | Kurulmamış girişim tutmaz. |
+
+"Küçük ya da orta ölçekli" sözü mikro işletmeyi de kapsayabilir. Söz iki türlü okunabildiği için mikro işletme "Belki" olur.
+
+Katalog kooperatifi hiçbir koşulda anmaz. Bu yüzden kooperatif, sermaye şirketi koşulunda "Belki" olur.
+
+Bir program "en çok 3 yaşında" gibi bir yaş sınırı koyabilir. Kurulmamış girişim böyle programda "Belki" olur. Ekran şunu yazar: "Kurulmamış girişimin başvurup başvuramayacağını kuruma sorun."
+
+#### Bilinmeyen cevap
+
+Kişi "Bilmiyorum" seçebilir ya da soruyu boş bırakabilir. İşletme türünde "Henüz seçilmedi" de bilinmeyen sayılır. Bu durumda o koşula bağlı program en çok "Belki" olur.
+
+"Diğer" cevabı bir koşulu her zaman çözemez. Örneğin sermaye şirketi koşulunu çözemez. Bu durumda program "Belki" olur ve ekran kuruma sormayı söyler. Anonim şirket koşulunu ise çözer. Çünkü anonim şirket listede ayrı bir seçenektir.
+
+Tür koşulu olmayan program "Diğer" cevabından etkilenmez. Test bunu 30'dan çok programda denetler.
+
+#### Boş sonuç
+
+- Sonuç listesi "Uygun" ve "Belki" programlarından oluşur.
+- Liste boşsa ekran şunu yazar: "Katalogda profilinizle eşleşen program bulunamadı. Başka destekler olabilir. Kuruma sorun."
+- Liste dolu olabilir ama iş koluna özel program olmayabilir. Kişi iş kolunu seçtiyse ekran şunu yazar: "Katalogda işinize özel program yok. Listede genel programlar var."
+- Kişi iş kolunu seçmediyse bu not görünmez.
+
+İşe özel program, iş kolu kuralı tutan programdır. Örneğin imalat işletmesi için KOSGEB Dijital Dönüşüm böyledir.
+
+#### Gider eşleşmesi
+
+Gider rehberi artık katalog metnine bağlıdır. Her bağ şu dört bilgiyi taşır: gider, program, tür ve kanıt metni. Tür "uygun" ya da "hariç" olur.
+
+- Kanıt metni katalogdaki gider metniyle birebir aynıdır. Test bunu her bağ için denetler.
+- Uygulama dizi sırasını kullanmaz. Katalog metni değişirse test bağın koptuğunu söyler.
+- Gideri hariç tutan program aday listesine girmez. Ekran bu programları ayrı bir listede gösterir.
+- Ekran her programın altında katalogdaki gider metnini yazar.
+- Gider listesine "İşyeri kirası" ve "Hammadde ve malzeme alımı" eklendi. Listede artık 16 gider var.
+- Kira ve hammadde sözleri katalogda hiç geçmez. Bu iki giderde ekran şunu yazar: "Katalogda bu gideri karşılayan program bulunmadı. Kuruma sorun." Bu durum desteğin olmadığı anlamına gelmez.
+- Eski gider listesindeki program bağları kaldırıldı. O bağlar katalog metnine dayanmıyordu. Bu yüzden bazı giderlerin program sayısı değişti. Örneğin yazılım lisansında 4 yerine 5 program var.
+
+Bağlar `src/modules/destek/data/giderEslesmeleri.ts` dosyasındadır. Denetim `giderEslesmeleri.test.ts` dosyasındadır.
+
+#### Denetim
+
+Şu kapılar çalıştı:
+
+- `npm run lint`
+- `npm run test:unit`
+- `npm run build`
+- `tests/destek.spec.ts` dosyası. Projeler chromium-320, chromium-1280 ve webkit-390 oldu.
+- `npm run test:e2e:ci`
+
+Profil testleri beş örnek profili sınar:
+
+1. kurulmamış girişim,
+2. 3 kişilik kafe,
+3. 200 kişilik ayakkabı üreticisi,
+4. büyük işletme,
+5. tarım ve turizm işletmesi.
+
+Beşinci profil iki senaryoda sınanır. Tarım işletmesi genel programlarla eşleşir ve bilgi notu görünür. Turizm işletmesi küçük bir katalogla sınanır. Bu katalogda hiçbir program eşleşmez ve boş sonuç metni görünür. Gerçek katalogda her zaman "Belki" sonucu alan programlar vardır. Bu yüzden ikinci senaryo seçilmiş programlarla sınanır.
+
 ### Sonraki sürüme kalanlar
 
 - Kişinin kendi bulduğu programı eklemesi henüz yok.
@@ -206,3 +358,127 @@ Kaynaklar 19 Kasım 2026 Perşembe günü okundu.
 - Ticaret Bakanlığı ihracat destekleri: https://ticaret.gov.tr/destekler/ihracat-destekleri
 - Ticaret Bakanlığı devlet yardımları rehberi: https://ticaret.gov.tr/data/6583e5a413b8762630b861ca/Devlet%20Yard%C4%B1mlar%C4%B1%20Rehberi.pdf
 - İŞKUR işbaşı eğitim soruları: https://www.iskur.gov.tr/sikca-sorulan-sorular/aktif-isgucu-hizmetleri/isverenler-icin-isbasi-egitimi-programindan-faydalanma-sartlari-nelerdir/
+
+## Katalog onarımı
+
+Katalog her program çifti için kaynak arar. Kaynak yoksa “Bilinmiyor. Kuruma sorun.” yazar. Başvurular ekranı, aynı gideri yazmadan önce iki kuruma da sormanızı ister. İki başvuruda aynı gider kodu varsa ayrı bir uyarı çıkar. Gider kodu başvuru kaydında durur.
+
+Program kartı fayda türünü gösterir. Etiket, geri ödeme, para girişi ve hisse etkisini açıklar. Fayda türleri 20 Kasım 2026 doğrulamasından gelir. Üst sınır, bağlı olduğu faydanın altında görünür. Kişi programları fayda türüne göre süzer. Uygulama destek tutarlarını toplamaz.
+
+Sözlük kısa tanımlar gösterir. İngilizce adlar aramada çalışır. Karttaki terim sözlükteki tanımı açar. KOBİ gibi terimler sayısal sınırlar için kurumun resmî tanımına yönlendirir.
+
+Program ve başvuru ekranı kurum sorularını gösterir. Kişi plan ve profil olmadan soru gruplarını açar ve kopyalar.
+
+Katalog değerlendirme süresini, ilk ödeme süresini ve ödeme biçimini ayrı tutar. Kaynaksız süre için “Süre bilinmiyor. Kuruma sorun.” yazar. Katalog tutarı, oranı, süreyi ve tarihi ayrı denetler. Kaynaklı bilgi 90 günden eskiyse “Bilinmiyor. Bilgi eski.” yazar. Bölgesel program ve destek vermeyen kayıt ayrı etiket alır.
+
+## Doğrulama sonuçlarının kataloğa işlenmesi
+
+Bu bölüm 20 Kasım 2026 Cuma günü yapılan işi anlatır. Doğrulama sonuçları `docs/moduller/dogrulama` klasöründedir.
+
+### Katalog dosyası
+
+Katalog artık JavaScript paketinde durmaz. Katalog `src/modules/destek/data/katalog.json` dosyasındadır.
+
+- Uygulama dosyayı aynı kökenden indirir. Dış ağa istek gitmez.
+- Dosya yalnız bir destek ekranı açılınca iner. İlk açılışta inmez.
+- Dosya bir kez iner. Başka destek ekranı aynı kataloğu kullanır.
+- Katalog denetim testleri aynı JSON dosyasını okur.
+- Fayda türleri `faydalar.ts` dosyasında kalır. Uygulama bu türleri indirilen kataloğa ekler.
+
+Bu değişiklikten önce toplam JavaScript 1.126.915 bayttı. Sınır 1.125.000 bayttır. Değişiklikten sonra toplam 1.115.722 bayt oldu. Sınır değişmedi. Bu sayılar sıkıştırılmış boyuttur.
+
+### Doğrulanan bilgiler
+
+46 programın 44'ü resmî kaynaklardan yeniden doğrulandı. İki programın kaynağı bulunamadı. Bu iki program Eximbank kaydı ve meslek örgütleri kaydıdır.
+
+Doğrulanan her bilgi şu dört parçayı taşır:
+
+1. değer,
+2. kaynak adresi,
+3. kaynaktaki söz,
+4. kontrol günü.
+
+Kaynaktaki söze alıntı denir. Alıntı katalog verisinde durur. Ekran alıntıyı göstermez. Resmî sözde ekranın kullanmadığı işaretler olabilir. Örneğin orta çizgi ya da noktalı virgül olabilir. Ekran her bilginin yanında kaynağın bağlantısını gösterir.
+
+Yedi değer yalnız tablo hücresinde yazıyordu. Bu değerlerde alıntı yoktur. Test bu yedi değeri tek tek sayar.
+
+Kaynağı olmayan bilgi "Bilinmiyor" kalır. Uygulama hesapla bulunan tutarı yazmaz. Örneğin 1507 programının eski kaydı 2.625.000 TL yazıyordu. Kaynak bu tutarı yazmıyor. Bu yüzden tutar katalogdan çıktı. Ekran kaynaktaki bütçe sınırını ve oranı ayrı yazar.
+
+İkincil kaynaktan gelen değer "İkincil kaynak" etiketi alır. Bu doğrulamada ikincil kaynaktan değer alınmadı.
+
+### Son kontrol günü
+
+Doğrulanan programın kartında "Son kontrol: 20 Kasım 2026 Cuma" yazar. Doğrulanmayan program 12 Ağustos 2026 Çarşamba gününü korur. Bu programın kartında "Eski bilgi" yazar.
+
+Koşul, gider ve belge metinleri alan alan doğrulanmadı. Bu metinler 12 Ağustos 2026 gününü korur. Bu metinlerde sayı varsa ekran "Bilinmiyor. Bilgi eski." yazar. Program ekranı bunu ayrı bir notla da söyler.
+
+### Program durumu
+
+Durum bugünün tarihiyle hesaplanır. Bütün son günleri geçen çağrı "Kapandı" olur. Örneğin 1501, 1711 ve Eurostars çağrıları kapandı.
+
+KOSGEB İşletme Geliştirme programını kaldırdı. Bu program "Kaldırıldı" olur. Program ekranında "Program kaldırıldı" bölümü görünür. Kişi bu programı başvuru listesine ekleyemez. Eşleşme bu programı her zaman "Uygun değil" yapar. Gider rehberi bu programı göstermez.
+
+KOSGEB, TEKMER programını da kaldırdı. Yerine Teknoloji Merkezi Destek Programı geldi. Katalog kaydın adını ve kaynağını değiştirdi. Kaydın kimliği aynı kaldı. Böylece eski başvurular kaybolmaz. Bu programa işletme doğrudan başvuramaz. Başvuruyu merkezi işleten kuruluş yapar.
+
+Doğrulama başka metinleri de düzeltti:
+
+- 1501 programına yalnız KOBİ ölçeğindeki şirket başvurabilir. Eşleşme kuralı da bunu denetler.
+- KOSGEB İş Kurma Desteği artık kuruluş giderini ödemez. Destek platform giderini ve performansı öder.
+- İstanbul Kalkınma Ajansının açık çağrısına şirketler başvuramaz.
+- Türkiye Teknoloji Geliştirme Vakfı artık hizmet desteği verir.
+- Türk Patent ilk patent başvurusunda KOBİ için ücret indirimi uygular.
+
+### Fayda türleri ve etiketler
+
+Fayda türleri doğrulama sonucuna göre güncellendi. Türk Patent ücret indirimi "Hizmet ya da ayni destek" türüne girer. Teknogirişim Rozeti para desteği değildir. Bu kayıt "Destek değil" olur.
+
+Bölgesel programlar "Yalnız belli il veya bölge" etiketi alır. Etiket ili de yazar. Örneğin İstanbul Kalkınma Ajansı bu etiketi alır. Tek kuruma bağlı programlar "Tek kuruma bağlı özel program" etiketi alır. Örneğin Tech Istanbul bu etiketi alır.
+
+### Süre ve ödeme biçimi
+
+Resmî kaynak süreyi yazıyorsa katalog süreyi kaydeder. Süre kaydı sürenin hangi olayla başladığını da yazar. Yedi programda değerlendirme süresi bulundu. Hiçbir programda ilk ödeme süresi bulunamadı. Kaynak yoksa ekran "Süre bilinmiyor. Kuruma sorun." yazar.
+
+Ödeme biçimi kaynaktaki sözle yazılır. Örneğin "Harcama sonrası" ya da "Mahsup" yazar.
+
+### Birlikte kullanma
+
+Katalog yalnız resmî alıntısı olan çifti kural yapar. On bir çiftin resmî alıntısı vardır. Öteki çiftlerde "Bilinmiyor. Kuruma sorun." yazar.
+
+5746 sayılı Kanun ile 4691 sayılı Kanun geçici 2. madde "Birlikte kullanılamaz" olur. Dayanak 5746 sayılı Kanunun 3. maddesinin 5. fıkrasıdır. Kanun bu yasağın yalnız aynı iş için mi geçerli olduğunu söylemiyor. Bu soruyu kuruma sorun.
+
+Katalog alıntısız kuralı denetimde reddeder.
+
+### Belge havuzu
+
+Belge ve kanıt listesi artık bir belge havuzudur. Kişi elinde hazır olan belgeyi bir kez işaretler.
+
+- Havuz destek deposunda durur. Plan açıksa plan anahtarıyla durur. Plan yoksa plansız anahtarla durur.
+- Havuz plan dosyasına yazılmaz.
+- Havuzdaki işaret başvurulara kendiliğinden geçmez.
+- Başvuru ekranında havuzdaki belgenin yanında "Bu belgeyi kullanacağım" düğmesi çıkar. Kişi her başvuruda düğmeye ayrı basar.
+- Bazı belgelerin geçerlilik tarihi vardır. Kişi bu tarihi kendisi yazar. Tarih yoksa ekran tarihi ister. Tarih geçince ekran uyarı verir.
+- Uygulama kaynaksız gün sınırı koymaz.
+- Dışa aktarma havuzu taşır. İçe alma havuzu geri getirir.
+
+Her ortak belge şu bilgileri taşır:
+
+- kimlik, ad ve açıklama,
+- aşama, yani başvuru, ödeme ya da izleme,
+- belgenin kuruluştan sonra alınıp alınmadığı,
+- belgenin süreli olup olmadığı.
+
+### Tercih süzgeci
+
+Tercih süzgeci artık fayda türüne bakar. Eski süzgeç programın kategorisine bakıyordu.
+
+Programın bütün faydaları istenmeyen türdeyse program tercihe uymaz. Örneğin kredi istemeyen kişi için yalnız kredi veren program uymaz. Hibe de veren program uyar. Faiz desteği bir krediye bağlıdır. Bu yüzden kredi istemeyen kişiye uymaz. Kefalet ayrı bir türdür. Süzgeç sonucu değiştirmez. Süzgeç yalnız sırayı değiştirir.
+
+### Ürün sahibinin karar vermesi gereken konular
+
+1. Meslek örgütleri kaydının kaynağı yok. Bu kaydı tutmaya ya da kaldırmaya karar verin.
+2. Eximbank kaydının adı Eximbank listesinde yok. Kaydın adına karar verin.
+3. EIC ve Eurostars tavanları Avro ile yazılı. Katalogda para birimi alanı yok. Bu alanı eklemeye karar verin.
+4. TEKMER kaydını iki kayda bölmeye karar verin. Doğrulama bu bölmeyi öneriyor.
+5. 5746 ile 4691 yasağının kapsamına karar verin. Yasak yalnız aynı iş için mi geçerli, kanun bunu söylemiyor.
+6. Programlara ortak belge kimliği bağlanmadı. Bu bağı kurmaya karar verin.
+
